@@ -1,0 +1,700 @@
+{
+  "id": "recon",
+  "title": "Lab 1 : Reconnaissance (footprinting)",
+  "order": 1,
+  "description": "Les 5 phases du hacking, Google Dorks, GHDB, Internet Archive, Netcraft, HTTrack, theHarvester, whois, host et nslookup.",
+  "questions": [
+    {
+      "id": "tp-crypto-recon-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Un pentesteur vient d'obtenir une liste d'adresses IP de la cible grâce à whois et theHarvester. Quelle phase du hacking éthique vient ensuite ?",
+      "choices": {
+        "A": "Maintaining Access",
+        "B": "Covering Tracks",
+        "C": "Gaining Access",
+        "D": "L'analyse (Scanning)"
+      },
+      "answer": "D",
+      "explanation": "La reconnaissance produit une liste d'IP ; le scanning l'utilise pour associer ces IP à des ports et services ouverts.",
+      "why": {
+        "A": "Maintenir un accès suppose d'en avoir déjà obtenu un.",
+        "B": "L'effacement des traces est la dernière phase.",
+        "C": "On n'obtient un accès qu'après avoir trouvé les ports et services ouverts."
+      },
+      "ref": "Vue d'ensemble : les 5 phases",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-recon-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle séquence respecte l'ordre des 5 phases du hacking éthique ?",
+      "choices": {
+        "A": "Reconnaissance → Scanning → Gaining Access → Covering Tracks → Maintaining Access",
+        "B": "Reconnaissance → Gaining Access → Scanning → Maintaining Access → Covering Tracks",
+        "C": "Reconnaissance → Scanning → Gaining Access → Maintaining Access → Covering Tracks",
+        "D": "Scanning → Reconnaissance → Gaining Access → Maintaining Access → Covering Tracks"
+      },
+      "answer": "C",
+      "explanation": "Collecter l'info, analyser le réseau, obtenir l'accès, le maintenir, puis effacer ses traces.",
+      "why": {
+        "A": "Covering Tracks est la dernière phase.",
+        "B": "L'accès s'obtient après l'analyse des ports et services.",
+        "D": "On ne peut scanner qu'une fois les IP collectées par la reconnaissance."
+      },
+      "ref": "Vue d'ensemble : les 5 phases",
+      "source": "notes-tp1"
+    },
+    {
+      "id": "tp-crypto-recon-003",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelle requête Google liste les fichiers PDF du domaine x.com ?",
+      "choices": {
+        "A": "`site:x.com filetype:pdf`",
+        "B": "`link:x.com filetype:pdf`",
+        "C": "`related:x.com filetype:pdf`",
+        "D": "`site:x.com intitle:pdf`"
+      },
+      "answer": "A",
+      "explanation": "site: limite la recherche au domaine et filetype: filtre le type de fichier.",
+      "why": {
+        "B": "link: renvoie les pages qui pointent vers x.com, pas celles hébergées par x.com.",
+        "C": "related: renvoie des sites similaires à x.com.",
+        "D": "intitle cherche le mot « pdf » dans le titre des pages, pas le type de fichier."
+      },
+      "ref": "Lab 1 — Opérateurs Google",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Tu cherches des pages de connexion dont le **titre** contient le mot « Authentification ». Quel dork utiliser ?",
+      "choices": {
+        "A": "`intext:\"Authentification\"`",
+        "B": "`intitle:\"Authentification\"`",
+        "C": "`inurl:\"Authentification\"`",
+        "D": "`related:\"Authentification\"`"
+      },
+      "answer": "B",
+      "explanation": "intitle: cherche un mot-clé dans le titre de la page.",
+      "why": {
+        "A": "intext cherche dans le contenu de la page, pas dans son titre.",
+        "C": "inurl cherche le mot dans l'URL.",
+        "D": "related attend un domaine et renvoie des sites similaires."
+      },
+      "ref": "Lab 1 — Opérateurs Google",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle est la différence entre `inurl:admin login` et `allinurl:admin login` ?",
+      "choices": {
+        "A": "allinurl exige admin et login dans l'URL ; inurl n'y impose que admin",
+        "B": "inurl exige les deux mots dans l'URL ; allinurl un seul",
+        "C": "allinurl cherche les deux mots dans toute la page, pas l'URL",
+        "D": "Aucune : les deux exigent admin et login dans l'URL"
+      },
+      "answer": "A",
+      "explanation": "Les opérateurs « all… » (allinurl, allintitle) imposent tous les mots-clés suivants.",
+      "why": {
+        "B": "C'est l'inverse : le préfixe « all » impose tous les mots.",
+        "C": "allinurl porte bien sur l'URL ; c'est intext qui cherche dans le contenu.",
+        "D": "inurl ne porte que sur le mot qui le suit immédiatement."
+      },
+      "ref": "Lab 1 — Opérateurs Google",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Tu veux vérifier que ton adresse mail n'apparaît pas dans des données volées publiées en ligne. Quelle requête suit la méthode du TP ?",
+      "choices": {
+        "A": "`filetype:pastebin \"mon.email@x.com\"`",
+        "B": "`link:pastebin.com \"mon.email@x.com\"`",
+        "C": "`related:pastebin.com \"mon.email@x.com\"`",
+        "D": "`site:pastebin.com \"mon.email@x.com\"`"
+      },
+      "answer": "D",
+      "explanation": "Les données volées sont souvent publiées sur Pastebin : on y limite la recherche avec site:.",
+      "why": {
+        "A": "filetype attend une extension de fichier (pdf, txt…), pas un site.",
+        "B": "link renvoie des pages qui pointent vers Pastebin.",
+        "C": "related renvoie des sites similaires à Pastebin, pas son contenu."
+      },
+      "ref": "Lab 1 — Informations sensibles",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que trouve le dork `intitle:index.of parent directory` ?",
+      "choices": {
+        "A": "Les fichiers index.html téléchargeables d'un site",
+        "B": "Les pages d'accueil des sites parents d'un domaine",
+        "C": "Des listings de répertoires exposés par un serveur web",
+        "D": "Les pages qui renvoient vers un répertoire parent"
+      },
+      "answer": "C",
+      "explanation": "Un serveur mal configuré affiche le contenu de ses dossiers, avec ce titre caractéristique.",
+      "why": {
+        "A": "Le dork porte sur le titre de la page, pas sur un type de fichier.",
+        "B": "« index of / parent directory » est le titre d'un listing de répertoire, pas d'une page d'accueil.",
+        "D": "Renvoyer vers un site se cherche avec link:."
+      },
+      "ref": "Lab 1 — Dorks classiques",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-008",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Que renvoie `link:example.com` ?",
+      "choices": {
+        "A": "Les pages de example.com avec « link » dans l'URL",
+        "B": "Les pages qui contiennent un lien vers example.com",
+        "C": "Les sites similaires à example.com",
+        "D": "Toutes les pages indexées de example.com"
+      },
+      "answer": "B",
+      "explanation": "link: liste les pages qui pointent vers le site donné.",
+      "why": {
+        "A": "Ce serait inurl:link avec site:example.com.",
+        "C": "C'est le rôle de related:.",
+        "D": "C'est le rôle de site:."
+      },
+      "ref": "Lab 1 — Dorks classiques",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle requête ramène les pages dont le contenu contient « mot de passe » **ou** « e-mail » ?",
+      "choices": {
+        "A": "`inurl:\"mot de passe\" OR inurl:e-mail`",
+        "B": "`intext:\"mot de passe\" AND intext:e-mail`",
+        "C": "`intitle:\"mot de passe\" OR intitle:e-mail`",
+        "D": "`intext:\"mot de passe\" OR intext:e-mail`"
+      },
+      "answer": "D",
+      "explanation": "intext: porte sur le contenu, et OR accepte l'une ou l'autre condition.",
+      "why": {
+        "A": "inurl cherche dans l'URL, pas dans le contenu.",
+        "B": "AND exige les deux mots à la fois.",
+        "C": "intitle cherche dans le titre, pas dans le contenu."
+      },
+      "ref": "Lab 1 — Combiner des dorks",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-010",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Que fait `site:it-connect.fr after:2021-05-01` ?",
+      "choices": {
+        "A": "Garde les pages du site référencées après le 1er mai 2021",
+        "B": "Garde seulement les pages du site publiées en mai 2021",
+        "C": "Garde les pages du site modifiées avant le 1er mai 2021",
+        "D": "Garde les pages du site qui citent la date 2021-05-01"
+      },
+      "answer": "A",
+      "explanation": "after: n'affiche que les résultats référencés après la date donnée.",
+      "why": {
+        "B": "after n'a pas de borne de fin.",
+        "C": "after garde ce qui est référencé après la date.",
+        "D": "after filtre sur la date de référencement, pas sur le texte."
+      },
+      "ref": "Lab 1 — Opérateurs Google",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-011",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Qu'est-ce que la GHDB (Google Hacking DataBase) ?",
+      "choices": {
+        "A": "Une base de vulnérabilités CVE maintenue par Google",
+        "B": "Une base de dorks prêts à l'emploi maintenue par Offensive Security",
+        "C": "Un outil de Kali qui automatise les requêtes Google",
+        "D": "Une archive des anciennes versions des sites web"
+      },
+      "answer": "B",
+      "explanation": "La GHDB regroupe des dorks qui révèlent des vulnérabilités, sur exploit-db.com.",
+      "why": {
+        "A": "Elle contient des requêtes Google (dorks), et Google ne la maintient pas.",
+        "C": "C'est une base de données consultable sur exploit-db.com, pas un outil.",
+        "D": "C'est Internet Archive."
+      },
+      "ref": "Lab 1 — GHDB",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "En te « hackant toi-même », tu trouves ton mot de passe habituel publié sur un site tiers. Que recommande le TP ?",
+      "choices": {
+        "A": "Demander la suppression au site ; le mot de passe peut rester",
+        "B": "Attendre la désindexation par Google, sans autre action",
+        "C": "Demander la suppression au site et invalider ce mot de passe au plus vite",
+        "D": "Changer de pseudonyme pour ne plus être retrouvé"
+      },
+      "answer": "C",
+      "explanation": "Supprimer ou faire supprimer les données, puis invalider au plus vite mot de passe et infos bancaires exposés.",
+      "why": {
+        "A": "Un mot de passe exposé doit être invalidé, même si la page disparaît.",
+        "B": "La donnée reste sur le site et le mot de passe reste exploitable.",
+        "D": "Le mot de passe exposé reste valable et réutilisable."
+      },
+      "ref": "Lab 1 — Informations sensibles",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-013",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Tu veux consulter la version d'un site telle qu'elle était il y a trois ans. Quel outil du TP utiliser ?",
+      "choices": {
+        "A": "Netcraft",
+        "B": "whois",
+        "C": "Internet Archive (archive.org)",
+        "D": "HTTrack"
+      },
+      "answer": "C",
+      "explanation": "Internet Archive archive le Web et donne accès aux anciennes versions des sites.",
+      "why": {
+        "A": "Netcraft donne des infos techniques sur les serveurs, pas l'historique des pages.",
+        "B": "whois donne les infos publiques du domaine.",
+        "D": "HTTrack copie la version actuelle du site."
+      },
+      "ref": "Lab 1 — Internet Archive",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-014",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Tu veux savoir quel type de serveur HTTP héberge un site, sans le scanner toi-même. Quel outil du TP convient ?",
+      "choices": {
+        "A": "nslookup",
+        "B": "Netcraft",
+        "C": "theHarvester",
+        "D": "Internet Archive"
+      },
+      "answer": "B",
+      "explanation": "Netcraft sonde Internet par nom de domaine et donne des infos techniques sur les serveurs HTTP.",
+      "why": {
+        "A": "Il interroge le DNS ; il ne décrit pas le serveur HTTP.",
+        "C": "Il collecte e-mails, sous-domaines et hôtes.",
+        "D": "Il conserve les anciennes pages, pas les infos techniques du serveur."
+      },
+      "ref": "Lab 1 — Netcraft",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-015",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi utilise-t-on HTTrack pendant la reconnaissance ?",
+      "choices": {
+        "A": "Afficher les anciennes versions archivées du site",
+        "B": "Lister les e-mails et sous-domaines du domaine",
+        "C": "Scanner les ports HTTP ouverts du serveur du site",
+        "D": "Copier le site en local pour l'explorer en laissant moins de traces"
+      },
+      "answer": "D",
+      "explanation": "Moins on passe de temps sur le site de la cible, moins on laisse de traces.",
+      "why": {
+        "A": "C'est le rôle d'Internet Archive.",
+        "B": "C'est le rôle de theHarvester.",
+        "C": "Le scan de ports relève de nmap, en phase d'analyse."
+      },
+      "ref": "Lab 1 — HTTrack",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-016",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi le TP exige-t-il une autorisation préalable avant d'utiliser HTTrack sur un site ?",
+      "choices": {
+        "A": "Le clonage d'un site est facile à repérer et jugé très offensif",
+        "B": "HTTrack lance un scan de vulnérabilités du serveur",
+        "C": "HTTrack modifie les fichiers présents sur le site cible",
+        "D": "HTTrack contourne l'authentification des pages"
+      },
+      "answer": "A",
+      "explanation": "Le NB du TP : clonage facile à repérer et considéré comme fortement offensif.",
+      "why": {
+        "B": "C'est le rôle de nmap --script vuln, pas de HTTrack.",
+        "C": "HTTrack ne fait que télécharger une copie.",
+        "D": "HTTrack copie ce qui est accessible, il ne contourne rien."
+      },
+      "ref": "Lab 1 — HTTrack",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-017",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Dans `httrack https://tryhackme.com/ -O /tmp/tryhackme`, quel est le rôle de `-O` ?",
+      "choices": {
+        "A": "Limiter la profondeur de copie des liens",
+        "B": "Choisir le fichier de log des erreurs",
+        "C": "Travailler hors ligne, sans contacter le site",
+        "D": "Indiquer le dossier où la copie locale est enregistrée"
+      },
+      "answer": "D",
+      "explanation": "-O fixe le dossier de sortie ; on fait ensuite cd /tmp/tryhackme pour parcourir la copie.",
+      "why": {
+        "A": "-O ne porte pas sur la profondeur ; il désigne la sortie.",
+        "B": "-O est le dossier de sortie, d'où le cd /tmp/tryhackme ensuite.",
+        "C": "HTTrack contacte le site pour le copier."
+      },
+      "ref": "Lab 1 — HTTrack",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-018",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que fait l'option `-l 10` dans `theHarvester -d syngress.com -l 10 -b google` ?",
+      "choices": {
+        "A": "Elle limite à 10 le nombre de résultats renvoyés",
+        "B": "Elle attend 10 secondes entre deux requêtes",
+        "C": "Elle interroge 10 sources publiques",
+        "D": "Elle explore 10 niveaux de sous-domaines"
+      },
+      "answer": "A",
+      "explanation": "-d fixe le domaine, -l limite le nombre de résultats, -b choisit la source.",
+      "why": {
+        "B": "-l n'est pas un délai.",
+        "C": "La source est choisie avec -b (ici google).",
+        "D": "-l limite le nombre de résultats, pas une profondeur."
+      },
+      "ref": "Lab 1 — theHarvester",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-019",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quelle commande liste e-mails et sous-domaines de x.com, avec 100 résultats au plus, dans toutes les sources connues ?",
+      "choices": {
+        "A": "`theHarvester -l x.com -d 100 -b all`",
+        "B": "`theHarvester -b x.com -l 100 -d all`",
+        "C": "`theHarvester -d x.com -l 100 -b all`",
+        "D": "`theHarvester -d x.com -b 100 -l all`"
+      },
+      "answer": "C",
+      "explanation": "-d domaine, -l limite, -b source ; -b all interroge tous les référentiels reconnus.",
+      "why": {
+        "A": "-l et -d sont inversés.",
+        "B": "-b et -d sont inversés : -d est le domaine, -b la source.",
+        "D": "-b et -l sont inversés : -l est la limite, -b la source."
+      },
+      "ref": "Lab 1 — theHarvester",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-020",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi dit-on que theHarvester fait de la reconnaissance **passive** ?",
+      "choices": {
+        "A": "Il n'envoie à la cible que des paquets ICMP",
+        "B": "Il interroge des sources publiques au lieu des serveurs de la cible",
+        "C": "Il copie le site de la cible pour l'analyser hors ligne",
+        "D": "Il se limite par défaut à dix résultats"
+      },
+      "answer": "B",
+      "explanation": "Il passe par Google, Bing, PGP, Exalead… sans contacter directement la cible.",
+      "why": {
+        "A": "theHarvester n'envoie pas de pings ; ping et fping le font.",
+        "C": "C'est HTTrack, qui reste très offensif.",
+        "D": "La limite (-l) n'a rien à voir avec le caractère passif."
+      },
+      "ref": "Lab 1 — theHarvester",
+      "source": "notes-tp1"
+    },
+    {
+      "id": "tp-crypto-recon-021",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Que donne `whois syngress.com` ?",
+      "choices": {
+        "A": "Les e-mails des employés trouvés via Google et Bing",
+        "B": "Les infos publiques du domaine : serveurs DNS, IP, propriétaire, dates",
+        "C": "Les anciennes versions archivées du site",
+        "D": "La liste des ports ouverts sur le serveur web"
+      },
+      "answer": "B",
+      "explanation": "whois recueille les informations publiques d'un domaine, en ligne de commande ou sur whois.net.",
+      "why": {
+        "A": "C'est le travail de theHarvester.",
+        "C": "C'est Internet Archive.",
+        "D": "C'est le travail de nmap."
+      },
+      "ref": "Lab 1 — Whois",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-022",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Avec la commande host, comment trouver le serveur de messagerie de syngress.com ?",
+      "choices": {
+        "A": "`whois -t mx syngress.com`",
+        "B": "`host -t ns syngress.com`",
+        "C": "`host syngress.com`",
+        "D": "`host -t mx syngress.com`"
+      },
+      "answer": "D",
+      "explanation": "L'enregistrement MX désigne le serveur de messagerie ; avec host, on le demande par -t mx.",
+      "why": {
+        "A": "Le TP utilise host ou nslookup pour le type MX, pas whois.",
+        "B": "Le type NS donne les serveurs de noms, pas le serveur mail.",
+        "C": "Sans type, host renvoie l'adresse IP du nom."
+      },
+      "ref": "Lab 1 — Host",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-recon-023",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans une session interactive `nslookup`, quelle commande taper avant `syngress.com` pour obtenir ses serveurs de messagerie ?",
+      "choices": {
+        "A": "`set type=ns`",
+        "B": "`server mx`",
+        "C": "`set type=mx`",
+        "D": "`-t mx`"
+      },
+      "answer": "C",
+      "explanation": "set type=mx recherche le ou les serveurs de messagerie d'un domaine.",
+      "why": {
+        "A": "NS désigne les serveurs de noms, pas de messagerie.",
+        "B": "server change le serveur DNS interrogé, pas le type d'enregistrement.",
+        "D": "-t mx est l'option de host, pas une commande nslookup."
+      },
+      "ref": "Lab 1 — NSLookup",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-024",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que fait `host 132.203.210.235` ?",
+      "choices": {
+        "A": "Une résolution inverse : il traduit l'IP en nom d'hôte",
+        "B": "Il affiche le propriétaire du bloc d'adresses",
+        "C": "Il cherche le serveur mail associé à cette IP",
+        "D": "Il envoie un ping ICMP à cette adresse"
+      },
+      "answer": "A",
+      "explanation": "host traduit un nom en IP, et dans l'autre sens une IP en nom.",
+      "why": {
+        "B": "C'est plutôt le rôle de whois.",
+        "C": "Le serveur mail se demande avec -t mx sur un domaine.",
+        "D": "C'est ping ; host interroge le DNS."
+      },
+      "ref": "Lab 1 — Host",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-025",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Sur un poste **Windows**, tu veux interroger les serveurs DNS de façon détaillée. Quel outil du TP choisir ?",
+      "choices": {
+        "A": "HTTrack",
+        "B": "host",
+        "C": "nslookup",
+        "D": "theHarvester"
+      },
+      "answer": "C",
+      "explanation": "nslookup interroge les DNS plus en détail que host et existe sous Linux et Windows.",
+      "why": {
+        "A": "HTTrack copie des sites, il n'interroge pas le DNS.",
+        "B": "Le TP le présente comme installé sur la plupart des Linux, et moins détaillé.",
+        "D": "Il collecte e-mails et sous-domaines ; il est intégré à Kali."
+      },
+      "ref": "Lab 1 — NSLookup",
+      "source": "notes-tp1"
+    },
+    {
+      "id": "tp-crypto-recon-026",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Tu veux découvrir les sous-domaines de la cible sans la contacter, puis obtenir leurs adresses IP. Quel enchaînement d'outils convient ?",
+      "choices": {
+        "A": "theHarvester, puis host",
+        "B": "Netcraft, puis Internet Archive",
+        "C": "host, puis theHarvester",
+        "D": "whois, puis HTTrack"
+      },
+      "answer": "A",
+      "explanation": "theHarvester catalogue les sous-domaines via des sources publiques ; host traduit ensuite chaque nom en IP.",
+      "why": {
+        "B": "Aucun des deux ne liste les sous-domaines ni ne résout d'IP.",
+        "C": "Il faut d'abord les noms (theHarvester) avant de les résoudre (host).",
+        "D": "HTTrack copie un site ; il ne résout pas de noms en IP."
+      },
+      "ref": "Lab 1 — theHarvester, Host",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-027",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel dork cherche des fichiers Excel contenant des identifiants ?",
+      "choices": {
+        "A": "`intitle:xlsx username password`",
+        "B": "`filetype:xlsx username password`",
+        "C": "`intext:xlsx username password`",
+        "D": "`site:xlsx username password`"
+      },
+      "answer": "B",
+      "explanation": "filetype: filtre l'extension ; les mots suivants doivent apparaître dans le fichier.",
+      "why": {
+        "A": "intitle cherche « xlsx » dans le titre d'une page, pas le type de fichier.",
+        "C": "intext cherche le mot « xlsx » dans le contenu.",
+        "D": "site attend un domaine, pas une extension."
+      },
+      "ref": "Lab 1 — Dorks classiques",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-028",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Quel dork du TP sert à trouver des caméras IP exposées ?",
+      "choices": {
+        "A": "`filetype:shtml camera`",
+        "B": "`intitle:/view/index.shtml`",
+        "C": "`related:/view/index.shtml`",
+        "D": "`inurl:/view/index.shtml`"
+      },
+      "answer": "D",
+      "explanation": "Ces caméras exposent une page à un chemin connu ; inurl: le cherche dans l'URL.",
+      "why": {
+        "A": "Ce n'est pas le dork du TP ; il ramène n'importe quel .shtml citant « camera ».",
+        "B": "Ce chemin apparaît dans l'URL, pas dans le titre.",
+        "C": "related attend un domaine."
+      },
+      "ref": "Lab 1 — Opérateurs Google",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-029",
+      "difficulty": "easy",
+      "tier": "bonus",
+      "question": "À quoi sert de glisser une de tes photos dans la barre de recherche Google Images ?",
+      "choices": {
+        "A": "Trouver les autres photos prises le même jour",
+        "B": "Supprimer la photo des résultats de Google",
+        "C": "Retrouver les métadonnées GPS de la photo",
+        "D": "Trouver les pages où elle apparaît, et voir si on la réutilise"
+      },
+      "answer": "D",
+      "explanation": "La recherche inversée liste les pages où l'image apparaît, y compris celles qui te concernent.",
+      "why": {
+        "A": "La recherche inversée cherche cette image, pas une date.",
+        "B": "La recherche ne supprime rien.",
+        "C": "La recherche inversée cherche des pages, pas des métadonnées."
+      },
+      "ref": "Lab 1 — Les images",
+      "source": "lab1"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "tp-crypto-recon-f001",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 5 phases du hacking éthique ?",
+      "back": "Reconnaissance → Scanning → Gaining Access → Maintaining Access → Covering Tracks.",
+      "ref": "Les 5 phases",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-recon-f002",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Google Dork ?",
+      "back": "Une recherche Google construite avec des opérateurs pour trouver des infos exposées ou des vulnérabilités sur une cible. Base prête à l'emploi : GHDB.",
+      "ref": "Lab 1 — GHDB",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-f003",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "intitle / inurl / intext ?",
+      "back": "intitle : mot dans le titre. inurl : mot dans l'URL. intext : mot dans le contenu. Les variantes all… exigent tous les mots.",
+      "ref": "Lab 1 — Opérateurs",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-f004",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "site: / link: / related: ?",
+      "back": "site: pages d'un domaine. link: pages qui pointent vers le site. related: sites similaires.",
+      "ref": "Lab 1 — Opérateurs",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-f005",
+      "kind": "definition",
+      "tier": "core",
+      "front": "theHarvester : options -d, -l, -b ?",
+      "back": "-d domaine cible, -l nombre max de résultats, -b source publique (google, bing…, all = toutes).",
+      "ref": "Lab 1 — theHarvester",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-f006",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "whois / host / nslookup ?",
+      "back": "whois : infos publiques du domaine. host : nom ↔ IP. nslookup : interrogation DNS détaillée (Linux et Windows).",
+      "ref": "Lab 1 — Whois, Host, NSLookup",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-f007",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Trouver le serveur mail d'un domaine ?",
+      "back": "`host -t mx domaine`, ou nslookup puis `set type=mx` et le domaine.",
+      "ref": "Lab 1 — NSLookup",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-recon-f008",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Internet Archive / Netcraft / HTTrack ?",
+      "back": "Archive : anciennes versions du site. Netcraft : infos techniques du serveur. HTTrack : copie locale (autorisation obligatoire).",
+      "ref": "Lab 1 — Outils",
+      "source": "lab1"
+    },
+    {
+      "id": "tp-crypto-recon-f009",
+      "kind": "why",
+      "tier": "bonus",
+      "front": "Pourquoi vérifier site:pastebin.com ?",
+      "back": "Les données volées sont souvent publiées sur Pastebin.",
+      "ref": "Lab 1 — Informations sensibles",
+      "source": "lab1"
+    }
+  ]
+}

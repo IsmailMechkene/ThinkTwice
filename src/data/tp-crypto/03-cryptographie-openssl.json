@@ -1,0 +1,752 @@
+{
+  "id": "crypto",
+  "title": "Lab 4 : Cryptographie avec OpenSSL",
+  "order": 3,
+  "description": "Clés RSA, empreinte SHA-256, chiffrement hybride AES-256-CBC + RSA-OAEP, signature RSA-PSS et vérification.",
+  "questions": [
+    {
+      "id": "tp-crypto-crypto-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans le Lab 4, Alice envoie un fichier à Bob. Quelles propriétés le TP veut-il garantir ?",
+      "choices": {
+        "A": "Disponibilité, intégrité et anonymat d'Alice",
+        "B": "Intégrité seulement, via l'empreinte SHA-256",
+        "C": "Confidentialité, disponibilité et traçabilité",
+        "D": "Confidentialité, intégrité et authenticité de l'origine"
+      },
+      "answer": "D",
+      "explanation": "Seul Bob doit lire (confidentialité), sans modification (intégrité), en étant sûr que c'est Alice (origine).",
+      "why": {
+        "A": "Le TP ne traite ni de disponibilité ni d'anonymat.",
+        "B": "Le TP chiffre aussi le fichier et le signe.",
+        "C": "Il manque l'intégrité et l'origine, au cœur du TP."
+      },
+      "ref": "Lab 4 — Contexte et objectifs",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Alice doit protéger la clé AES pour que **seul Bob** puisse la récupérer. Avec quelle clé la chiffre-t-elle ?",
+      "choices": {
+        "A": "La clé privée d'Alice",
+        "B": "La clé publique de Bob",
+        "C": "La clé privée de Bob",
+        "D": "La clé publique d'Alice"
+      },
+      "answer": "B",
+      "explanation": "On chiffre avec la clé publique du destinataire ; seul le détenteur de la clé privée correspondante déchiffre.",
+      "why": {
+        "A": "La clé privée d'Alice sert à signer, pas à chiffrer pour Bob.",
+        "C": "Alice ne possède pas la clé privée de Bob, qui ne doit jamais circuler.",
+        "D": "Seule Alice pourrait alors déchiffrer."
+      },
+      "ref": "Lab 4 — Partie C",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-003",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Avec quelle clé Alice signe-t-elle message.txt ?",
+      "choices": {
+        "A": "La clé publique de Bob",
+        "B": "La clé AES de session",
+        "C": "Sa propre clé privée",
+        "D": "Sa clé publique"
+      },
+      "answer": "C",
+      "explanation": "Signer prouve l'origine : seule Alice détient sa clé privée.",
+      "why": {
+        "A": "Elle sert à chiffrer pour Bob, pas à signer.",
+        "B": "La clé AES chiffre les données ; la signature est RSA.",
+        "D": "Une clé publique est connue de tous : tout le monde pourrait signer."
+      },
+      "ref": "Lab 4 — Partie D",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-004",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Avec quelle clé Bob vérifie-t-il la signature d'Alice ?",
+      "choices": {
+        "A": "La clé publique d'Alice",
+        "B": "La clé privée de Bob",
+        "C": "La clé privée d'Alice",
+        "D": "La clé publique de Bob"
+      },
+      "answer": "A",
+      "explanation": "La vérification utilise la clé publique de l'expéditeur, celle qu'Alice a transmise.",
+      "why": {
+        "B": "Elle sert à déchiffrer la clé de session, pas à vérifier Alice.",
+        "C": "Bob ne doit jamais l'avoir.",
+        "D": "Elle n'a aucun lien avec la paire de clés qui a signé."
+      },
+      "ref": "Lab 4 — Partie D",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Bob reçoit session.enc. Quel fichier doit-il passer à `-inkey` pour récupérer la clé AES ?",
+      "choices": {
+        "A": "`alice/alice_public.pem`",
+        "B": "`bob/bob_public.pem`",
+        "C": "`bob/bob_private.pem`",
+        "D": "`alice/alice_private.pem`"
+      },
+      "answer": "C",
+      "explanation": "`openssl pkeyutl -decrypt -inkey bob/bob_private.pem …` : seul Bob peut ouvrir session.enc.",
+      "why": {
+        "A": "session.enc a été chiffré pour Bob, pas avec la paire d'Alice.",
+        "B": "La clé publique a servi à chiffrer ; elle ne déchiffre pas.",
+        "D": "Bob n'a pas, et ne doit pas avoir, la clé privée d'Alice."
+      },
+      "ref": "Lab 4 — Partie C, déchiffrement côté Bob",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que fait cette commande ?",
+      "code": "openssl pkey -in alice/alice_private.pem -pubout -out alice/alice_public.pem",
+      "choices": {
+        "A": "Elle chiffre la clé privée avec un mot de passe",
+        "B": "Elle génère une nouvelle paire de clés RSA",
+        "C": "Elle convertit la clé privée en certificat",
+        "D": "Elle extrait la clé publique à partir de la clé privée"
+      },
+      "answer": "D",
+      "explanation": "pkey -pubout lit la clé privée et écrit sa clé publique correspondante.",
+      "why": {
+        "A": "-pubout écrit la partie publique, il ne chiffre rien.",
+        "B": "La génération se fait avec genpkey.",
+        "C": "Aucun certificat n'est produit dans le TP."
+      },
+      "ref": "Lab 4 — Partie A",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi le TP lance-t-il `chmod 600 alice/alice_private.pem` ?",
+      "choices": {
+        "A": "Pour chiffrer le fichier de clé sur le disque",
+        "B": "Pour que seul le propriétaire puisse lire et écrire la clé",
+        "C": "Pour rendre la clé exécutable par son propriétaire",
+        "D": "Pour rendre la clé lisible par tous, en lecture seule"
+      },
+      "answer": "B",
+      "explanation": "La clé privée doit rester secrète : 600 donne lecture/écriture au propriétaire seul.",
+      "why": {
+        "A": "chmod change des permissions, il ne chiffre pas.",
+        "C": "600 = lecture + écriture, sans exécution.",
+        "D": "600 retire tout droit au groupe et aux autres."
+      },
+      "ref": "Lab 4 — Partie A",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans `openssl pkey -pubin -in alice/alice_public.pem -text -noout`, quel est le rôle de `-pubin` ?",
+      "choices": {
+        "A": "Indiquer que le fichier d'entrée est une clé publique",
+        "B": "Exporter la clé publique dans un fichier",
+        "C": "Afficher la clé sans la réécrire",
+        "D": "Chiffrer le fichier avec la clé publique"
+      },
+      "answer": "A",
+      "explanation": "Par défaut pkey attend une clé privée ; -pubin dit que l'entrée est publique.",
+      "why": {
+        "B": "C'est -pubout.",
+        "C": "C'est le rôle de -text -noout.",
+        "D": "pkey n'est pas une commande de chiffrement."
+      },
+      "ref": "Lab 4 — Partie A",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi Alice ne doit-elle jamais transmettre alice_private.pem ?",
+      "choices": {
+        "A": "Son détenteur pourrait signer à sa place et lire ce qui lui est destiné",
+        "B": "Elle ne sert qu'à chiffrer, donc elle est inutile à Bob",
+        "C": "Elle est liée à la machine d'Alice et ne marche pas ailleurs",
+        "D": "Elle ne révèle rien, mais elle est trop volumineuse"
+      },
+      "answer": "A",
+      "explanation": "Quiconque possède la clé privée peut usurper Alice (signer) et déchiffrer ses messages.",
+      "why": {
+        "B": "Elle sert à signer et à déchiffrer, d'où le danger.",
+        "C": "Une clé .pem fonctionne sur n'importe quelle machine.",
+        "D": "Toute la sécurité repose sur son secret."
+      },
+      "ref": "Lab 4 — Question 2",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Alice calcule l'empreinte de message.txt avec `sha256sum`, puis avec `openssl dgst -sha256`. Que constate-t-elle ?",
+      "choices": {
+        "A": "Deux empreintes différentes, une par outil",
+        "B": "Les deux commandes affichent la même empreinte",
+        "C": "Même longueur, mais valeurs différentes",
+        "D": "openssl ajoute un sel, l'empreinte change à chaque fois"
+      },
+      "answer": "B",
+      "explanation": "Le TP le vérifie : les deux outils calculent la même fonction SHA-256.",
+      "why": {
+        "A": "SHA-256 est déterministe : même entrée, même empreinte.",
+        "C": "Le résultat est identique, pas seulement la longueur.",
+        "D": "dgst -sha256 ne met aucun sel."
+      },
+      "ref": "Lab 4 — Partie B",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Combien de caractères hexadécimaux compte l'empreinte SHA-256 d'un fichier de 2 Go ?",
+      "choices": {
+        "A": "Un nombre proportionnel à la taille du fichier",
+        "B": "32, soit 256 bits divisés par 8",
+        "C": "64, quelle que soit la taille du fichier",
+        "D": "256, un caractère par bit"
+      },
+      "answer": "C",
+      "explanation": "Une empreinte est un résumé de taille fixe : 256 bits = 64 caractères hexadécimaux.",
+      "why": {
+        "A": "Une empreinte a une taille fixe.",
+        "B": "256 bits = 32 octets, mais chaque octet s'écrit en 2 caractères hexa.",
+        "D": "Un caractère hexa code 4 bits."
+      },
+      "ref": "Lab 4 — Partie B",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Peut-on retrouver message.txt à partir de son empreinte SHA-256 ?",
+      "choices": {
+        "A": "Oui, avec `openssl dgst -d` pour inverser",
+        "B": "Oui, si le fichier fait moins de 256 bits",
+        "C": "Oui, avec la clé publique d'Alice",
+        "D": "Non : SHA-256 est une fonction à sens unique, sans clé"
+      },
+      "answer": "D",
+      "explanation": "SHA-256 ne chiffre pas : il produit un résumé qui ne permet pas de remonter au document.",
+      "why": {
+        "A": "On ne « déchiffre » pas un hash : il n'y a rien à inverser.",
+        "B": "Même pour un petit fichier, le hachage reste à sens unique.",
+        "C": "SHA-256 n'utilise aucune clé."
+      },
+      "ref": "Lab 4 — Question 3",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "On change un seul caractère de message.txt, puis on recalcule son SHA-256. Que se passe-t-il ?",
+      "choices": {
+        "A": "L'empreinte change complètement",
+        "B": "Un seul caractère de l'empreinte change",
+        "C": "L'empreinte reste la même, la taille n'a pas changé",
+        "D": "Seuls les derniers caractères changent"
+      },
+      "answer": "A",
+      "explanation": "C'est l'effet avalanche : un changement minime donne une empreinte totalement différente.",
+      "why": {
+        "B": "Le hachage n'est pas proportionnel au changement.",
+        "C": "Toute modification du contenu change l'empreinte.",
+        "D": "Tous les caractères peuvent changer."
+      },
+      "ref": "Lab 4 — Question 3",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-014",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Que produit `openssl rand -hex 32` dans le TP ?",
+      "choices": {
+        "A": "256 octets aléatoires, soit 2048 bits",
+        "B": "32 octets aléatoires (256 bits), écrits en 64 caractères hexa",
+        "C": "32 caractères hexa, soit 128 bits",
+        "D": "32 bits aléatoires, écrits en 8 caractères hexa"
+      },
+      "answer": "B",
+      "explanation": "rand -hex N affiche N octets aléatoires en hexa : 32 octets = la clé AES-256.",
+      "why": {
+        "A": "256 est la taille en bits, pas en octets.",
+        "C": "32 octets s'écrivent en 64 caractères hexa.",
+        "D": "L'argument compte des octets, pas des bits."
+      },
+      "ref": "Lab 4 — Partie C",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-015",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "À quoi sert l'IV en mode AES-256-CBC ?",
+      "choices": {
+        "A": "À signer le message chiffré",
+        "B": "À vérifier l'intégrité du fichier reçu",
+        "C": "À remplacer la clé AES si elle est perdue",
+        "D": "À rendre différents deux chiffrements du même texte"
+      },
+      "answer": "D",
+      "explanation": "L'IV est une valeur aléatoire qui fait varier le chiffré d'un même texte en CBC.",
+      "why": {
+        "A": "La signature se fait avec RSA-PSS.",
+        "B": "L'intégrité est vérifiée par la signature et l'empreinte.",
+        "C": "Sans la clé, l'IV seul ne permet pas de déchiffrer."
+      },
+      "ref": "Lab 4 — Rappels théoriques",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-016",
+      "difficulty": "hard",
+      "tier": "bonus",
+      "question": "Dans le TP, l'IV est chiffré avec la clé AES dans session.enc. Est-il secret en théorie ?",
+      "choices": {
+        "A": "Non, et on peut réutiliser le même IV à chaque fois",
+        "B": "Oui, c'est une seconde clé AES de 128 bits",
+        "C": "Non, mais le TP le protège avec la clé par commodité",
+        "D": "Oui, sinon on retrouve le message sans la clé"
+      },
+      "answer": "C",
+      "explanation": "L'IV n'est pas secret en théorie ; ici il voyage avec la clé dans session.txt, chiffré en RSA-OAEP.",
+      "why": {
+        "A": "L'IV doit être aléatoire, sinon deux chiffrés d'un même texte seraient identiques.",
+        "B": "L'IV n'est pas une clé ; il fait seulement varier le chiffré.",
+        "D": "L'IV seul ne donne pas le message : la clé reste nécessaire."
+      },
+      "ref": "Lab 4 — Rappels théoriques",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-017",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "À la fin des parties C et D, quels fichiers Alice envoie-t-elle à Bob ?",
+      "choices": {
+        "A": "message.enc, session.enc et message.sig",
+        "B": "message.enc et session.txt",
+        "C": "message.txt et message.sig",
+        "D": "message.enc, session.enc et alice_private.pem"
+      },
+      "answer": "A",
+      "explanation": "Le document chiffré, la clé de session chiffrée pour Bob, et la signature.",
+      "why": {
+        "B": "session.txt contient la clé en clair : il ne doit pas être transmis.",
+        "C": "message.txt est en clair : il n'y aurait aucune confidentialité.",
+        "D": "Une clé privée ne se transmet jamais."
+      },
+      "ref": "Lab 4 — Schéma global",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-018",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Pourquoi Alice chiffre-t-elle le fichier avec AES plutôt qu'avec RSA directement ?",
+      "choices": {
+        "A": "AES garantit en plus l'authenticité d'Alice",
+        "B": "RSA est lent et limité à un petit bloc, AES non",
+        "C": "AES est asymétrique, donc plus sûr pour l'échange",
+        "D": "RSA ne sait pas chiffrer de fichiers texte"
+      },
+      "answer": "B",
+      "explanation": "C'est le chiffrement hybride : AES pour les données, RSA seulement pour la petite clé de session.",
+      "why": {
+        "A": "L'authenticité vient de la signature RSA-PSS.",
+        "C": "AES est symétrique ; RSA est asymétrique.",
+        "D": "RSA chiffre des octets ; sa limite est la taille, pas le format."
+      },
+      "ref": "Lab 4 — Question 4",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-019",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "session.txt contient la clé (64 caractères hexa) et l'IV (32 caractères), plus deux retours à la ligne, soit 98 octets. Peut-on le chiffrer directement en RSA-OAEP 2048 bits avec SHA-256 ?",
+      "choices": {
+        "A": "Non : il faut d'abord le chiffrer avec AES",
+        "B": "Non : RSA 2048 ne chiffre que 32 octets",
+        "C": "Oui : RSA n'a aucune limite de taille",
+        "D": "Oui : c'est sous la limite d'environ 190 octets"
+      },
+      "answer": "D",
+      "explanation": "En 2048 bits avec OAEP-SHA256, RSA chiffre environ 190 octets : assez pour clé + IV.",
+      "why": {
+        "A": "C'est le message qu'on chiffre en AES ; la clé de session passe en RSA.",
+        "B": "La limite est d'environ 190 octets avec OAEP-SHA256 en 2048 bits.",
+        "C": "RSA est limité à un bloc plus petit que la clé."
+      },
+      "ref": "Lab 4 — Question 4",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-020",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle commande chiffre echanges/session.txt pour Bob, comme dans le TP ?",
+      "choices": {
+        "A": "`openssl dgst -sign bob/bob_public.pem …`",
+        "B": "`openssl pkeyutl -encrypt -inkey bob/bob_private.pem …`",
+        "C": "`openssl pkeyutl -encrypt -pubin -inkey bob/bob_public.pem …`",
+        "D": "`openssl enc -aes-256-cbc -inkey bob/bob_public.pem …`"
+      },
+      "answer": "C",
+      "explanation": "pkeyutl -encrypt fait le chiffrement RSA ; -pubin indique que la clé passée est publique.",
+      "why": {
+        "A": "dgst -sign signe, et avec une clé privée.",
+        "B": "On chiffre avec la clé publique de Bob, pas sa clé privée.",
+        "D": "enc fait du chiffrement symétrique ; il ne prend pas de clé RSA."
+      },
+      "ref": "Lab 4 — Partie C",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-021",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans le TP, où utilise-t-on OAEP et où utilise-t-on PSS ?",
+      "choices": {
+        "A": "OAEP et PSS servent tous deux à la signature",
+        "B": "OAEP pour chiffrer la clé de session, PSS pour signer",
+        "C": "OAEP pour le chiffrement AES, PSS pour RSA",
+        "D": "PSS pour chiffrer la clé de session, OAEP pour signer"
+      },
+      "answer": "B",
+      "explanation": "OAEP : bourrage aléatoire pour le chiffrement RSA. PSS : bourrage avec sel pour la signature RSA.",
+      "why": {
+        "A": "OAEP est le bourrage du chiffrement RSA.",
+        "C": "Les deux sont des bourrages RSA ; AES n'en utilise aucun ici.",
+        "D": "C'est l'inverse."
+      },
+      "ref": "Lab 4 — Rappels théoriques",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-022",
+      "difficulty": "easy",
+      "tier": "bonus",
+      "question": "Que récupère `AES_IV=$(sed -n '2p' bob/session_recuperee.txt)` ?",
+      "choices": {
+        "A": "La signature d'Alice",
+        "B": "La clé AES, écrite sur la 2e ligne",
+        "C": "L'IV, écrit sur la 2e ligne du fichier",
+        "D": "L'empreinte SHA-256 du message"
+      },
+      "answer": "C",
+      "explanation": "Alice a écrit la clé puis l'IV avec `printf '%s\\n%s\\n'` ; `sed -n '2p'` lit la 2e ligne.",
+      "why": {
+        "A": "La signature est dans message.sig.",
+        "B": "La clé est sur la 1re ligne (sed -n '1p').",
+        "D": "session_recuperee.txt contient seulement la clé et l'IV."
+      },
+      "ref": "Lab 4 — Partie C, déchiffrement côté Bob",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-023",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans `openssl enc -d -aes-256-cbc -K \"$AES_KEY\" -iv \"$AES_IV\" …`, que signifie `-d` ?",
+      "choices": {
+        "A": "Calculer l'empreinte (digest) du fichier",
+        "B": "Afficher le résultat en mode débogage",
+        "C": "Dériver la clé à partir d'un mot de passe",
+        "D": "Déchiffrer au lieu de chiffrer"
+      },
+      "answer": "D",
+      "explanation": "Même commande enc que pour chiffrer, avec -d, la même clé et le même IV.",
+      "why": {
+        "A": "Les empreintes se calculent avec openssl dgst.",
+        "B": "Dans enc, -d signifie déchiffrer.",
+        "C": "La clé est donnée directement en hexa avec -K."
+      },
+      "ref": "Lab 4 — Partie C",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-024",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Ève intercepte message.enc et session.enc, et connaît les deux clés publiques. Que peut-elle lire ?",
+      "choices": {
+        "A": "Rien : il faut la clé privée de Bob pour obtenir la clé AES",
+        "B": "Le message, avec la clé publique d'Alice",
+        "C": "Le message, avec la clé publique de Bob",
+        "D": "La clé AES, car OAEP n'est qu'un bourrage"
+      },
+      "answer": "A",
+      "explanation": "Sans bob_private.pem, session.enc reste fermé, donc message.enc aussi.",
+      "why": {
+        "B": "La paire d'Alice ne sert pas au chiffrement ici.",
+        "C": "La clé publique a servi à chiffrer ; elle ne déchiffre pas.",
+        "D": "Le bourrage OAEP s'ajoute au chiffrement RSA, il ne le remplace pas."
+      },
+      "ref": "Lab 4 — Partie C",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-025",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Alice a signé documents/message.txt. Bob vérifie la signature sur bob/message_dechiffre.txt. Quel résultat attendre ?",
+      "choices": {
+        "A": "Verified OK, car le fichier déchiffré est identique à l'original",
+        "B": "Échec, car la signature porte sur message.enc",
+        "C": "Verified OK, à condition de re-chiffrer le fichier",
+        "D": "Échec, car Bob doit vérifier avec sa clé privée"
+      },
+      "answer": "A",
+      "explanation": "Le déchiffrement redonne exactement message.txt : la signature correspond.",
+      "why": {
+        "B": "Alice a signé message.txt, le document en clair.",
+        "C": "La vérification se fait sur le document en clair.",
+        "D": "Bob vérifie avec la clé publique d'Alice, ce qu'il fait ici."
+      },
+      "ref": "Lab 4 — Partie D",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-026",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Bob ajoute une ligne à message_modifie.txt, puis relance la vérification. Pourquoi obtient-il « Verification failure » ?",
+      "choices": {
+        "A": "La clé publique d'Alice a expiré entre-temps",
+        "B": "L'empreinte du fichier modifié ne correspond plus à celle signée",
+        "C": "Le sel PSS a changé entre les deux commandes",
+        "D": "Le fichier modifié n'est plus chiffré"
+      },
+      "answer": "B",
+      "explanation": "La signature est liée au document original via son empreinte SHA-256.",
+      "why": {
+        "A": "Les clés du TP n'ont pas de date d'expiration.",
+        "C": "Le sel est géré par le schéma PSS ; c'est le contenu qui a changé.",
+        "D": "La vérification porte sur le clair, chiffré ou non."
+      },
+      "ref": "Lab 4 — Question 5",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-027",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "La signature RSA-PSS de message.txt garantit-elle sa confidentialité ?",
+      "choices": {
+        "A": "Oui, car elle utilise la clé privée d'Alice",
+        "B": "Oui, car message.sig contient le document chiffré",
+        "C": "Oui, seul Bob peut lire un document signé",
+        "D": "Non : elle garantit l'intégrité et l'origine, pas la confidentialité"
+      },
+      "answer": "D",
+      "explanation": "La confidentialité vient du chiffrement AES, pas de la signature.",
+      "why": {
+        "A": "Signer ne chiffre pas le document.",
+        "B": "message.sig ne contient que la signature.",
+        "C": "Toute personne qui a le document peut le lire et vérifier la signature."
+      },
+      "ref": "Lab 4 — Question 5",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-028",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle propriété la signature apporte-t-elle, que ni le hash seul ni le chiffrement n'apportent ?",
+      "choices": {
+        "A": "La simple détection d'une modification",
+        "B": "La rapidité de chiffrement des gros fichiers",
+        "C": "L'authenticité de l'origine et la non-répudiation",
+        "D": "La confidentialité du document"
+      },
+      "answer": "C",
+      "explanation": "Hash = intégrité. Chiffrement = confidentialité. Signature = intégrité + authenticité + non-répudiation.",
+      "why": {
+        "A": "Un hash seul le fait déjà.",
+        "B": "C'est l'avantage d'AES.",
+        "D": "C'est le rôle du chiffrement."
+      },
+      "ref": "Lab 4 — À retenir",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-029",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Mallory remplace la clé publique qu'Alice envoie à Bob par la sienne, puis signe un faux message. Bob vérifie avec la clé reçue. Que se passe-t-il ?",
+      "choices": {
+        "A": "Verification failure, car le message est faux",
+        "B": "Verified OK, seulement si Mallory a la clé AES",
+        "C": "Échec, car Mallory n'a pas la clé privée d'Alice",
+        "D": "Verified OK : d'où le besoin de certificats (PKI)"
+      },
+      "answer": "D",
+      "explanation": "La confiance dans une signature dépend de la confiance dans la clé publique.",
+      "why": {
+        "A": "Mathématiquement, la signature correspond à la clé reçue.",
+        "B": "La signature n'utilise pas la clé AES.",
+        "C": "Bob vérifie avec la clé de Mallory, qui correspond à sa clé privée."
+      },
+      "ref": "Lab 4 — Rappels théoriques",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-030",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel est le principal problème du chiffrement symétrique, que le TP résout avec RSA ?",
+      "choices": {
+        "A": "Sa lenteur sur les gros fichiers",
+        "B": "La taille limitée des données chiffrées",
+        "C": "Comment partager la clé secrète avec le destinataire",
+        "D": "L'impossibilité de déchiffrer sans IV public"
+      },
+      "answer": "C",
+      "explanation": "Une seule clé partagée : il faut la transmettre sans la révéler, d'où RSA-OAEP.",
+      "why": {
+        "A": "Le symétrique est rapide : c'est RSA qui est lent.",
+        "B": "C'est la limite de RSA, pas d'AES.",
+        "D": "L'IV n'est pas un problème de partage de clé."
+      },
+      "ref": "Lab 4 — Rappels théoriques",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-031",
+      "difficulty": "easy",
+      "tier": "bonus",
+      "question": "Dans `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out alice/alice_private.pem`, quel est le rôle de `-pkeyopt rsa_keygen_bits:2048` ?",
+      "choices": {
+        "A": "Limiter les messages chiffrés à 2048 octets",
+        "B": "Fixer la taille de la clé RSA à 2048 bits",
+        "C": "Générer 2048 clés RSA d'un coup",
+        "D": "Chiffrer la clé privée sur 2048 bits"
+      },
+      "answer": "B",
+      "explanation": "genpkey génère la clé privée ; -pkeyopt rsa_keygen_bits:2048 en fixe la taille.",
+      "why": {
+        "A": "L'option fixe la taille de la clé.",
+        "C": "Une seule paire est générée.",
+        "D": "La clé produite n'est pas chiffrée."
+      },
+      "ref": "Lab 4 — Partie A",
+      "source": "resume-tp"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "tp-crypto-crypto-f001",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Quelle clé pour chaque opération ?",
+      "back": "Chiffrer pour Bob : publique de Bob. Déchiffrer : privée de Bob. Signer : privée d'Alice. Vérifier : publique d'Alice.",
+      "ref": "Lab 4 — À retenir",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-f002",
+      "kind": "why",
+      "tier": "core",
+      "front": "Pourquoi le chiffrement hybride ?",
+      "back": "AES est rapide et sans limite de taille ; RSA est lent et limité (~190 octets en 2048 OAEP-SHA256). AES chiffre les données, RSA la clé.",
+      "ref": "Lab 4 — Question 4",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-f003",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Hash / chiffrement / signature ?",
+      "back": "Hash : intégrité. Chiffrement : confidentialité. Signature : intégrité + authenticité + non-répudiation.",
+      "ref": "Lab 4 — À retenir",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-f004",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Empreinte SHA-256 ?",
+      "back": "Résumé de taille fixe (256 bits = 64 caractères hexa), à sens unique et sans clé. Un caractère modifié change tout (avalanche).",
+      "ref": "Lab 4 — Partie B",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-f005",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "OAEP vs PSS ?",
+      "back": "OAEP : bourrage aléatoire pour le chiffrement RSA. PSS : bourrage avec sel pour la signature RSA.",
+      "ref": "Lab 4 — Rappels",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-f006",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Clé AES et IV du TP ?",
+      "back": "rand -hex 32 : clé de 32 octets (256 bits). rand -hex 16 : IV de 16 octets (128 bits).",
+      "ref": "Lab 4 — Partie C",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-f007",
+      "kind": "definition",
+      "tier": "core",
+      "front": "IV ?",
+      "back": "Valeur aléatoire qui rend différents deux chiffrements du même texte (CBC). Pas secret en théorie.",
+      "ref": "Lab 4 — Rappels",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-f008",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Commandes OpenSSL du TP ?",
+      "back": "genpkey : clé privée. pkey -pubout : clé publique. dgst -sha256 : empreinte, -sign / -verify. enc : AES. pkeyutl : RSA.",
+      "ref": "Lab 4",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-crypto-f009",
+      "kind": "why",
+      "tier": "core",
+      "front": "Pourquoi Verification failure après modification ?",
+      "back": "L'empreinte du fichier modifié ne correspond plus à celle signée : la signature est liée au document original.",
+      "ref": "Lab 4 — Question 5",
+      "source": "lab4"
+    },
+    {
+      "id": "tp-crypto-crypto-f010",
+      "kind": "why",
+      "tier": "bonus",
+      "front": "Limite de confiance d'une signature ?",
+      "back": "Elle vaut ce que vaut la confiance dans la clé publique : en pratique, certificats et PKI.",
+      "ref": "Lab 4 — Rappels",
+      "source": "resume-tp"
+    }
+  ]
+}

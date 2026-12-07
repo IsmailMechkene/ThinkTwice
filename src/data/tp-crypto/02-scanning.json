@@ -1,0 +1,814 @@
+{
+  "id": "scan",
+  "title": "TP2 : Analyse (scanning)",
+  "order": 2,
+  "description": "ping et ICMP, fping, ports standards, nmap (TCP connect, SYN, UDP, options) et scripts NSE.",
+  "questions": [
+    {
+      "id": "tp-crypto-scan-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel est l'objectif de la phase d'analyse (scanning) ?",
+      "choices": {
+        "A": "Collecter les e-mails et noms du personnel de la cible",
+        "B": "Associer les IP trouvées en reconnaissance à des ports et services ouverts",
+        "C": "Exploiter une faille pour obtenir un accès à la cible",
+        "D": "Effacer les traces laissées sur les machines de la cible"
+      },
+      "answer": "B",
+      "explanation": "On reprend la liste d'IP de la reconnaissance pour trouver les ports et services ouverts (HTTP, SSH, FTP…).",
+      "why": {
+        "A": "C'est la reconnaissance, la phase précédente.",
+        "C": "C'est Gaining Access, la phase suivante.",
+        "D": "C'est Covering Tracks, la dernière phase."
+      },
+      "ref": "TP2 — Objectifs",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "À quelle couche du modèle OSI appartient ICMP, utilisé par ping ?",
+      "choices": {
+        "A": "Couche 7, Application",
+        "B": "Couche 2, Liaison de données",
+        "C": "Couche 4, Transport",
+        "D": "Couche 3, Réseau"
+      },
+      "answer": "D",
+      "explanation": "ICMP est un protocole de la couche 3 qui transporte des messages de contrôle et d'erreur.",
+      "why": {
+        "A": "ICMP n'est pas un protocole applicatif.",
+        "B": "ICMP circule au-dessus d'IP, à la couche réseau.",
+        "C": "C'est la couche de TCP et UDP."
+      },
+      "ref": "TP2 — ping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans une réponse de ping, que représente `ttl=52` ?",
+      "choices": {
+        "A": "Les sauts restants avant que le paquet soit rejeté",
+        "B": "Le numéro de séquence du paquet ICMP",
+        "C": "Le temps aller-retour du paquet, en millisecondes",
+        "D": "La taille en octets du paquet reçu"
+      },
+      "answer": "A",
+      "explanation": "La durée de vie (1 à 255) est le nombre de sauts réseau avant qu'un routeur rejette le paquet.",
+      "why": {
+        "B": "C'est le champ icmp_seq.",
+        "C": "C'est le champ time.",
+        "D": "La taille n'est pas le ttl."
+      },
+      "ref": "TP2 — Analyser les résultats du ping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans la sortie d'un ping, que vaut `icmp_seq` sur la 3e réponse ?",
+      "choices": {
+        "A": "Toujours 1 : c'est l'identifiant de la session",
+        "B": "Le temps de réponse du 3e paquet",
+        "C": "3 : il augmente de 1 à chaque nouvelle requête",
+        "D": "Le TTL restant du 3e paquet"
+      },
+      "answer": "C",
+      "explanation": "icmp_seq est le numéro de séquence de chaque paquet ICMP.",
+      "why": {
+        "A": "Il augmente d'un à chaque demande d'écho.",
+        "B": "Le temps est dans le champ time.",
+        "D": "Le TTL est dans le champ ttl."
+      },
+      "ref": "TP2 — Analyser les résultats du ping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle commande envoie exactement 4 pings de 1000 octets ?",
+      "choices": {
+        "A": "`ping -c 4 -i 1000 cible`",
+        "B": "`ping -s 4 -c 1000 cible`",
+        "C": "`ping -c 4 -s 1000 cible`",
+        "D": "`ping -i 4 -s 1000 cible`"
+      },
+      "answer": "C",
+      "explanation": "-c limite le nombre de requêtes et -s fixe la taille du paquet.",
+      "why": {
+        "A": "-i fixe l'intervalle entre paquets, pas leur taille.",
+        "B": "-s et -c sont inversés : 1000 pings de 4 octets.",
+        "D": "-i 4 espace les paquets de 4 s et le ping ne s'arrête pas."
+      },
+      "ref": "TP2 — ping",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-scan-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "La taille par défaut d'un ping est « 56 (84) octets ». D'où viennent les 84 ?",
+      "choices": {
+        "A": "56 octets en IPv4, 84 octets en IPv6",
+        "B": "56 octets de données + 28 octets d'en-tête",
+        "C": "56 octets de données + 28 octets de bourrage aléatoire",
+        "D": "84 octets de données, dont 56 d'en-tête"
+      },
+      "answer": "B",
+      "explanation": "Le chiffre entre parenthèses compte les octets envoyés, en-tête de 28 octets compris.",
+      "why": {
+        "A": "Le nombre entre parenthèses inclut l'en-tête, ce n'est pas une autre version d'IP.",
+        "C": "Les 28 octets sont l'en-tête, pas du bourrage.",
+        "D": "C'est l'inverse : 56 de données, 28 d'en-tête."
+      },
+      "ref": "TP2 — Changer la taille du paquet",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel est l'effet de `ping -i 0.5 google.com` ?",
+      "choices": {
+        "A": "Une requête toutes les 0,5 s au lieu de 1 s",
+        "B": "Des paquets de 0,5 Ko au lieu de 56 octets",
+        "C": "Une attente de 0,5 s au plus par réponse",
+        "D": "Un arrêt automatique au bout de 0,5 s"
+      },
+      "answer": "A",
+      "explanation": "L'intervalle par défaut est 1 s ; une valeur inférieure à 1 le diminue.",
+      "why": {
+        "B": "La taille se règle avec -s.",
+        "C": "-i règle l'intervalle entre envois, pas un délai d'attente.",
+        "D": "Le nombre de requêtes se limite avec -c."
+      },
+      "ref": "TP2 — Modifier l'intervalle",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-008",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Sous Linux, tu lances `ping google.com` sans option. Combien de requêtes sont envoyées ?",
+      "choices": {
+        "A": "4 requêtes, puis il s'arrête",
+        "B": "10 requêtes, puis les statistiques",
+        "C": "Une seule requête",
+        "D": "Il tourne indéfiniment jusqu'à Ctrl+C"
+      },
+      "answer": "D",
+      "explanation": "Sans -c, ping continue ; on l'arrête avec Ctrl+C, puis les statistiques s'affichent.",
+      "why": {
+        "A": "Sous Linux, sans -c, ping ne s'arrête pas seul.",
+        "B": "Il faut -c 10 pour obtenir ce comportement.",
+        "C": "L'envoi est répété pour des statistiques."
+      },
+      "ref": "TP2 — ping",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-scan-009",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Tu veux tester ta propre pile réseau sans dépendre d'une autre machine. Quelle commande utiliser ?",
+      "choices": {
+        "A": "`ping 8.8.8.8`",
+        "B": "`ping 192.168.18.156`",
+        "C": "`ping 127.0.0.1`",
+        "D": "`ping google.com`"
+      },
+      "answer": "C",
+      "explanation": "ping 0, ping localhost ou ping 127.0.0.1 testent la machine locale.",
+      "why": {
+        "A": "Cette adresse est une machine distante sur Internet.",
+        "B": "C'est une autre machine du réseau local.",
+        "D": "Ce test dépend du DNS et d'une machine distante."
+      },
+      "ref": "TP2 — ping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Qu'est-ce qui distingue fping de ping ?",
+      "choices": {
+        "A": "fping insiste sur chaque cible jusqu'à sa réponse",
+        "B": "fping n'attend aucune réponse, donc il va plus vite",
+        "C": "fping utilise TCP au lieu d'ICMP",
+        "D": "fping accepte plusieurs cibles et les sonde de façon circulaire"
+      },
+      "answer": "D",
+      "explanation": "On donne plusieurs cibles (ou un fichier) ; fping envoie un paquet à chacune à tour de rôle.",
+      "why": {
+        "A": "C'est l'inverse : il passe à la cible suivante après chaque paquet.",
+        "B": "fping attend les réponses pour classer les hôtes actifs ou inaccessibles.",
+        "C": "fping envoie aussi des pings ICMP."
+      },
+      "ref": "TP2 — fping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pendant un balayage fping, une cible répond. Que devient-elle ?",
+      "choices": {
+        "A": "fping arrête tout le balayage",
+        "B": "Elle est notée et retirée de la liste des cibles à vérifier",
+        "C": "Elle est re-testée en TCP pour confirmer",
+        "D": "Elle reçoit des paquets jusqu'à la fin pour les statistiques"
+      },
+      "answer": "B",
+      "explanation": "Les cibles qui répondent sortent de la liste ; les autres sont déclarées inaccessibles après un délai ou un nombre d'essais.",
+      "why": {
+        "A": "fping continue avec les autres cibles.",
+        "C": "fping ne bascule pas en TCP.",
+        "D": "Une cible qui répond n'est plus sondée."
+      },
+      "ref": "TP2 — fping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-012",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quelle commande enregistre dans hotes.txt **uniquement** les hôtes actifs de 192.168.1.1 à 192.168.1.254 ?",
+      "choices": {
+        "A": "`fping -a -g 192.168.1.1 192.168.1.254 > hotes.txt`",
+        "B": "`fping -a -g 192.168.1.1 192.168.1.254`",
+        "C": "`fping -a -f 192.168.1.1 192.168.1.254 > hotes.txt`",
+        "D": "`fping -s -g 192.168.1.1 192.168.1.254 > hotes.txt`"
+      },
+      "answer": "A",
+      "explanation": "-a garde les hôtes actifs, -g définit la plage et > redirige la sortie vers le fichier.",
+      "why": {
+        "B": "Sans > hotes.txt, la liste s'affiche à l'écran et rien n'est enregistré.",
+        "C": "-f lit les cibles dans un fichier ; la plage se donne avec -g.",
+        "D": "-s ajoute des statistiques ; il ne filtre pas les hôtes actifs."
+      },
+      "ref": "TP2 — fping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans `fping -s -g 192.168.0.1 192.168.0.7`, quel est le rôle de `-s` ?",
+      "choices": {
+        "A": "Lire la liste des cibles dans un fichier",
+        "B": "Afficher des statistiques cumulées à la fin du balayage",
+        "C": "N'afficher que les hôtes actifs",
+        "D": "Fixer la taille des paquets envoyés"
+      },
+      "answer": "B",
+      "explanation": "-s affiche le nombre d'IP, les réponses positives et négatives, et les temps.",
+      "why": {
+        "A": "C'est -f.",
+        "C": "C'est -a.",
+        "D": "Avec ping, -s fixe la taille ; avec fping, il affiche les statistiques."
+      },
+      "ref": "TP2 — fping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-014",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Tes cibles sont listées dans cibles.txt. Comment les donner à fping ?",
+      "choices": {
+        "A": "`fping -f cibles.txt`",
+        "B": "`fping > cibles.txt`",
+        "C": "`fping -g cibles.txt`",
+        "D": "`fping -a cibles.txt`"
+      },
+      "answer": "A",
+      "explanation": "-f lit la liste des cibles dans un fichier.",
+      "why": {
+        "B": "> écrit la sortie dans le fichier et l'écrase.",
+        "C": "-g attend une plage d'adresses (début, fin).",
+        "D": "-a filtre l'affichage ; fping prendrait cibles.txt pour un nom d'hôte."
+      },
+      "ref": "TP2 — fping",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-scan-015",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Un scan révèle le port 22 ouvert. Quel service tourne probablement ?",
+      "choices": {
+        "A": "SMTP",
+        "B": "FTP",
+        "C": "Telnet",
+        "D": "SSH"
+      },
+      "answer": "D",
+      "explanation": "Les services courants utilisent des ports standards : 22 = SSH.",
+      "why": {
+        "A": "SMTP utilise le port 25.",
+        "B": "FTP utilise les ports 20 et 21.",
+        "C": "Telnet utilise le port 23."
+      },
+      "ref": "TP2 — Les ports",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-016",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel couple port / service est correct ?",
+      "choices": {
+        "A": "23 → SSH",
+        "B": "143 → SMTP",
+        "C": "110 → POP3",
+        "D": "445 → HTTPS"
+      },
+      "answer": "C",
+      "explanation": "POP3 = 110, IMAP = 143, SMTP = 25, SMB = 445, HTTPS = 443.",
+      "why": {
+        "A": "23 est Telnet ; SSH est sur 22.",
+        "B": "143 est IMAP ; SMTP est sur 25.",
+        "D": "445 est SMB ; HTTPS est sur 443."
+      },
+      "ref": "TP2 — Les ports",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-scan-017",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Un scan révèle le port 3389 ouvert sur un serveur. Quel service est exposé ?",
+      "choices": {
+        "A": "NetBIOS",
+        "B": "RDP",
+        "C": "SMB",
+        "D": "IMAP"
+      },
+      "answer": "B",
+      "explanation": "3389 est le port standard de RDP (bureau à distance).",
+      "why": {
+        "A": "NetBIOS utilise le port 139.",
+        "C": "SMB utilise le port 445.",
+        "D": "IMAP utilise le port 143."
+      },
+      "ref": "TP2 — Les ports",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-scan-018",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Sur un port ouvert, quelle séquence de paquets produit un scan `nmap -sT` ?",
+      "choices": {
+        "A": "SYN → SYN/ACK → RST",
+        "B": "SYN → RST → ACK",
+        "C": "SYN → ACK → SYN/ACK",
+        "D": "SYN → SYN/ACK → ACK"
+      },
+      "answer": "D",
+      "explanation": "-sT fait la connexion TCP complète en 3 étapes (three-way handshake).",
+      "why": {
+        "A": "C'est le scan SYN (-sS), qui raccroche avant la fin.",
+        "B": "Un RST couperait la connexion avant l'ACK.",
+        "C": "La cible répond SYN/ACK avant l'ACK final."
+      },
+      "ref": "TP2 — Scan TCP connect",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-019",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Lors d'un scan `-sS`, que fait le scanner après avoir reçu le SYN/ACK de la cible ?",
+      "choices": {
+        "A": "Il n'envoie rien et attend un timeout",
+        "B": "Il envoie un ACK pour établir la connexion",
+        "C": "Il envoie un RST au lieu du ACK",
+        "D": "Il renvoie un second SYN pour confirmer"
+      },
+      "answer": "C",
+      "explanation": "Seules les 2 premières étapes sont faites, puis un RST : « on raccroche dès que la cible dit allô ».",
+      "why": {
+        "A": "Le scan SYN envoie un RST pour fermer.",
+        "B": "C'est le comportement de -sT.",
+        "D": "Aucun second SYN n'est envoyé."
+      },
+      "ref": "TP2 — Scan SYN",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-020",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel type de scan exécute `nmap -p22,113,139 scanme.nmap.org` ?",
+      "choices": {
+        "A": "Un scan SYN, le scan par défaut",
+        "B": "Un simple ping des trois ports",
+        "C": "Un scan TCP connect",
+        "D": "Un scan UDP"
+      },
+      "answer": "A",
+      "explanation": "Sans option -s, nmap lance automatiquement un scan SYN sur les ports demandés.",
+      "why": {
+        "B": "On ne « pingue » pas un port ; nmap scanne bien ces ports.",
+        "C": "Il faut préciser -sT pour obtenir un TCP connect.",
+        "D": "Il faut préciser -sU pour scanner en UDP."
+      },
+      "ref": "TP2 — Scan SYN",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-021",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Pourquoi le scan SYN est-il plus rapide que le scan TCP connect ?",
+      "choices": {
+        "A": "Il ne scanne que les ports UDP",
+        "B": "Il saute l'étape de découverte des hôtes",
+        "C": "Il ne teste que les 100 ports les plus courants",
+        "D": "Il n'établit pas la connexion complète (semi-ouvert)"
+      },
+      "answer": "D",
+      "explanation": "En envoyant un RST à la place du ACK, il évite la troisième étape de la connexion.",
+      "why": {
+        "A": "Le scan SYN est un scan TCP.",
+        "B": "C'est l'effet de -Pn, indépendant du type de scan.",
+        "C": "Par défaut, nmap teste les 1000 ports les plus courants dans les deux cas."
+      },
+      "ref": "TP2 — Scan SYN",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-022",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi nmap classe-t-il souvent un port UDP en « open|filtered » ?",
+      "choices": {
+        "A": "Sans réponse obligatoire en UDP, l'état reste incertain",
+        "B": "UDP referme le port après chaque datagramme reçu",
+        "C": "nmap envoie en réalité des paquets ICMP, pas UDP",
+        "D": "Un pare-feu bloque systématiquement tout le trafic UDP"
+      },
+      "answer": "A",
+      "explanation": "UDP est sans connexion et sans accusé de réception : le silence ne dit pas si le port est ouvert ou fermé.",
+      "why": {
+        "B": "UDP n'a pas de connexion à fermer.",
+        "C": "nmap envoie bien des datagrammes UDP.",
+        "D": "Le TP ne dit pas cela ; le problème vient de l'absence d'accusé de réception."
+      },
+      "ref": "TP2 — Scan UDP",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-023",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Que change `nmap -sUV` par rapport à `nmap -sU` ?",
+      "choices": {
+        "A": "Les ports sans réponse sont forcés à l'état closed",
+        "B": "Le scan UDP est remplacé par un TCP connect",
+        "C": "Des sondes en plus font passer certains ports open|filtered à open",
+        "D": "La découverte des hôtes par ping est désactivée"
+      },
+      "answer": "C",
+      "explanation": "La détection de versions envoie des sondes qui déclenchent souvent une réponse, et identifie le service.",
+      "why": {
+        "A": "La détection de versions ne force aucun état.",
+        "B": "-sUV reste un scan UDP, avec détection de versions.",
+        "D": "C'est le rôle de -Pn."
+      },
+      "ref": "TP2 — Scan UDP",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-024",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Sans option de ports, combien de ports nmap scanne-t-il ?",
+      "choices": {
+        "A": "Les ports 1 à 1024",
+        "B": "Les 1000 ports les plus courants",
+        "C": "Les 65535 ports",
+        "D": "Les 100 ports les plus courants"
+      },
+      "answer": "B",
+      "explanation": "Par défaut, nmap ne scanne que les 1000 ports les plus courants.",
+      "why": {
+        "A": "Le défaut porte sur les 1000 ports les plus courants, pas une plage fixe.",
+        "C": "Il faut -p- pour scanner tous les ports.",
+        "D": "Le défaut est de 1000 ports."
+      },
+      "ref": "TP2 — Scan TCP connect",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-025",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Une machine bloque les pings. Quelle commande scanne quand même **tous** ses ports ?",
+      "choices": {
+        "A": "`nmap -Pn cible`",
+        "B": "`nmap -p- -Pn cible`",
+        "C": "`nmap -p- cible`",
+        "D": "`nmap -p22,80 -Pn cible`"
+      },
+      "answer": "B",
+      "explanation": "-p- couvre les 65535 ports et -Pn saute la découverte d'hôtes par ping.",
+      "why": {
+        "A": "Sans -p-, seuls les 1000 ports les plus courants sont testés.",
+        "C": "Sans -Pn, nmap peut juger la machine éteinte car elle ne répond pas au ping.",
+        "D": "Seuls les ports 22 et 80 sont scannés."
+      },
+      "ref": "TP2 — Scan TCP connect",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-scan-026",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Le support du TP écrit `nmap -sT -p -Pn` pour « tous les ports ». Quelle est la vraie syntaxe nmap ?",
+      "choices": {
+        "A": "`-p` seul, comme dans le support",
+        "B": "`-p all`",
+        "C": "`-p-` (ou `-p 1-65535`)",
+        "D": "`-pA`"
+      },
+      "answer": "C",
+      "explanation": "Piège signalé dans le résumé : -p- ou -p 1-65535 pour les 65535 ports.",
+      "why": {
+        "A": "Seul, -p attend une liste de ports.",
+        "B": "nmap n'accepte pas le mot all comme liste de ports.",
+        "D": "Cette option n'existe pas pour sélectionner tous les ports."
+      },
+      "ref": "TP2 — Tableau des options nmap (piège)",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-scan-027",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel est le rôle de `-Pn` dans une commande nmap ?",
+      "choices": {
+        "A": "Sauter la découverte d'hôtes (ping) avant le scan",
+        "B": "Ne scanner que les ports non privilégiés (> 1024)",
+        "C": "Afficher tous les paquets envoyés et reçus",
+        "D": "Désactiver la résolution DNS des adresses scannées"
+      },
+      "answer": "A",
+      "explanation": "Avec -Pn, on découvre les ports ouverts d'une machine même si elle ne répond pas au ping.",
+      "why": {
+        "B": "-Pn ne choisit pas les ports.",
+        "C": "C'est --packet-trace.",
+        "D": "-Pn porte sur la découverte par ping."
+      },
+      "ref": "TP2 — Scan TCP connect",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-028",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Tu veux voir chaque paquet émis et reçu pendant un scan SYN. Quelle option ajouter ?",
+      "choices": {
+        "A": "`-sV`",
+        "B": "`-O`",
+        "C": "`-d`",
+        "D": "`--packet-trace`"
+      },
+      "answer": "D",
+      "explanation": "Le TP combine -d (débogage) et --packet-trace (tous les paquets émis et reçus).",
+      "why": {
+        "A": "-sV détecte les versions des services.",
+        "B": "-O détecte le système d'exploitation.",
+        "C": "-d augmente le niveau de débogage ; il n'affiche pas chaque paquet."
+      },
+      "ref": "TP2 — Scan SYN",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-029",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Quelle option nmap sert à identifier le système d'exploitation de la cible ?",
+      "choices": {
+        "A": "`-O`",
+        "B": "`-Pn`",
+        "C": "`-sS`",
+        "D": "`-sV`"
+      },
+      "answer": "A",
+      "explanation": "-O active la détection du système d'exploitation.",
+      "why": {
+        "B": "-Pn saute la découverte d'hôtes.",
+        "C": "-sS choisit le type de scan (SYN).",
+        "D": "-sV identifie les versions des services, pas l'OS."
+      },
+      "ref": "TP2 — Tableau des options nmap",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-scan-030",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Qu'apporte NSE (Nmap Scripting Engine) à nmap ?",
+      "choices": {
+        "A": "Un mode furtif qui remplace le scan SYN par défaut",
+        "B": "Une interface graphique pour lancer les scans nmap",
+        "C": "Le scan UDP, qui n'existe pas dans nmap sans NSE",
+        "D": "Des scripts Lua qui étendent nmap, ex. détection de failles"
+      },
+      "answer": "D",
+      "explanation": "NSE permet d'écrire ses propres tests en Lua et va au-delà du scan de ports.",
+      "why": {
+        "A": "NSE ne remplace pas les types de scan.",
+        "B": "NSE est un moteur de scripts, pas une interface.",
+        "C": "Le scan UDP (-sU) existe sans NSE."
+      },
+      "ref": "TP2 — NSE",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-031",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que lance `nmap --script vuln scanme.nmap.org` ?",
+      "choices": {
+        "A": "Un scan de tous les ports avec détection de versions",
+        "B": "Une attaque par force brute des mots de passe",
+        "C": "Tous les scripts NSE de la catégorie vulnérabilité",
+        "D": "Un seul script nommé vuln.nse"
+      },
+      "answer": "C",
+      "explanation": "--script accepte un fichier, une catégorie ou un répertoire ; vuln cherche des vulnérabilités connues.",
+      "why": {
+        "A": "C'est -p- -sV, sans script.",
+        "B": "C'est la catégorie brute.",
+        "D": "vuln est ici une catégorie de scripts."
+      },
+      "ref": "TP2 — NSE",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-032",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "À quoi équivaut `nmap -sC cible` ?",
+      "choices": {
+        "A": "`nmap --script vuln cible`",
+        "B": "`nmap --script default cible`",
+        "C": "`nmap --script safe,discovery cible`",
+        "D": "`nmap -sT -p- cible`"
+      },
+      "answer": "B",
+      "explanation": "La catégorie default contient les scripts de base, lancés aussi par -sC.",
+      "why": {
+        "A": "-sC lance les scripts de base, pas ceux de vulnérabilité.",
+        "C": "-sC correspond à la seule catégorie default.",
+        "D": "-sC concerne les scripts NSE, pas les ports."
+      },
+      "ref": "TP2 — NSE",
+      "source": "notes-tp2"
+    },
+    {
+      "id": "tp-crypto-scan-033",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Tu dois tester un serveur de production sans risquer de le perturber. Quelle catégorie NSE choisir ?",
+      "choices": {
+        "A": "safe",
+        "B": "intrusive",
+        "C": "vuln",
+        "D": "brute"
+      },
+      "answer": "A",
+      "explanation": "Les scripts safe ne perturbent pas la cible.",
+      "why": {
+        "B": "Ces scripts peuvent planter ou perturber un service.",
+        "C": "Ils cherchent des failles connues ; la catégorie qui promet de ne pas perturber est safe.",
+        "D": "Ils tentent de deviner des mots de passe, ce qui génère beaucoup de trafic."
+      },
+      "ref": "TP2 — NSE",
+      "source": "notes-tp2"
+    },
+    {
+      "id": "tp-crypto-scan-034",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelle catégorie NSE tente de deviner des mots de passe ?",
+      "choices": {
+        "A": "vuln",
+        "B": "brute",
+        "C": "intrusive",
+        "D": "discovery"
+      },
+      "answer": "B",
+      "explanation": "brute : tentatives de devinette de mots de passe (force brute).",
+      "why": {
+        "A": "vuln cherche des vulnérabilités connues.",
+        "C": "intrusive regroupe les scripts qui peuvent perturber un service.",
+        "D": "discovery collecte des informations sur la cible."
+      },
+      "ref": "TP2 — NSE",
+      "source": "notes-tp2"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "tp-crypto-scan-f001",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "ping vs fping ?",
+      "back": "ping : une cible, ICMP (couche 3). fping : plusieurs cibles (ou un fichier), sondées de façon circulaire.",
+      "ref": "TP2 — ping, fping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-f002",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Options de ping -c, -s, -i ?",
+      "back": "-c nombre de requêtes, -s taille du paquet (56 + 28 d'en-tête par défaut), -i intervalle (1 s par défaut).",
+      "ref": "TP2 — ping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-f003",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Options de fping -a, -g, -s, -f ?",
+      "back": "-a hôtes actifs seulement, -g plage d'IP, -s statistiques à la fin, -f cibles lues dans un fichier.",
+      "ref": "TP2 — fping",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-scan-f004",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Champs ttl, icmp_seq, time d'un ping ?",
+      "back": "ttl : sauts possibles avant rejet (1 à 255). icmp_seq : numéro du paquet (+1). time : aller-retour en ms.",
+      "ref": "TP2 — ping",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-f005",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "nmap -sT vs -sS ?",
+      "back": "-sT : SYN, SYN/ACK, ACK (connexion complète). -sS : SYN, SYN/ACK, RST (défaut, semi-ouvert, rapide).",
+      "ref": "TP2 — nmap",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-f006",
+      "kind": "why",
+      "tier": "core",
+      "front": "Pourquoi « open|filtered » en UDP ?",
+      "back": "UDP n'oblige pas à répondre : sans réponse, nmap ne sait pas si le port est ouvert ou fermé. -sV (-sUV) aide à trancher.",
+      "ref": "TP2 — Scan UDP",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-f007",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Ports scannés par nmap ?",
+      "back": "Par défaut les 1000 ports les plus courants. -p22,80 : ces ports. -p- : les 65535 ports.",
+      "ref": "TP2 — nmap",
+      "source": "resume-tp"
+    },
+    {
+      "id": "tp-crypto-scan-f008",
+      "kind": "definition",
+      "tier": "core",
+      "front": "nmap -Pn ?",
+      "back": "Saute la découverte d'hôtes par ping : on scanne même une machine qui bloque les pings.",
+      "ref": "TP2 — nmap",
+      "source": "tp2"
+    },
+    {
+      "id": "tp-crypto-scan-f009",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Catégories NSE ?",
+      "back": "default (-sC), safe, discovery, vuln, intrusive (peut perturber), brute (mots de passe).",
+      "ref": "TP2 — NSE",
+      "source": "notes-tp2"
+    },
+    {
+      "id": "tp-crypto-scan-f010",
+      "kind": "definition",
+      "tier": "bonus",
+      "front": "Ports standards à connaître ?",
+      "back": "21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS, 445 SMB, 3389 RDP.",
+      "ref": "TP2 — Les ports",
+      "source": "resume-tp"
+    }
+  ]
+}

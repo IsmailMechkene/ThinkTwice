@@ -1,0 +1,40 @@
+{
+  "name": "TP Crypto & Sécurité",
+  "description": "QCM sur les manipulations des TP de sécurité : reconnaissance (Google Dorks, theHarvester, whois, DNS), scanning (ping, fping, nmap, NSE) et cryptographie OpenSSL (RSA, SHA-256, AES + RSA-OAEP, signature RSA-PSS).",
+  "icon": "🔐",
+  "color": "#0d9488",
+  "language": "fr",
+  "contributors": [],
+  "sources": {
+    "lab1": {
+      "label": "Lab 1 : Reconnaissance (slides)",
+      "file": "courses/TP Crypto/lab1.pdf",
+      "author": "Dr Maha Charfeddine"
+    },
+    "tp2": {
+      "label": "TP2 : Analyse (Scanning)",
+      "file": "courses/TP Crypto/TP2securité.pdf",
+      "author": ""
+    },
+    "lab4": {
+      "label": "TP de cryptographie sous Kali Linux (Lab 4)",
+      "file": "courses/TP Crypto/lab4_cryptographie.pdf",
+      "author": ""
+    },
+    "resume-tp": {
+      "label": "Résumé des TP de sécurité",
+      "file": "courses/TP Crypto/Resume_TP_Securite.pdf",
+      "author": ""
+    },
+    "notes-tp1": {
+      "label": "Notes manuscrites TP1",
+      "file": "courses/TP Crypto/Tp 1.pdf",
+      "author": ""
+    },
+    "notes-tp2": {
+      "label": "Notes manuscrites TP2",
+      "file": "courses/TP Crypto/Tp2.pdf",
+      "author": ""
+    }
+  }
+}
