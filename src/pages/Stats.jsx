@@ -8,6 +8,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { subjects } from '../lib/content'
 import { addDays, formatDay, streakFrom } from '../lib/date'
 import { chapterAccuracy, percent } from '../lib/scoring'
+import { setupPath } from '../lib/share'
 
 const axis = { stroke: 'var(--chart-grid)', tick: { fill: 'var(--chart-axis)', fontSize: 12 }, tickLine: false }
 
@@ -165,7 +166,7 @@ export default function Stats() {
               <Button
                 variant="secondary"
                 className="shrink-0 px-3 py-1.5 text-xs sm:text-sm"
-                to={`/quiz?subject=${encodeURIComponent(w.subject.id)}&chapter=${encodeURIComponent(w.chapter.key)}`}
+                to={setupPath({ subjectIds: [w.subject.id], chapterKeys: [`${w.subject.id}/${w.chapter.key}`] })}
               >
                 {t('stats.practice')}
               </Button>

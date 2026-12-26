@@ -1,0 +1,508 @@
+{
+  "id": "examen",
+  "title": "Examen 2025-2026 (sujet réel)",
+  "order": 7,
+  "description": "Les 12 QCM de l'examen du 13 janvier 2026 avec les bonnes réponses, puis des questions sur les deux exercices : tableau des consensus et vote électronique.",
+  "questions": [
+    {
+      "id": "blockchain-examen-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelle est la fonction principale de la Machine Virtuelle Ethereum (EVM) ?",
+      "choices": {
+        "A": "Compiler le code Solidity en un langage lisible par l'humain.",
+        "B": "Valider les transactions en utilisant l'algorithme Proof of Work.",
+        "C": "Exécuter le code des smart contracts de manière décentralisée et déterministe.",
+        "D": "Fournir un portefeuille sécurisé pour stocker des Ethers."
+      },
+      "answer": "C",
+      "explanation": "Tous les nœuds exécutent le même bytecode et obtiennent le même état.",
+      "why": {
+        "A": "La compilation est faite par solc, et produit du bytecode, pas du texte lisible.",
+        "B": "L'EVM exécute du code, elle ne gère pas le consensus. Ethereum est en PoS.",
+        "D": "C'est le rôle d'un wallet comme MetaMask."
+      },
+      "ref": "Examen 2026 — Q1",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans Ethereum, quelle est la raison d'être du « gas » ?",
+      "choices": {
+        "A": "Chiffrer les données des transactions pour assurer leur confidentialité.",
+        "B": "Mesurer et plafonner la quantité de travail de calcul qu'une transaction peut consommer.",
+        "C": "Servir de monnaie numérique pour les échanges sur les plateformes DeFi.",
+        "D": "Déterminer la vitesse de communication entre les différents nœuds du réseau."
+      },
+      "answer": "B",
+      "explanation": "Le gas mesure le calcul, et sa limite empêche les boucles infinies.",
+      "why": {
+        "A": "Les transactions Ethereum sont publiques.",
+        "C": "La monnaie est l'ether ; le gas est une unité de mesure.",
+        "D": "Le gas ne concerne pas le réseau P2P."
+      },
+      "ref": "Examen 2026 — Q2",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle solution permet de corriger une erreur sans modifier l'historique d'une blockchain ?",
+      "choices": {
+        "A": "Supprimer le bloc concerné",
+        "B": "Reconstruire le bloc",
+        "C": "Réécrire la chaîne de blocs",
+        "D": "Ajouter une transaction compensatoire"
+      },
+      "answer": "D",
+      "explanation": "On ne peut qu'ajouter et lire : la correction est une nouvelle transaction.",
+      "why": {
+        "A": "Supprimer un bloc casse la chaîne et l'immuabilité.",
+        "B": "Reconstruire un bloc change son hash et invalide les suivants.",
+        "C": "C'est justement modifier l'historique."
+      },
+      "ref": "Examen 2026 — Q3",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-004",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Parmi les types de comptes Ethereum, lequel est le seul à pouvoir initier une nouvelle transaction de sa propre initiative ?",
+      "choices": {
+        "A": "Le Compte Détenu Extérieurement (Externally Owned Account - EOA).",
+        "B": "Le Compte de Contrat (Contract Account - CA).",
+        "C": "Le Compte Portefeuille Multi-signatures.",
+        "D": "Le Compte Validateur Proof of Stake."
+      },
+      "answer": "A",
+      "explanation": "Il est contrôlé par une clé privée, nécessaire pour signer.",
+      "why": {
+        "B": "Un contrat n'agit que s'il est appelé.",
+        "C": "Sur Ethereum, c'est un contrat : il faut qu'un EOA l'appelle.",
+        "D": "Validateur est un rôle dans le consensus, pas un type de compte."
+      },
+      "ref": "Examen 2026 — Q4",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-005",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelle est la principale distinction entre un token ERC-20 et un token ERC-721 sur Ethereum ?",
+      "choices": {
+        "A": "Les tokens ERC-20 sont utilisés pour la finance (DeFi) tandis que les tokens ERC-721 sont réservés aux images et jeux.",
+        "B": "La création de tokens ERC-721 consomme beaucoup plus de gas que celle des tokens ERC-20.",
+        "C": "Les tokens ERC-721 sont interchangeables (fongibles), tandis que chaque token ERC-20 est unique (non-fongible).",
+        "D": "Les tokens ERC-20 sont interchangeables (fongibles), tandis que chaque token ERC-721 est unique (non-fongible)."
+      },
+      "answer": "D",
+      "explanation": "ERC-20 fonctionne comme des billets ; ERC-721 identifie chaque token par un tokenId (NFT).",
+      "why": {
+        "A": "Ce sont des usages fréquents, pas une distinction de standard.",
+        "B": "Le coût n'est pas ce qui distingue les deux standards.",
+        "C": "Les deux définitions sont inversées."
+      },
+      "ref": "Examen 2026 — Q5",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans le contexte des blockchains d'entreprise comme Hyperledger Fabric, pourquoi une architecture « permissionnée » est-elle souvent préférée à une architecture publique ?",
+      "choices": {
+        "A": "Parce qu'elle permet de contrôler l'accès, d'assurer la confidentialité des données et d'établir une gouvernance claire.",
+        "B": "Parce qu'elle est plus lente et donc plus sécurisée que les blockchains publiques.",
+        "C": "Parce qu'elle permet d'utiliser des cryptomonnaies pour les transactions, ce qui est impossible sur une blockchain publique.",
+        "D": "Parce qu'elle offre un anonymat total des participants, ce qui est crucial pour les entreprises."
+      },
+      "answer": "A",
+      "explanation": "Ce sont les trois limites du public pour les entreprises : accès, confidentialité, gouvernance.",
+      "why": {
+        "B": "Elle est plus rapide, et la lenteur n'est pas une garantie de sécurité.",
+        "C": "Les blockchains publiques ont une cryptomonnaie ; Fabric n'en a pas besoin.",
+        "D": "Les participants y sont au contraire identifiés."
+      },
+      "ref": "Examen 2026 — Q6",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans l'architecture Hyperledger Fabric, quel est le rôle principal du « Peer Endorser » (pair endosseur) ?",
+      "choices": {
+        "A": "Créer les blocs de transactions et les diffuser à l'ensemble du réseau.",
+        "B": "Écrire de manière définitive les blocs validés dans sa copie du registre (ledger).",
+        "C": "Simuler l'exécution d'un smart contract (chaincode) et signer la proposition de transaction.",
+        "D": "Vérifier l'identité des utilisateurs et leur délivrer des certificats numériques."
+      },
+      "answer": "C",
+      "explanation": "L'endorser simule et signe, sans écrire dans le ledger. Attention : la réponse entourée sur la copie scannée est fausse.",
+      "why": {
+        "A": "C'est le rôle de l'orderer.",
+        "B": "C'est le rôle du committer.",
+        "D": "C'est le rôle du MSP et de la CA."
+      },
+      "ref": "Examen 2026 — Q7",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Qu'est-ce qu'un « canal » (channel) dans Hyperledger Fabric ?",
+      "choices": {
+        "A": "Un sous-réseau privé qui permet à un groupe spécifique d'organisations de réaliser des transactions confidentielles.",
+        "B": "Un type de réseau spécial utilisé pour la gouvernance du réseau.",
+        "C": "Un mécanisme de communication direct entre un client et le service d'ordonnancement.",
+        "D": "La file d'attente où les transactions sont stockées avant d'être traitées par les endosseurs."
+      },
+      "answer": "A",
+      "explanation": "Chaque canal a son propre ledger. Attention : la réponse entourée sur la copie scannée est fausse.",
+      "why": {
+        "B": "Un canal sert à isoler des transactions, pas à gouverner.",
+        "C": "Le client parle à l'orderer via le SDK ; ce n'est pas un canal.",
+        "D": "Un canal n'est pas une file d'attente."
+      },
+      "ref": "Examen 2026 — Q8",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Le registre (ledger) dans Hyperledger Fabric est composé de deux éléments distincts qui sont :",
+      "choices": {
+        "A": "Le service d'ordonnancement et le réseau de pairs.",
+        "B": "La blockchain (historique des transactions) et les politiques d'endossement.",
+        "C": "Le réseau de pairs et le World State (état actuel des actifs).",
+        "D": "La blockchain (historique des transactions) et le World State (état actuel des actifs)."
+      },
+      "answer": "D",
+      "explanation": "Historique immuable d'un côté, état courant de l'autre. Attention : la réponse entourée sur la copie scannée est fausse.",
+      "why": {
+        "A": "Ce sont des composants du réseau, pas du registre.",
+        "B": "Une politique d'endossement est une règle de signature.",
+        "C": "Les pairs hébergent le ledger, ils n'en font pas partie."
+      },
+      "ref": "Examen 2026 — Q9",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle affirmation décrit le mieux le concept de « Turing-complet » en relation avec Ethereum ?",
+      "choices": {
+        "A": "La blockchain est capable de s'interconnecter avec d'autres blockchains sans tiers de confiance.",
+        "B": "Chaque transaction est validée par un test de Turing pour s'assurer qu'elle provient d'un humain.",
+        "C": "Le langage de script peut exprimer n'importe quel calcul ou algorithme, permettant des logiques complexes.",
+        "D": "Le réseau peut effectuer des transactions dans n'importe quelle devise numérique."
+      },
+      "answer": "C",
+      "explanation": "Boucles, conditions et structures de données : c'est ce que le script de Bitcoin ne permet pas.",
+      "why": {
+        "A": "C'est de l'interopérabilité.",
+        "B": "Confusion avec le test de Turing, sans rapport.",
+        "D": "Le terme concerne la puissance de calcul du langage."
+      },
+      "ref": "Examen 2026 — Q10",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Lors du déploiement d'un smart contract écrit en Solidity, que représentent l'ABI (Application Binary Interface) et le Bytecode ?",
+      "choices": {
+        "A": "L'ABI définit comment interagir avec le contrat (ses fonctions), tandis que le Bytecode est le code exécuté par l'EVM.",
+        "B": "L'ABI stocke les variables d'état du contrat, et le Bytecode contient la logique des fonctions.",
+        "C": "Ce sont deux versions du même code exécutable, l'une pour les tests et l'autre pour la production.",
+        "D": "L'ABI est le code exécutable et le Bytecode est la licence du contrat."
+      },
+      "answer": "A",
+      "explanation": "L'ABI est le mode d'emploi, le bytecode est le programme.",
+      "why": {
+        "B": "Les variables d'état sont dans le stockage du contrat.",
+        "C": "L'ABI n'est pas exécutable.",
+        "D": "La licence est indiquée par le commentaire SPDX."
+      },
+      "ref": "Examen 2026 — Q11",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-012",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel est le premier bloc d'une blockchain, qui sert de fondation à toute la chaîne ?",
+      "choices": {
+        "A": "Le Bloc Ancre (Anchor Block).",
+        "B": "Le Bloc Maître (Master Block).",
+        "C": "Le Bloc Racine (Root Block).",
+        "D": "Le Bloc de Genèse (Genesis Block)."
+      },
+      "answer": "D",
+      "explanation": "Il n'a pas de prédécesseur ; tous les blocs suivants s'y rattachent.",
+      "why": {
+        "A": "Ce terme ne désigne pas le premier bloc.",
+        "B": "Ce terme n'existe pas dans le cours.",
+        "C": "La « racine » évoque la racine de Merkle, pas le premier bloc."
+      },
+      "ref": "Examen 2026 — Q12",
+      "source": "examen"
+    },
+    {
+      "id": "blockchain-examen-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Tableau de l'exercice 1 : quelle attaque dominante associer à PoW, PoS et BFT ?",
+      "choices": {
+        "A": "Accumulation de stake / 51 % du calcul / plus de f nœuds byzantins",
+        "B": "Vol de clés / 51 % du calcul / accumulation de stake",
+        "C": "51 % du calcul / accumulation de stake / plus de f nœuds byzantins",
+        "D": "51 % du calcul / plus de f nœuds byzantins / accumulation de stake"
+      },
+      "answer": "C",
+      "explanation": "Chaque mécanisme a son point faible : la ressource qui donne le poids.",
+      "why": {
+        "A": "PoW dépend du calcul, PoS du stake.",
+        "B": "Aucune des trois associations ne correspond.",
+        "D": "Un protocole BFT n'a pas de stake."
+      },
+      "ref": "Examen 2026 — Ex. 1.1",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans l'exercice 1, que répondre pour la « sécurité économique » de BFT, comparée à PoW et PoS ?",
+      "choices": {
+        "A": "Très forte : chaque message coûte une preuve de travail",
+        "B": "Pas de coût intrinsèque : elle repose sur l'identité et l'admission",
+        "C": "Forte : le stake des répliques est confisqué en cas de fraude",
+        "D": "Nulle : n'importe quelle identité peut rejoindre le vote"
+      },
+      "answer": "B",
+      "explanation": "PoW impose d'acheter matériel et énergie, PoS confisque le stake. BFT compte sur des membres connus et responsables.",
+      "why": {
+        "A": "BFT n'utilise pas de preuve de travail.",
+        "C": "C'est le slashing du PoS.",
+        "D": "L'admission est contrôlée dans ces réseaux."
+      },
+      "ref": "Examen 2026 — Ex. 1.1",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-015",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Tu cites Hyperledger Fabric comme exemple de blockchain BFT. Quelle formulation est exacte ?",
+      "choices": {
+        "A": "Fabric avec Kafka, car Kafka tolère les menteurs",
+        "B": "Fabric seul, car toute version de Fabric est BFT",
+        "C": "Fabric avec Raft, car Raft est BFT par défaut",
+        "D": "Fabric avec SmartBFT, car Raft n'est pas BFT"
+      },
+      "answer": "D",
+      "explanation": "Par défaut, Fabric utilise Raft, qui ne tolère que les pannes.",
+      "why": {
+        "A": "Kafka est CFT et déprécié.",
+        "B": "Cela dépend du service d'ordonnancement choisi.",
+        "C": "Raft est CFT."
+      },
+      "ref": "Examen 2026 — Ex. 1.1 (piège)",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-016",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel consensus justifier pour une blockchain interbancaire ?",
+      "choices": {
+        "A": "BFT : banques identifiées et finalité déterministe requise",
+        "B": "PoW : banques anonymes et sécurité par le calcul",
+        "C": "Raft : banques concurrentes et membres malveillants",
+        "D": "DPoS : banques élues par les détenteurs de tokens"
+      },
+      "answer": "A",
+      "explanation": "Un virement réglé ne doit pas être annulé, et un membre peut être malveillant.",
+      "why": {
+        "B": "Les banques sont connues et la finalité du PoW est probabiliste.",
+        "C": "Raft ne résiste pas à un membre qui ment.",
+        "D": "Il n'y a pas de communauté de détenteurs de tokens ici."
+      },
+      "ref": "Examen 2026 — Ex. 1.2",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-017",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pour une cryptomonnaie publique, quel argument justifie le mieux PoW ou PoS ?",
+      "choices": {
+        "A": "Les participants se font confiance : il faut tolérer les pannes",
+        "B": "Les participants sont connus : il faut une finalité immédiate",
+        "C": "Les participants sont peu nombreux : il faut limiter les messages",
+        "D": "Les participants sont inconnus : il faut résister aux attaques Sybil"
+      },
+      "answer": "D",
+      "explanation": "Une admission ouverte exige une ressource coûteuse (calcul ou stake) pour limiter les fausses identités.",
+      "why": {
+        "A": "C'est le contexte de Raft.",
+        "B": "C'est l'argument d'un consortium BFT.",
+        "C": "Un réseau public peut compter des milliers de nœuds."
+      },
+      "ref": "Examen 2026 — Ex. 1.2",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-018",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Vote électronique : pourquoi l'immuabilité peut-elle devenir un risque ?",
+      "choices": {
+        "A": "Un vote valide peut être modifié après la clôture",
+        "B": "Un vote frauduleux ou un bug ne peut pas être effacé",
+        "C": "Un vote enregistré disparaît quand un nœud tombe en panne",
+        "D": "Un vote signé ne peut plus être vérifié par les électeurs"
+      },
+      "answer": "B",
+      "explanation": "L'immuabilité protège aussi les erreurs : vote émis avec une clé volée, bug du contrat, donnée exposée pour toujours.",
+      "why": {
+        "A": "L'immuabilité empêche justement la modification.",
+        "C": "Le registre est répliqué sur plusieurs nœuds.",
+        "D": "La vérification reste possible à tout moment."
+      },
+      "ref": "Examen 2026 — Ex. 2.1",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-019",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Vote électronique : quelle mesure réduit le risque lié à l'immuabilité en gardant les avantages de la blockchain ?",
+      "choices": {
+        "A": "Autoriser un nouveau vote qui remplace le précédent",
+        "B": "Confier le registre à un seul serveur modifiable",
+        "C": "Écrire le nom de l'électeur pour corriger ses erreurs",
+        "D": "Autoriser l'autorité à supprimer un vote contesté"
+      },
+      "answer": "A",
+      "explanation": "On n'efface rien : une transaction compensatoire marque l'ancien vote comme remplacé.",
+      "why": {
+        "B": "On perd les avantages d'un registre distribué.",
+        "C": "Cela supprime le secret du vote, et pour toujours.",
+        "D": "La suppression détruit l'intégrité et la confiance."
+      },
+      "ref": "Examen 2026 — Ex. 2.2",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-020",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Vote électronique : comment concilier anonymat du vote et traçabilité ?",
+      "choices": {
+        "A": "Publier la liste des votants à côté de leurs bulletins",
+        "B": "Signer chaque bulletin avec la clé officielle de l'électeur",
+        "C": "Vérifier l'identité hors chaîne, puis voter avec un jeton anonyme",
+        "D": "Supprimer toute trace du bulletin après le dépouillement"
+      },
+      "answer": "C",
+      "explanation": "On trace des bulletins uniques et non modifiés, sans les relier aux électeurs.",
+      "why": {
+        "A": "Le secret du vote serait perdu.",
+        "B": "La clé reliée à l'identité révélerait le choix de chacun.",
+        "D": "On ne pourrait plus auditer ni vérifier l'unicité."
+      },
+      "ref": "Examen 2026 — Ex. 2.3",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-021",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Vote national : pourquoi un consortium plutôt qu'une blockchain privée ?",
+      "choices": {
+        "A": "N'importe quel citoyen peut devenir validateur",
+        "B": "Le vote devient totalement invisible pour le public",
+        "C": "Le gouvernement garde la maîtrise de tous les nœuds",
+        "D": "Aucune entité ne contrôle seule la validation du scrutin"
+      },
+      "answer": "D",
+      "explanation": "Commission électorale, justice, partis et observateurs partagent la validation. Le public garde un accès en lecture.",
+      "why": {
+        "A": "C'est le modèle public, avec des validateurs inconnus.",
+        "B": "La transparence est conservée par l'accès en lecture.",
+        "C": "C'est le défaut du modèle privé : il serait juge et partie."
+      },
+      "ref": "Examen 2026 — Ex. 2.4",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-022",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans l'architecture du vote électronique, quel est le rôle des smart contracts ?",
+      "choices": {
+        "A": "Vérifier le jeton, refuser le double vote et enregistrer le bulletin",
+        "B": "Valider les blocs et assurer l'accord entre les institutions",
+        "C": "Vérifier la carte d'identité et délivrer le jeton à l'électeur",
+        "D": "Conserver la clé privée de chaque électeur pour signer"
+      },
+      "answer": "A",
+      "explanation": "Ils automatisent les règles : ouverture et fermeture du scrutin, unicité, comptage.",
+      "why": {
+        "B": "C'est le rôle des validateurs et du consensus.",
+        "C": "C'est le rôle de l'autorité d'inscription, hors chaîne.",
+        "D": "Un contrat public ne peut garder aucun secret."
+      },
+      "ref": "Examen 2026 — Ex. 2.5",
+      "source": "fedi"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "blockchain-examen-f001",
+      "kind": "why",
+      "tier": "core",
+      "front": "Méthode pour justifier un consensus ?",
+      "back": "D'abord les participants : connus ou inconnus ? Puis la propriété indispensable : finalité, ouverture, énergie ou confidentialité.",
+      "ref": "Examen 2026 — Ex. 1.2",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-f002",
+      "kind": "why",
+      "tier": "core",
+      "front": "Quel type de blockchain choisir dans une étude de cas ?",
+      "back": "Inconnus : publique. Plusieurs organisations : consortium. Une seule : privée, ou une simple base de données.",
+      "ref": "Examen 2026 — Étude de cas",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-f003",
+      "kind": "why",
+      "tier": "core",
+      "front": "Que mettre sur la chaîne et hors chaîne ?",
+      "back": "Sur la chaîne : les hash et les événements. Hors chaîne : les documents et les données personnelles.",
+      "ref": "Examen 2026 — Étude de cas",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-examen-f004",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Énergie et finalité : PoW, PoS, BFT ?",
+      "back": "PoW : très élevée, probabiliste. PoS : faible, cryptoéconomique (Ethereum, environ 13 min). BFT : faible mais O(N²) messages, déterministe.",
+      "ref": "Examen 2026 — Ex. 1.1",
+      "source": "fedi"
+    }
+  ]
+}

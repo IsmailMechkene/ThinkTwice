@@ -162,7 +162,7 @@ export default function Mistakes() {
                         {g.subject.icon} {g.subject.name}
                       </p>
                       <h3 className="truncate font-bold">
-                        {g.chapter?.title} <span className="font-normal text-neutral-400">({g.items.length})</span>
+                        {g.chapter?.title} <span className="font-normal text-neutral-500">({g.items.length})</span>
                       </h3>
                     </div>
                   </div>

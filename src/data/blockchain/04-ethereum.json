@@ -1,0 +1,600 @@
+{
+  "id": "ethereum",
+  "title": "Ethereum",
+  "order": 4,
+  "description": "EVM, smart contracts, gas, comptes, Proof of Stake, Solidity, sécurité, tokens et DApps.",
+  "questions": [
+    {
+      "id": "blockchain-ethereum-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelle est la différence essentielle entre Bitcoin et Ethereum ?",
+      "choices": {
+        "A": "Ethereum fonctionne sans cryptomonnaie native",
+        "B": "Ethereum chiffre les transactions de ses utilisateurs",
+        "C": "Ethereum exécute des smart contracts programmables",
+        "D": "Ethereum se passe de mécanisme de consensus"
+      },
+      "answer": "C",
+      "explanation": "Bitcoin est une monnaie avec un script limité ; Ethereum est une plateforme au langage Turing-complet.",
+      "why": {
+        "A": "Son actif natif est l'ether (ETH).",
+        "B": "Les transactions y sont publiques aussi.",
+        "D": "Il utilise le Proof of Stake depuis The Merge."
+      },
+      "ref": "Ch. 4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi l'exécution dans l'EVM doit-elle être déterministe ?",
+      "choices": {
+        "A": "Pour que le gas consommé soit remboursé en cas d'échec",
+        "B": "Pour qu'un seul nœud ait besoin d'exécuter le contrat",
+        "C": "Pour que le code Solidity soit illisible des attaquants",
+        "D": "Pour que tous les nœuds obtiennent le même état final"
+      },
+      "answer": "D",
+      "explanation": "Chaque nœud réexécute la transaction ; des résultats différents empêcheraient l'accord.",
+      "why": {
+        "A": "Le gas consommé reste payé même en cas d'échec.",
+        "B": "Au contraire, tous les nœuds l'exécutent.",
+        "C": "Le déterminisme n'a rien à voir avec la lisibilité du code."
+      },
+      "ref": "Ch. 4 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un contrat doit rembourser un client si un vol est retardé après le 1er juin. Que manque-t-il si l'on ne déploie que le contrat ?",
+      "choices": {
+        "A": "Rien : le contrat se déclenche seul à la date prévue",
+        "B": "Un oracle pour la donnée et une transaction pour l'appeler",
+        "C": "Une clé privée pour que le contrat signe lui-même",
+        "D": "Un appel web du contrat vers le site de la compagnie"
+      },
+      "answer": "B",
+      "explanation": "Un contrat ne consulte pas le monde extérieur et ne se réveille jamais tout seul.",
+      "why": {
+        "A": "Une date atteinte ne déclenche rien sans transaction.",
+        "C": "Un contrat n'a pas de clé privée et ne peut pas initier de transaction.",
+        "D": "Un contrat ne peut pas consulter un site web."
+      },
+      "ref": "Ch. 4 §2 — Piège",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un oracle signe et enregistre une température sur la blockchain. Que garantit cet enregistrement ?",
+      "choices": {
+        "A": "Que la donnée n'a pas été modifiée depuis son envoi",
+        "B": "Que le capteur a été vérifié par les validateurs",
+        "C": "Que la température indiquée est exacte",
+        "D": "Que la donnée reste cachée aux autres utilisateurs"
+      },
+      "answer": "A",
+      "explanation": "L'enregistrement protège l'intégrité, pas la vérité : la fiabilité dépend de la source.",
+      "why": {
+        "B": "Les validateurs ne contrôlent pas le monde réel.",
+        "C": "Une donnée signée peut être fausse dès l'origine.",
+        "D": "Les données d'une blockchain publique sont lisibles par tous."
+      },
+      "ref": "Ch. 4 §2",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-ethereum-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une transaction consomme 50 000 gas à un prix effectif de 20 gwei. Quels sont les frais ?",
+      "choices": {
+        "A": "1 ETH",
+        "B": "0,01 ETH",
+        "C": "0,0001 ETH",
+        "D": "0,001 ETH"
+      },
+      "answer": "D",
+      "explanation": "50 000 × 20 = 1 000 000 gwei, et 1 gwei = 10⁻⁹ ETH, donc 0,001 ETH.",
+      "why": {
+        "A": "1 000 000 gwei ne font que 0,001 ETH.",
+        "B": "Erreur d'un facteur 10 dans la conversion.",
+        "C": "1 000 000 × 10⁻⁹ = 10⁻³, pas 10⁻⁴."
+      },
+      "ref": "Ch. 4 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-006",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Une transaction incluse dans un bloc échoue en cours d'exécution. Quelle est la conséquence ?",
+      "choices": {
+        "A": "Ses changements d'état sont annulés, le gas est remboursé",
+        "B": "Ses changements d'état sont annulés, le gas consommé reste payé",
+        "C": "Elle est réexécutée par le bloc suivant avec plus de gas",
+        "D": "Ses changements d'état sont conservés jusqu'à l'erreur"
+      },
+      "answer": "B",
+      "explanation": "Le calcul a bien été effectué par les nœuds, il est donc facturé.",
+      "why": {
+        "A": "Le gas déjà consommé n'est pas rendu.",
+        "C": "Aucune relance automatique n'est prévue.",
+        "D": "L'échec annule tous les changements d'état."
+      },
+      "ref": "Ch. 4 §4 — Piège",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Le prix effectif du gas se compose de deux parties. Où vont-elles ?",
+      "choices": {
+        "A": "La base fee est brûlée, le pourboire va au proposant",
+        "B": "La base fee va au proposant, le pourboire est brûlé",
+        "C": "La base fee va au contrat appelé, le pourboire au proposant",
+        "D": "Les deux vont au proposant du bloc"
+      },
+      "answer": "A",
+      "explanation": "La base fee est détruite ; seul le tip rémunère le proposant du bloc.",
+      "why": {
+        "B": "C'est l'inverse.",
+        "C": "Le contrat appelé ne perçoit pas les frais de gas.",
+        "D": "La base fee est détruite, le proposant ne la touche pas."
+      },
+      "ref": "Ch. 4 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un contrat contient par erreur une boucle infinie. Que se passe-t-il quand on l'appelle ?",
+      "choices": {
+        "A": "Les validateurs votent pour interrompre le contrat",
+        "B": "Le compilateur solc refuse de déployer le contrat",
+        "C": "L'exécution s'arrête quand le gas est épuisé",
+        "D": "Les nœuds restent bloqués jusqu'à un hard fork"
+      },
+      "answer": "C",
+      "explanation": "La limite de gas borne la quantité de calcul d'une transaction.",
+      "why": {
+        "A": "Il n'y a pas de vote : le gas suffit.",
+        "B": "Un compilateur ne détecte pas toutes les boucles infinies.",
+        "D": "Le gas existe justement pour éviter ce blocage."
+      },
+      "ref": "Ch. 4 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Qu'est-ce qu'un Contract Account possède, contrairement à un EOA ?",
+      "choices": {
+        "A": "Une clé privée",
+        "B": "Une adresse de 20 octets",
+        "C": "Du code et un stockage",
+        "D": "Un solde en ETH"
+      },
+      "answer": "C",
+      "explanation": "Il est contrôlé par la logique de son code. Un EOA n'a pas de code.",
+      "why": {
+        "A": "Seul l'EOA est contrôlé par une clé privée.",
+        "B": "Les deux types de comptes en ont une.",
+        "D": "Les deux types de comptes peuvent détenir de l'ETH."
+      },
+      "ref": "Ch. 4 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-010",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Un EOA appelle le contrat X, qui appelle le contrat Y. Qui paie le gas consommé par Y ?",
+      "choices": {
+        "A": "L'EOA qui a initié la transaction",
+        "B": "Le propriétaire qui a déployé Y",
+        "C": "Le contrat Y, qui exécute le code",
+        "D": "Le contrat X, qui appelle Y"
+      },
+      "answer": "A",
+      "explanation": "Tout le gas d'une transaction est payé par l'EOA initiateur, appels internes compris.",
+      "why": {
+        "B": "Le déploiement a déjà été payé à part.",
+        "C": "Le contrat appelé ne paie pas son exécution.",
+        "D": "X agit dans la transaction de l'EOA."
+      },
+      "ref": "Ch. 4 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-011",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Qu'a changé The Merge en septembre 2022 ?",
+      "choices": {
+        "A": "Le débit a été multiplié par mille",
+        "B": "Les validateurs PoS ont remplacé les mineurs",
+        "C": "Les frais de gas ont été supprimés",
+        "D": "Les contrats sont devenus modifiables"
+      },
+      "answer": "B",
+      "explanation": "Le Mainnet a fusionné avec la Beacon Chain, avec environ 99,95 % d'énergie en moins.",
+      "why": {
+        "A": "Le PoS n'augmente pas à lui seul le débit : le gain vient surtout des couches 2.",
+        "C": "Le gas existe toujours.",
+        "D": "Le code déployé reste en général non modifiable."
+      },
+      "ref": "Ch. 4 §6",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Combien de temps dure une époque d'Ethereum ?",
+      "choices": {
+        "A": "12 secondes (1 slot)",
+        "B": "13 minutes (2 fois 32 slots)",
+        "C": "10 minutes (1 bloc)",
+        "D": "6,4 minutes (32 slots de 12 s)"
+      },
+      "answer": "D",
+      "explanation": "32 × 12 = 384 s, soit 6,4 min. La finalité arrive après environ deux époques.",
+      "why": {
+        "A": "C'est la durée d'un seul slot.",
+        "B": "C'est la durée approximative de la finalité, soit deux époques.",
+        "C": "C'est l'intervalle moyen des blocs Bitcoin."
+      },
+      "ref": "Ch. 4 §6",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-013",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quatre validateurs détiennent 45 %, 25 %, 20 % et 10 % du stake actif. Quel groupe atteint le seuil de finalité ?",
+      "choices": {
+        "A": "45 % + 25 %",
+        "B": "45 % + 20 %",
+        "C": "45 % + 10 %",
+        "D": "25 % + 20 % + 10 %"
+      },
+      "answer": "A",
+      "explanation": "70 % dépasse les deux tiers (66,67 %). Le poids compte, pas le nombre de validateurs.",
+      "why": {
+        "B": "65 % : juste en dessous de 66,67 %.",
+        "C": "55 % : insuffisant, malgré le plus gros validateur.",
+        "D": "55 % : trois validateurs, mais un poids insuffisant."
+      },
+      "ref": "TD Ex. 3.1",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-ethereum-014",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un validateur est hors ligne une heure ; un autre propose deux blocs pour le même slot. Quelles sanctions ?",
+      "choices": {
+        "A": "Aucune sanction, tant que les blocs restent valides",
+        "B": "Slashing pour le premier, petites pénalités pour le second",
+        "C": "Petites pénalités pour le premier, slashing pour le second",
+        "D": "Slashing pour les deux, car le réseau est perturbé"
+      },
+      "answer": "C",
+      "explanation": "L'absence coûte des récompenses et de petites pénalités. La double proposition est une violation prouvable.",
+      "why": {
+        "A": "La double proposition est sanctionnée même si chaque bloc est valide.",
+        "B": "Les deux sanctions sont inversées.",
+        "D": "Une simple absence n'entraîne pas de slashing."
+      },
+      "ref": "TD Ex. 3.3",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-ethereum-015",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Faut-il déposer 32 ETH pour faire tourner un nœud Ethereum ?",
+      "choices": {
+        "A": "Oui, tout nœud doit déposer un stake",
+        "B": "Oui, sinon l'EVM refuse d'exécuter le code",
+        "C": "Non, il suffit de miner des blocs PoW",
+        "D": "Non, seulement pour devenir validateur"
+      },
+      "answer": "D",
+      "explanation": "Un nœud de vérification utilise un client d'exécution et un client de consensus, sans dépôt.",
+      "why": {
+        "A": "Le dépôt concerne uniquement les validateurs.",
+        "B": "L'EVM fonctionne sur tout nœud, sans condition de dépôt.",
+        "C": "Ethereum n'utilise plus le PoW."
+      },
+      "ref": "Ch. 4 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-016",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une fonction Solidity ne doit être appelable que par le contrat et ceux qui en héritent. Quelle visibilité choisir ?",
+      "choices": {
+        "A": "`external`",
+        "B": "`internal`",
+        "C": "`public`",
+        "D": "`private`"
+      },
+      "answer": "B",
+      "explanation": "internal limite l'appel au contrat et à ses enfants.",
+      "why": {
+        "A": "external n'est appelable que depuis l'extérieur.",
+        "C": "public est appelable par tout le monde.",
+        "D": "private exclut aussi les contrats enfants."
+      },
+      "ref": "Ch. 4 §7",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-017",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un développeur stocke un mot de passe dans une variable `private` d'un contrat. Quel est le problème ?",
+      "choices": {
+        "A": "La valeur est modifiable par n'importe quel contrat",
+        "B": "La valeur bloque la compilation du contrat",
+        "C": "La valeur est effacée après chaque transaction",
+        "D": "La valeur reste lisible par tous sur la blockchain"
+      },
+      "answer": "D",
+      "explanation": "private limite l'accès depuis le code Solidity ; les données stockées sont publiques.",
+      "why": {
+        "A": "private empêche bien les autres contrats d'y accéder par le code.",
+        "B": "Le code compile, ce qui rend l'erreur trompeuse.",
+        "C": "Une variable d'état est permanente."
+      },
+      "ref": "Ch. 4 §8 — Piège",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-018",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quelle faille contient cette fonction de retrait ?",
+      "code": "function retirer() external {\n    uint montant = soldes[msg.sender];\n    (bool ok, ) = msg.sender.call{value: montant}(\"\");\n    require(ok, \"Echec\");\n    soldes[msg.sender] = 0;\n}",
+      "choices": {
+        "A": "Contrôle d'accès : n'importe qui peut vider tous les soldes",
+        "B": "Réentrance : le solde est remis à zéro après l'appel externe",
+        "C": "Débordement : le solde peut devenir négatif",
+        "D": "Oracle : le montant dépend d'une source externe"
+      },
+      "answer": "B",
+      "explanation": "Le contrat appelé peut rappeler retirer() avant la mise à jour du solde et retirer plusieurs fois.",
+      "why": {
+        "A": "Chacun ne retire que soldes[msg.sender], son propre solde.",
+        "C": "La remise à zéro ne fait aucune soustraction.",
+        "D": "Le montant est lu dans le stockage du contrat."
+      },
+      "ref": "Ch. 4 §8",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-019",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel ordre protège une fonction contre la réentrance ?",
+      "choices": {
+        "A": "Vérifier, mettre à jour l'état, faire l'appel externe",
+        "B": "Mettre à jour l'état, faire l'appel externe, vérifier",
+        "C": "Faire l'appel externe, vérifier, mettre à jour l'état",
+        "D": "Vérifier, faire l'appel externe, mettre à jour l'état"
+      },
+      "answer": "A",
+      "explanation": "Au moment de l'appel externe, l'état est déjà à jour : un rappel échoue aux vérifications.",
+      "why": {
+        "B": "Les conditions doivent être contrôlées en premier.",
+        "C": "L'appel part avant toute vérification.",
+        "D": "C'est l'ordre vulnérable."
+      },
+      "ref": "Ch. 4 §8",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-020",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que fait la ligne ci-dessous placée au début d'une fonction ?",
+      "code": "require(msg.sender == owner, \"Acces refuse\");",
+      "choices": {
+        "A": "Elle vérifie que l'appelant a envoyé assez d'ether",
+        "B": "Elle rend la fonction invisible aux autres comptes",
+        "C": "Elle annule l'appel si l'appelant n'est pas le propriétaire",
+        "D": "Elle donne la propriété du contrat à l'appelant"
+      },
+      "answer": "C",
+      "explanation": "require interrompt la transaction quand la condition est fausse : c'est le contrôle d'accès de base.",
+      "why": {
+        "A": "Le montant envoyé est msg.value.",
+        "B": "La fonction reste visible et appelable, mais l'appel échoue.",
+        "D": "Elle compare, elle n'affecte rien."
+      },
+      "ref": "Ch. 4 §8",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-021",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Une application web veut appeler un contrat déjà déployé. De quoi a-t-elle besoin ?",
+      "choices": {
+        "A": "De l'ABI et de l'adresse du contrat",
+        "B": "Du bytecode et d'une copie de l'EVM",
+        "C": "De l'ABI seule, car elle contient l'adresse",
+        "D": "Du code source Solidity et de la clé du déployeur"
+      },
+      "answer": "A",
+      "explanation": "L'ABI décrit les fonctions, l'adresse situe le contrat. L'ABI reste du côté de l'application.",
+      "why": {
+        "B": "Le bytecode est déjà installé à l'adresse du contrat.",
+        "C": "L'ABI décrit l'interface, pas l'emplacement.",
+        "D": "Ni l'un ni l'autre n'est nécessaire pour appeler le contrat."
+      },
+      "ref": "Ch. 4 §9",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-022",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un contrat d'échange doit déplacer les tokens ERC-20 d'Alice. Quelle séquence est correcte ?",
+      "choices": {
+        "A": "Le contrat appelle `transfer()` directement au nom d'Alice",
+        "B": "Alice appelle `transferFrom()`, puis le contrat appelle `approve()`",
+        "C": "Alice appelle `approve()`, puis le contrat appelle `transferFrom()`",
+        "D": "Le contrat appelle `ownerOf()`, puis `transferFrom()`"
+      },
+      "answer": "C",
+      "explanation": "L'autorisation préalable délègue au contrat le droit de transférer un montant donné.",
+      "why": {
+        "A": "transfer() envoie les tokens de celui qui l'appelle.",
+        "B": "C'est le propriétaire qui autorise, et avant le transfert.",
+        "D": "ownerOf appartient à ERC-721 et ne donne aucune autorisation."
+      },
+      "ref": "Ch. 4 §10",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-023",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un jeu gère à la fois des pièces d'or interchangeables et des épées uniques. Quel standard est le plus adapté ?",
+      "choices": {
+        "A": "ERC-721",
+        "B": "ERC-20",
+        "C": "ECDSA",
+        "D": "ERC-1155"
+      },
+      "answer": "D",
+      "explanation": "Il gère des tokens fongibles et non fongibles dans un seul contrat.",
+      "why": {
+        "A": "Il ne gère que des tokens uniques.",
+        "B": "Il ne gère que des unités interchangeables.",
+        "C": "C'est un algorithme de signature, pas un standard de token."
+      },
+      "ref": "Ch. 4 §10",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-024",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Un appartement est représenté par 1 000 tokens. Que garantit cette tokenisation à elle seule ?",
+      "choices": {
+        "A": "Un revenu locatif versé aux détenteurs",
+        "B": "Ni titre légal, ni acheteurs pour les parts",
+        "C": "Une revente immédiate de chaque part",
+        "D": "Un titre de propriété reconnu par la loi"
+      },
+      "answer": "B",
+      "explanation": "Elle facilite le fractionnement et l'échange, mais un token ne prouve pas une propriété légale ni une liquidité.",
+      "why": {
+        "A": "Rien ne garantit de revenus.",
+        "C": "Le fractionnement ne garantit pas la présence d'acheteurs.",
+        "D": "Le token seul ne vaut pas titre légal."
+      },
+      "ref": "Ch. 4 §10",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-025",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Dans RentChain, quel appel `cancelRental()` doit-il accepter ?",
+      "choices": {
+        "A": "Celui du locataire, à l'état Payé, avant le début",
+        "B": "Celui du locataire, à l'état EnAttente, avant le début",
+        "C": "Celui du propriétaire, à l'état Terminé, après la fin",
+        "D": "Celui de n'importe qui, à l'état Payé, avant le début"
+      },
+      "answer": "A",
+      "explanation": "Le contrat vérifie l'état, l'appelant et le temps, passe à Annulé, puis rembourse.",
+      "why": {
+        "B": "Rien n'a encore été payé, il n'y a rien à annuler.",
+        "C": "Terminé est un état final : plus aucune transition.",
+        "D": "Un tiers pourrait alors annuler la réservation d'autrui."
+      },
+      "ref": "Ch. 4 §7 — RentChain",
+      "source": "fedi"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "blockchain-ethereum-f001",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Frais d'une transaction Ethereum ?",
+      "back": "Frais = gas utilisé × prix effectif (base fee + tip). 1 gwei = 10⁻⁹ ETH.",
+      "ref": "Ch. 4 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-f002",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "EOA ou Contract Account ?",
+      "back": "EOA : clé privée, pas de code, peut initier une transaction. Contrat : code et stockage, pas de clé, agit seulement s'il est appelé.",
+      "ref": "Ch. 4 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-f003",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "ABI ou bytecode ?",
+      "back": "ABI : le mode d'emploi des fonctions, côté application. Bytecode : le code exécuté par l'EVM, déployé sur la blockchain.",
+      "ref": "Ch. 4 §9",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-ethereum-f004",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Chiffres clés du PoS d'Ethereum ?",
+      "back": "32 ETH par validateur, slot de 12 s, époque de 32 slots (6,4 min), finalité en 2 époques environ (13 min) avec au moins 2/3 du stake.",
+      "ref": "Ch. 4 §6",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-f005",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Slashing ?",
+      "back": "Perte de stake et exclusion forcée pour une violation prouvable : double proposition, double vote ou vote entourant. Être hors ligne n'en fait pas partie.",
+      "ref": "Ch. 4 §6",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-f006",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "ERC-20, ERC-721, ERC-1155 ?",
+      "back": "ERC-20 : fongible. ERC-721 : unique (NFT, ownerOf). ERC-1155 : les deux dans un seul contrat.",
+      "ref": "Ch. 4 §10",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-ethereum-f007",
+      "kind": "why",
+      "tier": "core",
+      "front": "Comment éviter la réentrance ?",
+      "back": "Vérifier les conditions, mettre à jour l'état, puis seulement faire l'appel externe.",
+      "ref": "Ch. 4 §8",
+      "source": "resume"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Blockchain",
+  "description": "Bitcoin, Ethereum, consensus et Hyperledger Fabric : tous les chapitres du cours, les exercices du TD et l'examen 2025-2026 corrigé.",
+  "icon": "🔗",
+  "color": "#7c3aed",
+  "language": "fr",
+  "contributors": [],
+  "sources": {
+    "resume": {
+      "label": "Fiche de révision (chapitres 1 à 6)",
+      "file": "courses/blockchain/Resume_Blockchain.pdf",
+      "author": ""
+    },
+    "fedi": {
+      "label": "Fiche de révision complète (Fedi)",
+      "file": "courses/blockchain/Resume_Blockchain_fedi.pdf",
+      "author": "Fedi"
+    },
+    "td": {
+      "label": "TD Consensus",
+      "file": "courses/blockchain/TD_Consensus.pdf",
+      "author": "Nourhene Ellouze"
+    },
+    "examen": {
+      "label": "Examen 2025-2026",
+      "file": "courses/blockchain/examen blockchain.pdf",
+      "author": "Nourhene Ellouze"
+    }
+  }
+}

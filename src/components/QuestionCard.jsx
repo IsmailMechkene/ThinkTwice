@@ -17,11 +17,14 @@ export function QuestionMeta({ question }) {
 
 // arranged: [{ letter (displayed), orig (letter in JSON), text }]
 // chosen: original letter picked by the user, or null.
-export default function QuestionCard({ question, arranged, chosen, reveal, onChoose }) {
+export default function QuestionCard({ question, arranged, chosen, reveal, onChoose, headingRef, label }) {
+  const { t } = useI18n()
+  const locked = chosen != null
   return (
     <Card className="p-5 sm:p-7">
       <QuestionMeta question={question} />
-      <h2 className="mt-4 text-xl leading-snug font-medium sm:text-2xl">
+      <h2 ref={headingRef} tabIndex={-1} className="mt-4 text-xl leading-snug font-medium outline-none sm:text-2xl">
+        {label && <span className="sr-only">{label} </span>}
         <RichText text={question.question} />
       </h2>
       <CodeBlock code={question.code} />
@@ -35,16 +38,18 @@ export default function QuestionCard({ question, arranged, chosen, reveal, onCho
             <li key={c.letter}>
               <button
                 type="button"
-                disabled={chosen != null}
-                onClick={() => onChoose(c.orig)}
+                data-choice
+                aria-disabled={locked}
+                onClick={() => !locked && onChoose(c.orig)}
                 className={cx(
                   'flex w-full items-start gap-3 rounded-md border p-3.5 text-left transition sm:p-4',
+                  locked && 'cursor-default',
                   state === 'idle' &&
-                    'border-neutral-200 hover:border-accent-500 hover:bg-accent-50/60 dark:border-neutral-700 dark:hover:border-accent-400 dark:hover:bg-accent-950/40',
+                    'border-neutral-300 hover:border-accent-500 hover:bg-accent-50/60 dark:border-neutral-700 dark:hover:border-accent-400 dark:hover:bg-accent-950/40',
                   state === 'picked' && 'border-accent-600 bg-accent-50 dark:border-accent-400 dark:bg-accent-950/50',
                   state === 'right' && 'border-emerald-700 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950/40',
                   state === 'wrong' && 'border-rose-700 bg-rose-50 dark:border-rose-500 dark:bg-rose-950/40',
-                  state === 'dim' && 'border-neutral-200 opacity-60 dark:border-neutral-800',
+                  state === 'dim' && 'border-neutral-200 opacity-75 dark:border-neutral-800',
                 )}
               >
                 <span
@@ -61,6 +66,8 @@ export default function QuestionCard({ question, arranged, chosen, reveal, onCho
                 </span>
                 <span className="pt-0.5 leading-relaxed">
                   <RichText text={c.text} />
+                  {reveal && isAnswer && <span className="sr-only"> ({t('choice.right')})</span>}
+                  {isChosen && <span className="sr-only"> ({t('choice.yours')})</span>}
                 </span>
               </button>
             </li>

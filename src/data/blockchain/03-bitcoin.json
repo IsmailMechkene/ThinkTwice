@@ -1,0 +1,526 @@
+{
+  "id": "bitcoin",
+  "title": "Bitcoin",
+  "order": 3,
+  "description": "Wallets, clés et adresses, UTXO, minage et preuve de travail, attaque à 51 %, forks.",
+  "questions": [
+    {
+      "id": "blockchain-bitcoin-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Que contient réellement un wallet Bitcoin ?",
+      "choices": {
+        "A": "Un compte ouvert auprès du mineur",
+        "B": "Les clés qui permettent de dépenser",
+        "C": "Les bitcoins de l'utilisateur",
+        "D": "Une copie complète des blocs"
+      },
+      "answer": "B",
+      "explanation": "Les bitcoins sont des sorties de transaction inscrites sur la blockchain ; le wallet gère les clés.",
+      "why": {
+        "A": "Il n'y a pas de compte chez un mineur.",
+        "C": "Ils ne quittent jamais la blockchain.",
+        "D": "C'est le rôle d'un full node, pas du wallet."
+      },
+      "ref": "Ch. 3 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Tu perds ton téléphone, mais tu as noté la phrase de récupération de ton wallet non-custodial. Quelle est la situation ?",
+      "choices": {
+        "A": "Les mineurs peuvent annuler puis réémettre les fonds",
+        "B": "Les fonds sont perdus avec l'appareil",
+        "C": "Les fonds sont récupérables sur un autre appareil",
+        "D": "Il faut demander à la plateforme de rouvrir l'accès"
+      },
+      "answer": "C",
+      "explanation": "Les bitcoins sont sur la blockchain ; la phrase permet de restaurer les clés.",
+      "why": {
+        "A": "Personne ne peut réémettre des bitcoins à ta place.",
+        "B": "Seule la perte des secrets fait perdre les fonds.",
+        "D": "En non-custodial, aucun tiers ne détient les clés."
+      },
+      "ref": "Ch. 3 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un utilisateur veut garder longtemps une grosse somme en réduisant les attaques en ligne, tout en gardant ses clés. Que choisir ?",
+      "choices": {
+        "A": "Un wallet mobile connecté en permanence",
+        "B": "Un wallet logiciel dans le navigateur",
+        "C": "Un wallet custodial sur un exchange",
+        "D": "Un hardware wallet (cold storage)"
+      },
+      "answer": "D",
+      "explanation": "Les clés restent hors ligne sur un appareil dédié : c'est le niveau de sécurité le plus élevé du tableau.",
+      "why": {
+        "A": "Pratique, mais les clés sont sur un appareil en ligne.",
+        "B": "Il est exposé aux malwares et au vol de l'appareil.",
+        "C": "Le tiers détient les clés et peut être piraté ou faire faillite."
+      },
+      "ref": "Ch. 3 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une adresse Bitcoin commence par `bc1p`. De quel type de sortie s'agit-il ?",
+      "choices": {
+        "A": "Taproot (v1), encodé en Bech32m",
+        "B": "P2PKH, encodé en Base58Check",
+        "C": "P2SH, encodé en Base58Check",
+        "D": "SegWit natif (v0), encodé en Bech32"
+      },
+      "answer": "A",
+      "explanation": "bc1p correspond à Taproot et bc1q à SegWit natif v0.",
+      "why": {
+        "B": "P2PKH commence par 1.",
+        "C": "P2SH commence par 3.",
+        "D": "SegWit v0 commence par bc1q."
+      },
+      "ref": "Ch. 3 §2",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-005",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Sur quoi porte le double SHA-256 qui donne le hash d'un bloc Bitcoin ?",
+      "choices": {
+        "A": "Sur l'en-tête de 80 octets",
+        "B": "Sur le bloc complet avec ses signatures",
+        "C": "Sur la liste des transactions",
+        "D": "Sur la transaction coinbase"
+      },
+      "answer": "A",
+      "explanation": "L'en-tête résume tout le bloc, car il contient la racine de Merkle.",
+      "why": {
+        "B": "Seul l'en-tête est haché, ce qui rend la vérification légère.",
+        "C": "Elles sont prises en compte indirectement par la racine de Merkle.",
+        "D": "Elle n'est qu'une des feuilles de l'arbre de Merkle."
+      },
+      "ref": "Ch. 3 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel champ de l'en-tête contient la cible de difficulté sous forme compacte ?",
+      "choices": {
+        "A": "Version",
+        "B": "Nonce",
+        "C": "Bits",
+        "D": "Merkle Root"
+      },
+      "answer": "C",
+      "explanation": "Bits (4 octets) est la représentation compacte de la cible.",
+      "why": {
+        "A": "Version indique la version des règles.",
+        "B": "Le nonce est le nombre que le mineur fait varier.",
+        "D": "C'est l'empreinte de toutes les transactions."
+      },
+      "ref": "Ch. 3 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Alice possède un UTXO de 5 BTC, paie 3 BTC à Bob et reçoit 1,98 BTC de monnaie. Quels sont les frais ?",
+      "choices": {
+        "A": "2 BTC",
+        "B": "0,02 BTC",
+        "C": "0,2 BTC",
+        "D": "1,98 BTC"
+      },
+      "answer": "B",
+      "explanation": "Frais = entrées − sorties = 5 − (3 + 1,98) = 0,02 BTC.",
+      "why": {
+        "A": "C'est 5 − 3 : la monnaie rendue a été oubliée.",
+        "C": "Erreur de virgule : 5 − 4,98 = 0,02.",
+        "D": "C'est la monnaie rendue à Alice."
+      },
+      "ref": "Ch. 3 §4",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-bitcoin-008",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Alice a un UTXO de 10 BTC et veut payer 2 BTC. Elle crée une seule sortie de 2 BTC pour Bob. Que se passe-t-il ?",
+      "choices": {
+        "A": "Les 8 BTC reviennent automatiquement à Alice",
+        "B": "Les 8 BTC restants demeurent dans l'UTXO d'origine",
+        "C": "Bob reçoit les 10 BTC et doit rendre la monnaie",
+        "D": "Les 8 BTC restants partent au mineur comme frais"
+      },
+      "answer": "D",
+      "explanation": "Un UTXO est consommé en entier. Sans sortie de change, toute la différence devient des frais.",
+      "why": {
+        "A": "Il faut créer explicitement une sortie de change.",
+        "B": "Un UTXO ne se dépense pas en partie.",
+        "C": "Bob ne reçoit que la sortie de 2 BTC."
+      },
+      "ref": "Ch. 3 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Comment connaît-on le « solde » d'une adresse Bitcoin ?",
+      "choices": {
+        "A": "En additionnant ses UTXO",
+        "B": "En additionnant toutes ses transactions reçues",
+        "C": "En lisant le champ solde de son compte",
+        "D": "En interrogeant le dernier mineur"
+      },
+      "answer": "A",
+      "explanation": "Bitcoin n'enregistre pas de solde : c'est la somme des sorties non dépensées.",
+      "why": {
+        "B": "Il faut exclure les sorties déjà dépensées.",
+        "C": "Le modèle à comptes et soldes est celui d'Ethereum.",
+        "D": "Tout nœud peut le calculer à partir de la blockchain."
+      },
+      "ref": "Ch. 3 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que désigne le couple TXID + VOUT ?",
+      "choices": {
+        "A": "L'expéditeur et le destinataire",
+        "B": "Une sortie précise d'une transaction",
+        "C": "Le verrou et la signature d'une dépense",
+        "D": "Le bloc et la position de la transaction"
+      },
+      "answer": "B",
+      "explanation": "TXID identifie la transaction et VOUT l'index de la sortie, à partir de 0.",
+      "why": {
+        "A": "Ce ne sont pas des adresses.",
+        "C": "Le verrou est ScriptPubKey, la signature est dans ScriptSig ou Witness.",
+        "D": "VOUT est un index de sortie, pas une position dans le bloc."
+      },
+      "ref": "Ch. 3 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle paire est correcte ?",
+      "choices": {
+        "A": "ScriptPubKey : la preuve ; ScriptSig : le verrou posé sur la sortie",
+        "B": "ScriptPubKey : la clé privée ; ScriptSig : la clé publique",
+        "C": "ScriptPubKey : le délai de minage ; ScriptSig : les frais versés",
+        "D": "ScriptPubKey : le verrou ; ScriptSig : la preuve qui l'ouvre"
+      },
+      "answer": "D",
+      "explanation": "ScriptPubKey fixe qui peut dépenser la sortie ; ScriptSig (ou Witness) apporte la signature.",
+      "why": {
+        "A": "Les rôles sont inversés.",
+        "B": "Une clé privée n'est jamais publiée.",
+        "C": "Le délai relève de Locktime et les frais d'une simple différence."
+      },
+      "ref": "Ch. 3 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Qu'est-ce qui distingue la transaction coinbase des autres ?",
+      "choices": {
+        "A": "Elle sépare les signatures du reste des données",
+        "B": "Elle exige plusieurs signatures pour être valide",
+        "C": "Elle n'a aucune entrée et rémunère le mineur",
+        "D": "Elle est placée en dernier pour fermer le bloc"
+      },
+      "answer": "C",
+      "explanation": "C'est la première du bloc : elle crée les nouveaux bitcoins et y ajoute les frais.",
+      "why": {
+        "A": "C'est SegWit.",
+        "B": "C'est la multisignature.",
+        "D": "Elle est toujours la première du bloc."
+      },
+      "ref": "Ch. 3 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "La cible vaut `0100` (hexadécimal). Quel hash est accepté ?",
+      "choices": {
+        "A": "`00FF`",
+        "B": "`0ABC`",
+        "C": "`0101`",
+        "D": "`1000`"
+      },
+      "answer": "A",
+      "explanation": "Il faut hash ≤ cible : 00FF ≤ 0100.",
+      "why": {
+        "B": "0ABC est supérieur à 0100.",
+        "C": "0101 dépasse la cible d'une unité.",
+        "D": "1000 est très supérieur à 0100."
+      },
+      "ref": "Ch. 3 §5",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-bitcoin-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Les 2016 derniers blocs ont été trouvés en 10 jours au lieu de 14. Que fait le protocole ?",
+      "choices": {
+        "A": "Il relève la cible, le minage devient plus difficile",
+        "B": "Il abaisse la cible, le minage devient plus difficile",
+        "C": "Il abaisse la cible, le minage devient plus facile",
+        "D": "Il réduit la récompense pour décourager des mineurs"
+      },
+      "answer": "B",
+      "explanation": "Des blocs trop rapides entraînent une cible plus basse, donc moins de hash acceptables.",
+      "why": {
+        "A": "Relever la cible rend le minage plus facile.",
+        "C": "Une cible plus basse rend le minage plus difficile.",
+        "D": "L'ajustement porte sur la difficulté, pas sur la récompense."
+      },
+      "ref": "Ch. 3 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-015",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Deux mineurs trouvent un bloc presque en même temps. Comment le conflit se résout-il ?",
+      "choices": {
+        "A": "Le bloc dont l'horodatage est le plus ancien l'emporte",
+        "B": "Les deux blocs sont fusionnés dans le bloc suivant",
+        "C": "Les nœuds votent et la majorité simple tranche",
+        "D": "La branche valide qui accumule le plus de travail l'emporte"
+      },
+      "answer": "D",
+      "explanation": "C'est le consensus de Nakamoto : la fourche temporaire disparaît quand une branche prend l'avantage.",
+      "why": {
+        "A": "L'horodatage ne départage pas les branches.",
+        "B": "Des blocs concurrents ne sont pas fusionnés.",
+        "C": "Il n'y a pas de vote : on suit le travail cumulé."
+      },
+      "ref": "Ch. 3 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-016",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Un nœud voit trois branches : A (6 blocs, travail 120, valide), B (5 blocs, travail 150, valide), C (7 blocs, travail 200, une signature invalide). Laquelle retient-il ?",
+      "choices": {
+        "A": "C : elle a le plus de travail cumulé",
+        "B": "Aucune : il attend que C soit corrigée",
+        "C": "B : valide, avec le plus de travail cumulé",
+        "D": "A : valide, avec le plus de blocs ajoutés"
+      },
+      "answer": "C",
+      "explanation": "D'abord la validité, qui élimine C ; ensuite le travail cumulé : 150 > 120. Le nombre de blocs ne décide pas.",
+      "why": {
+        "A": "Une branche contenant une transaction invalide est rejetée avant toute comparaison.",
+        "B": "Un bloc invalide n'est pas corrigé, et B est déjà acceptable.",
+        "D": "On compare le travail, pas le nombre de blocs."
+      },
+      "ref": "TD Ex. 2.1",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-bitcoin-017",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un mineur a 25 % de la puissance totale et la répartit entre 100 identités. Quelle est son influence totale ?",
+      "choices": {
+        "A": "25 fois plus grande",
+        "B": "100 fois plus grande",
+        "C": "Réduite à 0,25 %",
+        "D": "Toujours 25 %"
+      },
+      "answer": "D",
+      "explanation": "Chaque identité pèse 0,25 %. En PoW, l'influence vient du calcul, pas du nombre d'identités : c'est la résistance Sybil.",
+      "why": {
+        "A": "Aucune machine n'a été ajoutée.",
+        "B": "Créer des identités ne crée pas de puissance de calcul.",
+        "C": "0,25 % est la part de chaque identité, pas le total."
+      },
+      "ref": "TD Ex. 2.2",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-bitcoin-018",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une transaction vient d'être incluse dans un bloc. Est-elle irréversible au bout de dix minutes ?",
+      "choices": {
+        "A": "Oui : l'inclusion dans un bloc équivaut à la finalité",
+        "B": "Non : le risque baisse à chaque confirmation, sans devenir nul",
+        "C": "Oui : dix minutes suffisent à finaliser un bloc",
+        "D": "Non : il faut attendre exactement 2016 blocs"
+      },
+      "answer": "B",
+      "explanation": "Dix minutes est un intervalle moyen entre blocs. La finalité de Bitcoin est probabiliste.",
+      "why": {
+        "A": "L'inclusion n'empêche pas une réorganisation.",
+        "C": "Aucun délai fixe ne garantit la finalité.",
+        "D": "2016 blocs est la période d'ajustement de la difficulté."
+      },
+      "ref": "TD Ex. 2.4",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-bitcoin-019",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un mineur contrôle 60 % de la puissance de calcul. Que peut-il faire ?",
+      "choices": {
+        "A": "Annuler son propre paiement récent par une double dépense",
+        "B": "Créer autant de nouveaux bitcoins qu'il le souhaite",
+        "C": "Faire accepter une transaction interdite par les règles",
+        "D": "Dépenser les bitcoins d'Alice sans sa clé privée"
+      },
+      "answer": "A",
+      "explanation": "Il peut construire en secret une branche plus lourde et réorganiser les blocs récents.",
+      "why": {
+        "B": "Les nœuds rejetteraient ces blocs invalides.",
+        "C": "Chaque nœud vérifie lui-même la validité.",
+        "D": "Il faudrait la signature d'Alice, que la puissance ne donne pas."
+      },
+      "ref": "Ch. 3 §6",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-020",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "La limite de taille passe de 1 Mo à 0,5 Mo. De quel changement s'agit-il ?",
+      "choices": {
+        "A": "Une fourche temporaire : deux blocs sont trouvés ensemble",
+        "B": "Un hard fork : les règles sont devenues plus strictes",
+        "C": "Un soft fork : les anciens nœuds acceptent les nouveaux blocs",
+        "D": "Un hard fork : les anciens nœuds refusent les nouveaux blocs"
+      },
+      "answer": "C",
+      "explanation": "On restreint les règles : un bloc de 0,5 Mo respecte toujours l'ancienne limite de 1 Mo.",
+      "why": {
+        "A": "Une fourche temporaire ne modifie pas les règles.",
+        "B": "Des règles plus strictes définissent un soft fork.",
+        "D": "Ce serait le cas en élargissant la limite, par exemple à 10 Mo."
+      },
+      "ref": "Ch. 3 §7",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-021",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Un hard fork crée-t-il toujours deux chaînes durables ?",
+      "choices": {
+        "A": "Oui, sauf si la majorité des mineurs refuse le changement",
+        "B": "Oui, car les règles élargies séparent toujours le réseau",
+        "C": "Non, seulement si une partie du réseau garde les anciennes règles",
+        "D": "Non, car un hard fork reste compatible avec l'ancien logiciel"
+      },
+      "answer": "C",
+      "explanation": "Si tout le monde met à jour, une seule chaîne subsiste.",
+      "why": {
+        "A": "Un refus peut justement provoquer la séparation.",
+        "B": "L'incompatibilité rend la scission possible, pas automatique.",
+        "D": "C'est le soft fork qui est rétrocompatible."
+      },
+      "ref": "Ch. 3 §7 — Piège",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-bitcoin-022",
+      "difficulty": "easy",
+      "tier": "bonus",
+      "question": "Quels sont les deux apports de SegWit ?",
+      "choices": {
+        "A": "Transactions chiffrées et adresses masquées",
+        "B": "Smart contracts et langage Turing-complet",
+        "C": "Blocs plus fréquents et frais supprimés",
+        "D": "Plus de capacité par bloc et malléabilité corrigée"
+      },
+      "answer": "D",
+      "explanation": "Les signatures (witness) sont séparées du reste de la transaction.",
+      "why": {
+        "A": "SegWit ne chiffre rien.",
+        "B": "Ce sont des apports d'Ethereum.",
+        "C": "L'intervalle de 10 minutes et les frais demeurent."
+      },
+      "ref": "Ch. 3 §4",
+      "source": "resume"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "blockchain-bitcoin-f001",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Frais d'une transaction Bitcoin ?",
+      "back": "Frais = somme des entrées − somme des sorties. Exemple : 10 − (2 + 7,99) = 0,01 BTC.",
+      "ref": "Ch. 3 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-f002",
+      "kind": "definition",
+      "tier": "core",
+      "front": "UTXO ?",
+      "back": "Unspent Transaction Output : sortie de transaction pas encore dépensée. Elle se dépense toujours en entier.",
+      "ref": "Ch. 3 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-f003",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Condition de réussite du minage ?",
+      "back": "Trouver un nonce tel que le double SHA-256 de l'en-tête soit inférieur ou égal à la cible.",
+      "ref": "Ch. 3 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-f004",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Chiffres clés de Bitcoin ?",
+      "back": "1 bloc toutes les 10 min en moyenne, difficulté ajustée tous les 2016 blocs, coinbase dépensable après 100 confirmations, environ 7 tx/s.",
+      "ref": "Ch. 3 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-f005",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Soft fork ou hard fork ?",
+      "back": "Soft : règles restreintes, rétrocompatible (SegWit, Taproot). Hard : règles élargies, non rétrocompatible, tout le monde doit mettre à jour.",
+      "ref": "Ch. 3 §7",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-bitcoin-f006",
+      "kind": "why",
+      "tier": "core",
+      "front": "Limites d'une attaque à 51 % ?",
+      "back": "Elle permet la double dépense et la censure temporaire, mais ni de voler des bitcoins sans clé privée, ni d'en créer.",
+      "ref": "Ch. 3 §6",
+      "source": "resume"
+    }
+  ]
+}

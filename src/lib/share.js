@@ -51,6 +51,27 @@ export function filterQuery(f) {
   return writeFilter(new URLSearchParams(), f).toString()
 }
 
+// Where to set up a quiz for this filter: the subject's own page, or the mix page.
+// `extra` (URLSearchParams) carries the other settings of an existing link.
+export function setupPath(f = {}, extra) {
+  const ids = f.subjectIds || []
+  const params = writeFilter(new URLSearchParams(extra), f)
+  if (ids.length !== 1) {
+    if (ids.length) params.set('mix', '1')
+    return `/quiz${params.size ? `?${params}` : ''}`
+  }
+  params.delete('subject')
+  return `/subject/${encodeURIComponent(ids[0])}${params.size ? `?${params}` : ''}`
+}
+
+// A flashcard deck that starts right away (the seed fixes the card order).
+export function cardsPath(f, { all, seed }) {
+  const params = writeFilter(new URLSearchParams(), f)
+  if (all) params.set('mode', 'all')
+  params.set('s', seed)
+  return `/flashcards?${params}`
+}
+
 // ---------- question lists inside a filter: i=<chars per question> ----------
 // Each question is written as its position among the questions matching the
 // filter (base 36, 2 chars for up to 1296 questions), so an exact list stays short.

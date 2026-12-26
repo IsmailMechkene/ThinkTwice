@@ -1,0 +1,370 @@
+{
+  "id": "crypto",
+  "title": "Fondements cryptographiques",
+  "order": 2,
+  "description": "Chiffrement, hachage, courbes elliptiques, signature numérique et arbre de Merkle.",
+  "questions": [
+    {
+      "id": "blockchain-crypto-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel problème de la cryptographie symétrique l'asymétrique résout-elle ?",
+      "choices": {
+        "A": "La double dépense des jetons",
+        "B": "La distribution de la clé secrète",
+        "C": "La taille variable des empreintes",
+        "D": "La lenteur du chiffrement des messages"
+      },
+      "answer": "B",
+      "explanation": "En symétrique, il faut partager la clé avant de communiquer. En asymétrique, la clé publique peut circuler librement.",
+      "why": {
+        "A": "Elle est traitée par le consensus et les règles du réseau.",
+        "C": "Les empreintes relèvent du hachage, et leur taille est fixe.",
+        "D": "La vitesse n'est pas le problème cité : c'est l'échange préalable du secret."
+      },
+      "ref": "Ch. 2 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Associe chaque question à la bonne opération : « Qui peut lire ? », « Les données ont-elles changé ? », « Qui a autorisé ? »",
+      "choices": {
+        "A": "Chiffrement, hachage, signature",
+        "B": "Chiffrement, signature, hachage",
+        "C": "Hachage, chiffrement, signature",
+        "D": "Signature, hachage, chiffrement"
+      },
+      "answer": "A",
+      "explanation": "Chiffrer protège la confidentialité, hacher permet de contrôler l'intégrité, signer prouve l'autorisation.",
+      "why": {
+        "B": "Un hash seul ne prouve pas qui a autorisé l'opération.",
+        "C": "Le hachage n'empêche pas de lire : il compare des empreintes.",
+        "D": "La signature n'empêche pas la lecture et le chiffrement ne dit pas qui a autorisé."
+      },
+      "ref": "Ch. 2 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un ami affirme : « Mes paiements Bitcoin sont chiffrés, donc personne ne voit les montants. » Que répondre ?",
+      "choices": {
+        "A": "Vrai : seule la clé privée du destinataire révèle le montant",
+        "B": "Faux : ils sont chiffrés, mais la clé est publiée dans le bloc",
+        "C": "Vrai : le double SHA-256 masque le contenu de la transaction",
+        "D": "Faux : ils sont signés et publics, donc les montants sont visibles"
+      },
+      "answer": "D",
+      "explanation": "Dans Bitcoin, la signature autorise la dépense, mais la transaction reste lisible par tous.",
+      "why": {
+        "A": "Aucune clé n'est nécessaire pour lire une transaction.",
+        "B": "Il n'y a tout simplement pas de chiffrement des transactions.",
+        "C": "Le hachage sert d'empreinte, il ne cache pas les données publiées."
+      },
+      "ref": "Ch. 2 §1 — Piège",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-004",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "En ECC, comment obtient-on la clé publique Q ?",
+      "choices": {
+        "A": "Q = d × G, avec d publique et G privé",
+        "B": "Q est la somme de d et de G, avec G public",
+        "C": "Q = d × G, avec d privée et G public",
+        "D": "Q = SHA-256(d), avec d la clé privée"
+      },
+      "answer": "C",
+      "explanation": "On additionne d fois le point générateur G avec lui-même sur la courbe.",
+      "why": {
+        "A": "C'est l'inverse : G est connu de tous et d reste secrète.",
+        "B": "Une simple addition permettrait de retrouver d par soustraction.",
+        "D": "Le hachage intervient pour l'adresse, pas pour calculer Q."
+      },
+      "ref": "Ch. 2 §2",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Sur quoi repose la sécurité d'une clé privée ECC lorsque Q et G sont connus ?",
+      "choices": {
+        "A": "Sur la difficulté de factoriser un grand nombre entier",
+        "B": "Sur le secret du point générateur G de la courbe",
+        "C": "Sur le secret de la courbe secp256k1 choisie par Bitcoin",
+        "D": "Sur la difficulté du logarithme discret sur la courbe"
+      },
+      "answer": "D",
+      "explanation": "Calculer Q à partir de d est rapide, mais retrouver d à partir de Q et G est infaisable en pratique.",
+      "why": {
+        "A": "C'est le problème sur lequel repose RSA.",
+        "B": "G est fixe et connu de tous.",
+        "C": "La courbe est publique ; seule la clé d est secrète."
+      },
+      "ref": "Ch. 2 §2",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-006",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel est l'avantage principal d'ECC par rapport à RSA ?",
+      "choices": {
+        "A": "Une clé unique pour chiffrer et déchiffrer",
+        "B": "Une sécurité équivalente avec des clés plus courtes",
+        "C": "Une clé privée que l'on peut publier sans risque",
+        "D": "Une signature vérifiable sans clé publique"
+      },
+      "answer": "B",
+      "explanation": "ECC atteint le même niveau de sécurité avec des clés nettement plus petites.",
+      "why": {
+        "A": "Cela décrit la cryptographie symétrique ; ECC utilise une paire.",
+        "C": "La clé privée doit rester strictement secrète.",
+        "D": "La vérification demande toujours la clé publique."
+      },
+      "ref": "Ch. 2 §2",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-crypto-007",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "On change une seule virgule dans un document et son SHA-256 devient totalement différent. Quelle propriété observe-t-on ?",
+      "choices": {
+        "A": "L'effet d'avalanche",
+        "B": "La résistance à la préimage",
+        "C": "La non-répudiation",
+        "D": "Le déterminisme"
+      },
+      "answer": "A",
+      "explanation": "Une toute petite modification de l'entrée change complètement l'empreinte.",
+      "why": {
+        "B": "Elle concerne la difficulté de retrouver l'entrée à partir du hash.",
+        "C": "C'est une propriété de la signature numérique.",
+        "D": "Le déterminisme dit que la même entrée donne la même empreinte."
+      },
+      "ref": "Ch. 2 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "On te donne une empreinte et tu dois trouver un message qui la produit. Quelle propriété rend cela infaisable ?",
+      "choices": {
+        "A": "La résistance aux collisions",
+        "B": "La taille fixe de l'empreinte",
+        "C": "La résistance à la préimage",
+        "D": "Le déterminisme"
+      },
+      "answer": "C",
+      "explanation": "C'est le caractère à sens unique : remonter de l'empreinte à une entrée est difficile en pratique.",
+      "why": {
+        "A": "Elle concerne deux entrées différentes ayant la même empreinte, sans cible imposée.",
+        "B": "La taille fixe ne suffit pas à rendre l'inversion difficile.",
+        "D": "Il garantit la répétabilité, pas la difficulté d'inversion."
+      },
+      "ref": "Ch. 2 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-009",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quelle affirmation sur les collisions est correcte ?",
+      "choices": {
+        "A": "Elles n'apparaissent que si les deux entrées ont la même taille",
+        "B": "Elles existent en théorie, mais sont très difficiles à trouver",
+        "C": "Elles sont fréquentes, mais sans effet sur la sécurité",
+        "D": "Elles sont impossibles, car chaque entrée a une sortie unique"
+      },
+      "answer": "B",
+      "explanation": "Il y a une infinité d'entrées pour un nombre fini d'empreintes : des collisions existent forcément.",
+      "why": {
+        "A": "La taille des entrées n'est pas une condition.",
+        "C": "Si elles étaient faciles à trouver, la fonction serait considérée comme cassée.",
+        "D": "Un nombre fini d'empreintes ne peut pas être unique pour une infinité d'entrées."
+      },
+      "ref": "Ch. 2 §3 — Piège",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Alice envoie une transaction à Bob. Quelles clés servent à signer, puis à vérifier ?",
+      "choices": {
+        "A": "Privée d'Alice pour signer, publique d'Alice pour vérifier",
+        "B": "Privée d'Alice pour signer, publique de Bob pour vérifier",
+        "C": "Publique d'Alice pour signer, privée d'Alice pour vérifier",
+        "D": "Publique de Bob pour signer, privée de Bob pour vérifier"
+      },
+      "answer": "A",
+      "explanation": "L'émetteur signe avec sa clé privée ; tout nœud vérifie avec la clé publique correspondante.",
+      "why": {
+        "B": "On vérifie avec la clé publique du signataire, pas celle du destinataire.",
+        "C": "Les nœuds ne possèdent pas la clé privée d'Alice et ne pourraient rien vérifier.",
+        "D": "C'est le schéma du chiffrement vers Bob, pas celui de la signature."
+      },
+      "ref": "Ch. 2 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-011",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Une transaction porte une signature valide. Peut-elle quand même être rejetée par les nœuds ?",
+      "choices": {
+        "A": "Non, une signature valide suffit à garantir la transaction",
+        "B": "Oui, mais seulement si la clé publique a été divulguée",
+        "C": "Oui, si le solde est insuffisant ou en cas de double dépense",
+        "D": "Non, sauf si le destinataire refuse de la contresigner"
+      },
+      "answer": "C",
+      "explanation": "La signature prouve l'autorisation. Les nœuds vérifient aussi le solde et le respect des règles.",
+      "why": {
+        "A": "Elle ne dit rien du solde ni de la double dépense.",
+        "B": "La clé publique est faite pour être divulguée.",
+        "D": "Le destinataire n'a rien à signer pour recevoir."
+      },
+      "ref": "Ch. 2 §4 — Piège",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un bloc contient 4 transactions. Pour prouver que Tx3 en fait partie, quels hash faut-il fournir, en plus de Tx3 et de la racine ?",
+      "choices": {
+        "A": "H1, H2 et H4",
+        "B": "H12 et H34",
+        "C": "H4 et H34",
+        "D": "H4 et H12"
+      },
+      "answer": "D",
+      "explanation": "On calcule H3 puis H34 = h(H3 ‖ H4), et enfin h(H12 ‖ H34) que l'on compare à la racine.",
+      "why": {
+        "A": "Trop : H12 résume déjà Tx1 et Tx2.",
+        "B": "Sans H4, on ne peut pas relier Tx3 à H34.",
+        "C": "H34 se calcule à partir de H3 et H4 ; il manque la branche gauche H12."
+      },
+      "ref": "Ch. 2 §5",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-crypto-013",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Un bloc contient environ 1 000 transactions. Combien de hash suffisent à peu près pour prouver l'appartenance de l'une d'elles ?",
+      "choices": {
+        "A": "Environ 10",
+        "B": "Environ 32",
+        "C": "Environ 1 000",
+        "D": "Environ 500"
+      },
+      "answer": "A",
+      "explanation": "La preuve suit la hauteur de l'arbre : 2¹⁰ = 1 024, donc une dizaine de hash.",
+      "why": {
+        "B": "32 est la taille en octets d'un hash SHA-256, pas la longueur de la preuve.",
+        "C": "L'intérêt de Merkle est justement d'éviter de tout télécharger.",
+        "D": "La preuve ne prend qu'un hash par niveau, pas la moitié des feuilles."
+      },
+      "ref": "Ch. 2 §5",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-crypto-014",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel mécanisme permet à un nœud léger de vérifier un paiement sans télécharger le bloc complet ?",
+      "choices": {
+        "A": "RBF, avec le remplacement de la transaction",
+        "B": "SPV, avec une preuve de Merkle et les en-têtes",
+        "C": "Base58Check, avec la somme de contrôle de l'adresse",
+        "D": "ECDH, avec un échange de clés entre les nœuds"
+      },
+      "answer": "B",
+      "explanation": "Simplified Payment Verification s'appuie sur la racine de Merkle présente dans l'en-tête.",
+      "why": {
+        "A": "Replace-By-Fee remplace une transaction en attente.",
+        "C": "C'est un encodage d'adresse.",
+        "D": "ECDH sert à échanger des clés, pas à prouver une appartenance."
+      },
+      "ref": "Ch. 2 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-015",
+      "difficulty": "easy",
+      "tier": "bonus",
+      "question": "Quelles fonctions de hachage Bitcoin et Ethereum utilisent-ils respectivement ?",
+      "choices": {
+        "A": "RSA et Keccak-256",
+        "B": "Keccak-256 et SHA-256",
+        "C": "SHA-256 et ECDSA",
+        "D": "SHA-256 et Keccak-256"
+      },
+      "answer": "D",
+      "explanation": "Bitcoin utilise SHA-256, Ethereum Keccak-256, une variante de SHA-3.",
+      "why": {
+        "A": "RSA est un algorithme asymétrique, pas une fonction de hachage.",
+        "B": "L'ordre est inversé.",
+        "C": "ECDSA est un algorithme de signature, pas de hachage."
+      },
+      "ref": "Ch. 2 §3",
+      "source": "resume"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "blockchain-crypto-f001",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 4 propriétés d'une fonction de hachage ?",
+      "back": "Déterminisme, effet d'avalanche, résistance à la préimage, résistance aux collisions.",
+      "ref": "Ch. 2 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-f002",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Racine de Merkle pour 4 transactions ?",
+      "back": "h( h(H1 ‖ H2) ‖ h(H3 ‖ H4) ), avec Hi = h(Txi). Elle est stockée dans l'en-tête du bloc.",
+      "ref": "Ch. 2 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-f003",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Que garantit une signature numérique ?",
+      "back": "L'authenticité, l'intégrité et la non-répudiation. Elle ne cache pas le contenu.",
+      "ref": "Ch. 2 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-f004",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Lien entre clé privée et clé publique en ECC ?",
+      "back": "Q = d × G. Facile dans ce sens ; retrouver d est le problème du logarithme discret.",
+      "ref": "Ch. 2 §2",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-crypto-f005",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Hachage ou chiffrement ?",
+      "back": "Le hachage est à sens unique et ne se déchiffre pas. Le chiffrement s'inverse avec la bonne clé.",
+      "ref": "Ch. 2 §1",
+      "source": "fedi"
+    }
+  ]
+}

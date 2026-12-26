@@ -10,9 +10,9 @@ export function questionStatus(i, { answers, visited, index, exam }) {
 }
 
 const STYLES = {
-  correct: 'bg-emerald-500 text-white border-emerald-500',
-  wrong: 'bg-rose-500 text-white border-rose-500',
-  answered: 'bg-accent-500 text-white border-accent-500',
+  correct: 'bg-emerald-700 text-white border-emerald-700',
+  wrong: 'bg-rose-700 text-white border-rose-700',
+  answered: 'bg-accent-600 text-white border-accent-600',
   skipped: 'bg-amber-50 text-amber-800 border-amber-400 border-dashed dark:bg-amber-950/40 dark:text-amber-300',
   todo: 'bg-white text-neutral-600 border-neutral-200 dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700',
 }
@@ -53,7 +53,7 @@ export default function QuestionGrid({ total, answers, visited, index, exam, onJ
           </li>
         ))}
       </ol>
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-neutral-600 dark:text-neutral-400">
         {exam ? (
           <Legend status="answered" label={`${t('grid.answered')} (${count('answered')})`} />
         ) : (

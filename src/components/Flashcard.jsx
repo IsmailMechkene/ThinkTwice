@@ -23,7 +23,7 @@ export default function Flashcard({ card, flipped, onFlip }) {
           <p className="my-auto py-6 text-center font-display text-2xl leading-snug sm:text-3xl">
             <RichText text={card.front} />
           </p>
-          <p className="flex items-center justify-center gap-1.5 text-xs text-neutral-400">
+          <p className="flex items-center justify-center gap-1.5 text-xs text-neutral-500">
             <Icon name="flip" className="h-4 w-4" /> {t('card.flipHint')}
           </p>
         </div>

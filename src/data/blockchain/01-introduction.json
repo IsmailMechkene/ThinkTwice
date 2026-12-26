@@ -1,0 +1,349 @@
+{
+  "id": "intro",
+  "title": "Introduction à la blockchain",
+  "order": 1,
+  "description": "Confiance sans tiers, architectures, bloc et chaînage, types de blockchain, couches technologiques.",
+  "questions": [
+    {
+      "id": "blockchain-intro-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Pourquoi l'« internet de la copie » pose-t-il problème pour échanger de la valeur ?",
+      "choices": {
+        "A": "Une copie numérique perd en qualité à chaque envoi",
+        "B": "Les protocoles comme FTP ne savent pas transférer d'argent",
+        "C": "Un actif copié pourrait être dépensé plusieurs fois",
+        "D": "Une copie ne peut pas être chiffrée par l'expéditeur"
+      },
+      "answer": "C",
+      "explanation": "Envoyer un fichier crée un double. Pour de l'argent, cela mène à la double dépense : l'original et la copie circulent tous les deux.",
+      "why": {
+        "A": "Une copie numérique est identique à l'original : c'est justement le problème.",
+        "B": "Le problème n'est pas le protocole d'envoi mais le fait que l'expéditeur garde l'original.",
+        "D": "On peut chiffrer une copie ; cela n'empêche pas de la dépenser deux fois."
+      },
+      "ref": "Ch. 1 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel problème fondamental la blockchain cherche-t-elle à résoudre ?",
+      "choices": {
+        "A": "Établir la confiance sans tiers centralisé",
+        "B": "Accélérer les calculs scientifiques lourds",
+        "C": "Remplacer le chiffrement des communications",
+        "D": "Stocker de gros fichiers à moindre coût"
+      },
+      "answer": "A",
+      "explanation": "Les règles sont inscrites dans le protocole au lieu d'être appliquées par une institution : c'est la « confiance sans tiers ».",
+      "why": {
+        "B": "C'est l'objet du calcul parallèle, pas d'un registre distribué.",
+        "C": "La blockchain utilise la cryptographie, elle ne la remplace pas.",
+        "D": "Un registre recopié sur chaque nœud est au contraire un stockage coûteux."
+      },
+      "ref": "Ch. 1 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Plusieurs banques interconnectées partagent la gestion d'un système, et chacune peut fonctionner seule. De quelle architecture s'agit-il ?",
+      "choices": {
+        "A": "Centralisée : un point unique contrôle tout le système",
+        "B": "Décentralisée : plusieurs nœuds principaux se partagent la gestion",
+        "C": "Distribuée : tous les nœuds sont égaux et interconnectés",
+        "D": "Client/serveur : les banques dépendent d'un serveur commun"
+      },
+      "answer": "B",
+      "explanation": "Il y a plusieurs centres de pouvoir. Dans une architecture distribuée, tous les nœuds seraient égaux.",
+      "why": {
+        "A": "Aucune banque ne contrôle seule l'ensemble.",
+        "C": "Ici certains nœuds (les banques) ont un rôle principal ; ils ne sont pas tous égaux.",
+        "D": "Chaque banque peut fonctionner seule, il n'y a pas de serveur unique."
+      },
+      "ref": "Ch. 1 §2",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-intro-004",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelles sont les deux seules opérations autorisées sur le registre d'une blockchain ?",
+      "choices": {
+        "A": "Consulter et modifier une transaction",
+        "B": "Ajouter et supprimer une transaction",
+        "C": "Modifier et supprimer une transaction",
+        "D": "Ajouter et consulter une transaction"
+      },
+      "answer": "D",
+      "explanation": "Le registre est immuable : on n'y fait qu'ajouter et lire.",
+      "why": {
+        "A": "Une transaction enregistrée ne peut plus être modifiée.",
+        "B": "La suppression est impossible : elle casserait l'immuabilité.",
+        "C": "Ce sont précisément les deux opérations interdites."
+      },
+      "ref": "Ch. 1 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-005",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel élément relie un bloc à celui qui le précède ?",
+      "choices": {
+        "A": "Le hash du bloc précédent, placé dans l'en-tête",
+        "B": "La signature du mineur qui a créé le bloc précédent",
+        "C": "Le nonce du bloc précédent, recopié dans les données",
+        "D": "L'horodatage du bloc précédent, augmenté de 10 minutes"
+      },
+      "answer": "A",
+      "explanation": "Chaque bloc contient l'empreinte du précédent, ce qui forme une chaîne ininterrompue jusqu'au bloc Genesis.",
+      "why": {
+        "B": "Le lien repose sur le hash du bloc, pas sur l'identité du mineur.",
+        "C": "Le nonce sert à la preuve de travail, pas au chaînage.",
+        "D": "L'horodatage date le bloc, il ne le lie pas au précédent."
+      },
+      "ref": "Ch. 1 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans une chaîne de 3 blocs, un attaquant modifie une transaction du bloc 2 sur sa copie. Que constate-t-on immédiatement ?",
+      "choices": {
+        "A": "Le bloc 3 recalcule seul son lien et la chaîne reste valide",
+        "B": "Le bloc 1 devient invalide car il pointe vers le bloc 2",
+        "C": "Le hash précédent inscrit dans le bloc 3 ne correspond plus",
+        "D": "Le hash précédent inscrit dans le bloc 2 ne correspond plus"
+      },
+      "answer": "C",
+      "explanation": "Le hash du bloc 2 change, or le bloc 3 garde l'ancienne valeur : le lien est cassé et la fraude se voit.",
+      "why": {
+        "A": "Rien ne se met à jour tout seul : l'attaquant devrait tout recalculer.",
+        "B": "Les liens vont vers l'arrière : le bloc 1 ne connaît pas le bloc 2.",
+        "D": "Ce champ désigne le bloc 1, qui n'a pas été modifié."
+      },
+      "ref": "Ch. 1 §4",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-intro-007",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Pourquoi le chaînage par hash ne suffit-il pas, à lui seul, à empêcher une falsification ?",
+      "choices": {
+        "A": "Un attaquant pourrait inverser le hash pour retrouver les données",
+        "B": "Un bloc modifié garde le même hash s'il garde la même taille",
+        "C": "Le hash d'un bloc ne dépend pas des transactions qu'il contient",
+        "D": "Un attaquant pourrait recalculer rapidement tous les hash suivants"
+      },
+      "answer": "D",
+      "explanation": "Calculer un hash est très rapide. C'est le consensus (PoW, PoS…) qui rend la réécriture lente et coûteuse.",
+      "why": {
+        "A": "Une fonction de hachage est à sens unique et les données sont déjà publiques.",
+        "B": "L'effet d'avalanche change le hash dès qu'un seul bit change.",
+        "C": "Il en dépend, notamment par la racine de Merkle."
+      },
+      "ref": "Ch. 1 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans quel ordre se déroule la vie d'une transaction ?",
+      "choices": {
+        "A": "Bloc candidat, diffusion, chaînage, vérification, consensus",
+        "B": "Diffusion, vérification, bloc candidat, consensus, chaînage",
+        "C": "Diffusion, consensus, vérification, chaînage, bloc candidat",
+        "D": "Consensus, bloc candidat, diffusion, vérification, chaînage"
+      },
+      "answer": "B",
+      "explanation": "La transaction signée est diffusée et vérifiée, groupée dans un bloc candidat, puis le consensus désigne le bloc à chaîner.",
+      "why": {
+        "A": "Un bloc n'est chaîné qu'après vérification et consensus.",
+        "C": "On vérifie avant de grouper, et le consensus porte sur un bloc déjà construit.",
+        "D": "Le consensus ne peut pas porter sur un bloc qui n'existe pas encore."
+      },
+      "ref": "Ch. 1 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quatre entreprises concurrentes veulent valider ensemble un registre commun, sans l'ouvrir au public. Quel type choisir ?",
+      "choices": {
+        "A": "Une blockchain publique sans permission",
+        "B": "Une blockchain privée d'une seule entreprise",
+        "C": "Une blockchain fédérée (consortium)",
+        "D": "Une base de données chez l'une des quatre"
+      },
+      "answer": "C",
+      "explanation": "Un groupe d'organisations valide ensemble et l'accès est permissionné.",
+      "why": {
+        "A": "N'importe qui pourrait lire et valider, ce qui est exclu ici.",
+        "B": "Une seule organisation contrôlerait tout, ce que des concurrents refuseraient.",
+        "D": "Elle recrée un point central auquel les trois autres doivent faire confiance."
+      },
+      "ref": "Ch. 1 §6",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle ligne compare correctement blockchain publique et blockchain privée ?",
+      "choices": {
+        "A": "Publique : consensus Raft ou PoET ; privée : consensus PoW ou PoS",
+        "B": "Publique : jeton natif et débit faible ; privée : acteurs connus et rapide",
+        "C": "Publique : acteurs connus et rapide ; privée : jeton natif et débit faible",
+        "D": "Publique : accès sur autorisation ; privée : accès ouvert à tous"
+      },
+      "answer": "B",
+      "explanation": "La publique a besoin d'incitations (jeton) et d'un consensus lourd ; la privée connaît ses membres et va plus vite.",
+      "why": {
+        "A": "Raft et PoET concernent les réseaux privés, PoW et PoS les réseaux publics.",
+        "C": "C'est l'inverse du tableau du cours.",
+        "D": "La blockchain privée est permissionnée, la publique est ouverte."
+      },
+      "ref": "Ch. 1 §6",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Sur une blockchain publique comme Bitcoin, que peut-on dire de l'identité des utilisateurs ?",
+      "choices": {
+        "A": "Ils sont pseudonymes : l'adresse et ses mouvements sont visibles",
+        "B": "Ils sont chiffrés : seul le destinataire voit l'adresse source",
+        "C": "Ils sont identifiés : le nom figure dans chaque transaction",
+        "D": "Ils sont anonymes : aucun mouvement ne peut être suivi"
+      },
+      "answer": "A",
+      "explanation": "On voit l'adresse et tous ses mouvements, mais pas le nom de la personne.",
+      "why": {
+        "B": "Les transactions Bitcoin ne sont pas chiffrées.",
+        "C": "La transaction contient des adresses, pas des noms.",
+        "D": "Les transactions sont publiques et donc traçables."
+      },
+      "ref": "Ch. 1 — Piège",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-intro-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "À quelle couche appartiennent l'arbre de Merkle, les signatures et l'horodatage ?",
+      "choices": {
+        "A": "Couche 0 : infrastructure",
+        "B": "Couche 2 : réseau P2P",
+        "C": "Couche 3 : consensus",
+        "D": "Couche 1 : données"
+      },
+      "answer": "D",
+      "explanation": "La couche données décrit la structure des blocs : chaînage, Merkle, hash, signatures, horodatage, nonce.",
+      "why": {
+        "A": "Elle regroupe les serveurs, machines virtuelles et conteneurs.",
+        "B": "Elle gère la propagation des transactions et des blocs.",
+        "C": "Elle valide et ordonne les blocs (PoW, PoS, PBFT…)."
+      },
+      "ref": "Ch. 1 §7",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-013",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Un téléphone ne garde que les en-têtes des blocs. Quel type de nœud est-ce ?",
+      "choices": {
+        "A": "Un nœud mineur",
+        "B": "Un nœud Genesis",
+        "C": "Un full node",
+        "D": "Un light node"
+      },
+      "answer": "D",
+      "explanation": "Un nœud léger ne stocke que les en-têtes ; un full node valide tout et applique les règles.",
+      "why": {
+        "A": "Un mineur construit et propose des blocs, il lui faut les transactions.",
+        "B": "Genesis désigne le premier bloc, pas un type de nœud.",
+        "C": "Un full node télécharge et valide l'intégralité des blocs."
+      },
+      "ref": "Ch. 1 §7",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-intro-014",
+      "difficulty": "hard",
+      "tier": "bonus",
+      "question": "Une administration veut publier des preuves consultables par tous, mais garder les dossiers accessibles aux seuls agents. Quel type correspond le mieux ?",
+      "choices": {
+        "A": "Fédérée : un groupe d'organisations valide à huis clos",
+        "B": "Privée : une organisation autorise chaque lecture",
+        "C": "Hybride : une partie publique et une partie privée",
+        "D": "Publique : tout le monde lit et valide l'ensemble"
+      },
+      "answer": "C",
+      "explanation": "L'hybride combine transparence publique et confidentialité, au prix d'une plus grande complexité.",
+      "why": {
+        "A": "Ce modèle répond à une validation partagée, pas à une double ouverture.",
+        "B": "Le public ne pourrait pas consulter librement les preuves.",
+        "D": "Les dossiers seraient visibles de tous."
+      },
+      "ref": "Ch. 1 §6",
+      "source": "resume"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "blockchain-intro-f001",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Définition d'une blockchain ?",
+      "back": "Un registre distribué et immuable, répliqué sur de nombreux nœuds, mis à jour par blocs de transactions liés cryptographiquement.",
+      "ref": "Ch. 1 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-f002",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Décentralisé ou distribué ?",
+      "back": "Décentralisé : plusieurs centres se partagent la gestion. Distribué : tous les nœuds sont égaux (P2P, blockchain).",
+      "ref": "Ch. 1 §2",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-f003",
+      "kind": "why",
+      "tier": "core",
+      "front": "Pourquoi faut-il un consensus en plus du hachage ?",
+      "back": "Recalculer les hash est rapide : un attaquant pourrait réparer toute la chaîne. Le consensus rend la falsification lente et coûteuse.",
+      "ref": "Ch. 1 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-intro-f004",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 4 types de blockchain ?",
+      "back": "Publique (ouverte à tous), privée (une organisation), fédérée ou consortium (un groupe d'organisations), hybride (partie ouverte + partie fermée).",
+      "ref": "Ch. 1 §6",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-intro-f005",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 5 couches d'une blockchain ?",
+      "back": "0 infrastructure, 1 données, 2 réseau P2P, 3 consensus, 4 application et présentation.",
+      "ref": "Ch. 1 §7",
+      "source": "resume"
+    }
+  ]
+}

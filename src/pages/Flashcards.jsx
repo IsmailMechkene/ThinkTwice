@@ -38,7 +38,7 @@ function BoxSummary({ cards, states }) {
           <span className="text-center text-[11px] leading-tight font-semibold text-neutral-600 dark:text-neutral-300">
             {i === 0 ? t('cards.new') : t('cards.box', { n: i })}
           </span>
-          <span className="text-[10px] text-neutral-400">
+          <span className="text-[11px] text-neutral-500">
             {i === 0 ? '—' : BOX_INTERVAL_DAYS[i] === 0 ? t('cards.today') : t('cards.inDays', { n: BOX_INTERVAL_DAYS[i] })}
           </span>
         </div>
@@ -165,7 +165,7 @@ function Session({ deck, onExit }) {
           {t('session.knewIt')}
         </Button>
       </div>
-      <p className="mt-3 text-center text-xs text-neutral-400">
+      <p className="mt-3 text-center text-sm text-neutral-600 dark:text-neutral-400">
         {flipped ? t('session.honest') : t('session.thinkFirst')}
         <span className="hidden sm:inline"> · {t('session.keys')}</span>
         <span className="sm:hidden"> · {t('session.swipe')}</span>

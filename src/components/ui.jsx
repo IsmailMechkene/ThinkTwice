@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { useTitle } from '../hooks/useTitle'
 
 const cx = (...c) => c.filter(Boolean).join(' ')
 
@@ -18,13 +19,13 @@ export function Card({ className, children, ...rest }) {
 
 const VARIANTS = {
   primary:
-    'bg-accent-600 text-white hover:bg-accent-700 disabled:bg-neutral-300 disabled:text-neutral-500 dark:bg-accent-500 dark:hover:bg-accent-400 dark:disabled:bg-neutral-800 dark:disabled:text-neutral-500',
+    'bg-accent-600 text-white hover:bg-accent-700 disabled:bg-neutral-300 disabled:text-neutral-600 dark:bg-accent-600 dark:hover:bg-accent-500 dark:disabled:bg-neutral-800 dark:disabled:text-neutral-500',
   secondary:
     'border border-neutral-300 bg-white text-neutral-900 hover:border-accent-500 hover:text-accent-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-accent-400 dark:hover:text-accent-300',
   ghost: 'text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800',
   danger: 'border border-rose-300 text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-300 dark:hover:bg-rose-950',
-  good: 'bg-emerald-600 text-white hover:bg-emerald-500',
-  bad: 'bg-rose-600 text-white hover:bg-rose-500',
+  good: 'bg-emerald-700 text-white hover:bg-emerald-600',
+  bad: 'bg-rose-700 text-white hover:bg-rose-600',
 }
 
 const BASE =
@@ -43,10 +44,10 @@ export function Chip({ active, onClick, children, color }) {
       onClick={onClick}
       aria-pressed={active}
       className={cx(
-        'rounded-md border px-3 py-1.5 text-sm transition',
+        'min-h-11 min-w-11 rounded-md border px-3.5 py-2 text-sm font-medium transition',
         active
-          ? 'border-accent-600 bg-accent-600 text-white dark:border-accent-500 dark:bg-accent-500'
-          : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-500',
+          ? 'border-accent-600 bg-accent-600 text-white dark:border-accent-400'
+          : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-500',
       )}
     >
       {color && <span className="mr-1.5 inline-block h-2 w-2 rounded-[1px]" style={{ background: color }} />}
@@ -89,8 +90,9 @@ export function ProgressBar({ value, max = 100, color = 'var(--accent)', classNa
 }
 
 export function PageHeader({ title, subtitle, actions, eyebrow }) {
+  useTitle(title)
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-6 dark:border-neutral-800">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-5 dark:border-neutral-800">
       <div className="min-w-0">
         {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
         <h1 className="text-3xl font-medium sm:text-4xl">{title}</h1>
@@ -116,31 +118,30 @@ export function SectionTitle({ children, hint, action }) {
 // Numbered step heading for multi-part forms ("1 What to revise").
 export function StepTitle({ n, children }) {
   return (
-    <p className="mb-3 flex items-baseline gap-2.5">
-      <span className="grid h-5 w-5 shrink-0 place-items-center self-center rounded-[3px] bg-accent-600 font-mono text-[11px] text-white dark:bg-accent-500">
+    <h2 className="mb-3 flex items-center gap-2.5">
+      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-[3px] bg-accent-600 text-sm text-white">
         {n}
       </span>
-      <span className="font-display text-lg">{children}</span>
-    </p>
+      <span className="font-display text-xl">{children}</span>
+    </h2>
   )
 }
 
 // Two-or-more option switch (e.g. "Due today | All cards").
 export function Segmented({ options, value, onChange, label }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex w-full rounded-md border border-neutral-200 p-0.5 dark:border-neutral-700">
+    <div role="group" aria-label={label} className="inline-flex w-full rounded-md border border-neutral-300 p-0.5 dark:border-neutral-700">
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
-          role="radio"
-          aria-checked={value === o.value}
+          aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cx(
-            'flex-1 rounded-[2px] px-3 py-2 text-sm font-medium transition',
+            'min-h-11 flex-1 rounded-[3px] px-3 py-2 text-sm font-medium transition',
             value === o.value
-              ? 'bg-accent-600 text-white dark:bg-accent-500'
-              : 'text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200',
+              ? 'bg-accent-600 text-white'
+              : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200',
           )}
         >
           {o.label}

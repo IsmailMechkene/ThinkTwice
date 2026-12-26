@@ -6,6 +6,8 @@ A study site for revising exams with friends. It has three parts:
 - **Flashcards with spaced repetition (Leitner).** Cards you miss come back sooner.
 - **A mistake bank.** Every wrong answer is saved. A question leaves the bank only after you answer it correctly **2 times in a row, on different days**.
 
+**Starting a quiz takes one page.** Pick a subject on Home, tick the chapters (or keep "All chapters"), choose how to revise (practice quiz, mock exam, flashcards or your mistakes) and press Start. The search box also finds chapters. To combine subjects, use **Quiz → Mix several**.
+
 There is no backend and no login. Progress is saved in your browser, separately for each person (profile), and you can export or import it as a JSON file. The site is free to host on GitHub Pages or Netlify.
 
 ---
@@ -32,7 +34,7 @@ src/
   lib/                       content loading, spaced repetition, mistake bank, scoring, storage
   context/                   ProgressContext (per-profile progress in localStorage)
   hooks/                     useProgress, useMistakes, useTheme
-  components/                UI pieces (question card, flashcard, filters…)
+  components/                UI pieces (subject picker, start panel, question card, flashcard…)
   pages/                     Home, Subject, QuizSetup, QuizPlayer, Results, Flashcards, Mistakes, Stats
 scripts/
   validate.mjs               npm run validate
@@ -178,7 +180,7 @@ Text fields support `` `inline code` ``, `**bold**` and `\n` line breaks.
 
 Routing uses `HashRouter` (URLs look like `/#/quiz`) and Vite's `base` is `'./'` (relative paths). The same build works at a domain root or in a sub-folder, with no server configuration.
 
-Every page keeps its state in the URL (filters, quiz questions, results, flashcard decks; see `src/lib/share.js`), so a copied link opens exactly the same view for someone else. Links stay short: a random quiz is stored as filters + a 5-character seed, and a weak-first pick as 2 characters per question. Adding or removing questions in a chapter can change what an older link points to. Personal data stays personal: a shared "revise my mistakes" link uses the viewer's own mistake bank.
+Every page keeps its state in the URL (chapters, mode, filters, quiz questions, results, flashcard decks; see `src/lib/share.js`), so a copied link opens exactly the same view for someone else. Links stay short: a random quiz is stored as filters + a 5-character seed, and a weak-first pick as 2 characters per question. Adding or removing questions in a chapter can change what an older link points to. Personal data stays personal: a shared "revise my mistakes" link uses the viewer's own mistake bank.
 
 ### Cloudflare Pages (what we use)
 

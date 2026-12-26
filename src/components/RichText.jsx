@@ -1,4 +1,7 @@
 // Minimal formatting for content strings: `inline code`, **bold**, and line breaks.
+// French puts a space before ? ! : ; and inside « ». Keep it on the same line as the word.
+const glue = (s) => s.replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0')
+
 export default function RichText({ text, className }) {
   if (!text) return null
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\n)/g)
@@ -12,8 +15,8 @@ export default function RichText({ text, className }) {
               {p.slice(1, -1)}
             </code>
           )
-        if (p.startsWith('**') && p.endsWith('**') && p.length > 3) return <strong key={i}>{p.slice(2, -2)}</strong>
-        return p
+        if (p.startsWith('**') && p.endsWith('**') && p.length > 3) return <strong key={i}>{glue(p.slice(2, -2))}</strong>
+        return glue(p)
       })}
     </span>
   )

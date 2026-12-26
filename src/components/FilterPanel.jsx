@@ -14,7 +14,7 @@ function Label({ children, hint }) {
   return (
     <div className="mb-2.5 flex items-baseline justify-between gap-2">
       <p className="text-xs font-bold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{children}</p>
-      {hint && <p className="text-xs text-neutral-400">{hint}</p>}
+      {hint && <p className="text-xs text-neutral-500">{hint}</p>}
     </div>
   )
 }
@@ -70,12 +70,14 @@ export default function FilterPanel({ value, onChange, items, showDifficulty = f
                     'relative flex items-center gap-3 rounded-md border p-3 text-left transition',
                     on
                       ? 'border-accent-500 bg-accent-50 dark:border-accent-400 dark:bg-accent-950'
-                      : 'border-neutral-200 hover:border-neutral-200 dark:border-neutral-800 dark:hover:border-neutral-700',
+                      : 'border-neutral-300 hover:border-neutral-500 dark:border-neutral-800 dark:hover:border-neutral-700',
                   )}
                 >
-                  <span className="h-2.5 w-2.5 shrink-0" style={{ background: s.color }} aria-hidden />
+                  <span className="text-xl" aria-hidden>
+                    {s.icon}
+                  </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">{s.name}</span>
+                    <span className="block font-medium">{s.name}</span>
                     <span className="text-xs text-neutral-500 dark:text-neutral-400">{t('subjectCard.chapters', { count: s.chapters.length })}</span>
                   </span>
                   <CountBadge n={counts.bySubject[s.id] || 0} />
@@ -108,7 +110,7 @@ export default function FilterPanel({ value, onChange, items, showDifficulty = f
                         onChange={() => set({ chapterKeys: toggleIn(value.chapterKeys, key) })}
                         className="h-4 w-4 shrink-0 rounded accent-accent-600"
                       />
-                      <span className="w-5 shrink-0 text-xs font-bold text-neutral-400 tabular-nums">{c.order ?? i + 1}</span>
+                      <span className="w-5 shrink-0 text-xs font-bold text-neutral-500 tabular-nums">{c.order ?? i + 1}</span>
                       <span className="min-w-0 flex-1 text-sm font-medium">
                         {visibleSubjects.length > 1 && <span aria-hidden>{s.icon} </span>}
                         {c.title}

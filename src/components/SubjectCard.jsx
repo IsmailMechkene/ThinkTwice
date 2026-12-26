@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { useI18n } from '../i18n/I18nContext'
+import Icon from './Icon'
 import { ProgressBar } from './ui'
 
 export default function SubjectCard({ subject, stats }) {
@@ -7,34 +8,28 @@ export default function SubjectCard({ subject, stats }) {
   return (
     <Link
       to={`/subject/${subject.id}`}
-      className="group flex flex-col rounded-md border border-t-[3px] border-neutral-200 bg-white p-5 transition hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-600"
-      style={{ borderTopColor: subject.color }}
+      className="group flex h-full flex-col rounded-md border border-l-4 border-neutral-200 bg-white p-4 transition hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-600"
+      style={{ borderLeftColor: subject.color }}
     >
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="eyebrow flex items-center gap-2">
-          <span aria-hidden className="inline-block h-2 w-2" style={{ background: subject.color }} />
-          {t('subjectCard.chapters', { count: subject.chapters.length })}
-        </p>
-        <p className="font-mono text-xs text-neutral-500 dark:text-neutral-400" title={t('subject.mastery')}>
-          {t('subject.mastery')} {stats.mastery}%
-        </p>
-      </div>
-      <h3 className="mt-2 text-2xl leading-tight font-medium decoration-1 underline-offset-4 group-hover:underline">{subject.name}</h3>
-      <p className="mt-1.5 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400">{subject.description}</p>
-      <div className="mt-auto pt-6">
+      <span className="flex items-start gap-3">
+        <span aria-hidden className="text-2xl leading-7">
+          {subject.icon}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-lg leading-snug decoration-1 underline-offset-4 group-hover:underline">{subject.name}</span>
+          <span className="mt-0.5 block text-sm text-neutral-600 dark:text-neutral-400">
+            {t('subjectCard.chapters', { count: subject.chapters.length })} · {t('subject.questions', { count: subject.questionCount })}
+          </span>
+        </span>
+        <Icon name="arrow" className="mt-1 h-4 w-4 shrink-0 text-neutral-500 transition group-hover:translate-x-0.5" />
+      </span>
+      <span className="mt-auto block pt-4">
         <ProgressBar value={stats.done} max={stats.total} color={subject.color} label={t('subjectCard.done', { done: stats.done, total: stats.total })} />
-        <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-500 dark:text-neutral-400">
-          <span className="tabular-nums">{t('subjectCard.done', { done: stats.done, total: stats.total })}</span>
-          <span>
-            <span className="text-neutral-900 tabular-nums dark:text-neutral-100">{stats.attempts ? `${stats.accuracy}%` : '—'}</span>{' '}
-            {t('subjectCard.accuracy')}
-          </span>
-          <span>
-            <span className={`tabular-nums ${stats.mistakes ? 'text-rose-700 dark:text-rose-400' : 'text-neutral-900 dark:text-neutral-100'}`}>{stats.mistakes}</span>{' '}
-            {t('subjectCard.toRevise')}
-          </span>
-        </div>
-      </div>
+        <span className="mt-2 flex flex-wrap justify-between gap-x-4 text-sm text-neutral-600 dark:text-neutral-400">
+          <span>{stats.done ? t('subjectCard.done', { done: stats.done, total: stats.total }) : t('subjectCard.notStarted')}</span>
+          {stats.mistakes > 0 && <span className="text-rose-700 dark:text-rose-400">{t('subject.toReviseBadge', { count: stats.mistakes })}</span>}
+        </span>
+      </span>
     </Link>
   )
 }

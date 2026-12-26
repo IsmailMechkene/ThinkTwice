@@ -1,0 +1,484 @@
+{
+  "id": "fabric",
+  "title": "Hyperledger Fabric",
+  "order": 6,
+  "description": "Blockchains permissionnées, composants de Fabric, cycle Execute → Order → Validate, ledger, canaux et ordonnancement.",
+  "questions": [
+    {
+      "id": "blockchain-fabric-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelles sont les trois limites des blockchains publiques pour une entreprise ?",
+      "choices": {
+        "A": "Performance, confidentialité, gouvernance",
+        "B": "Chiffrement, hachage, signature",
+        "C": "Traçabilité, immuabilité, réplication",
+        "D": "Intégrité, authentification, disponibilité"
+      },
+      "answer": "A",
+      "explanation": "Débit faible, données visibles de tous, règles communautaires difficiles à aligner avec la loi.",
+      "why": {
+        "B": "Ce sont des outils cryptographiques, pas des limites.",
+        "C": "Ce sont des qualités recherchées par les entreprises.",
+        "D": "Ces propriétés sont plutôt bien assurées par une blockchain publique."
+      },
+      "ref": "Ch. 6 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Qu'est-ce qui caractérise les participants d'une blockchain permissionnée ?",
+      "choices": {
+        "A": "Ils prouvent une puissance de calcul minimale",
+        "B": "Ils déposent un stake en tokens avant de valider",
+        "C": "Ils sont pseudonymes et rejoignent librement le réseau",
+        "D": "Ils sont identifiés, authentifiés et autorisés avant d'agir"
+      },
+      "answer": "D",
+      "explanation": "Les identités reposent sur des certificats numériques (PKI).",
+      "why": {
+        "A": "Il n'y a pas de minage.",
+        "B": "Fabric n'a besoin ni de token ni de stake.",
+        "C": "C'est le modèle des blockchains publiques."
+      },
+      "ref": "Ch. 6 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans le cas de la location de voiture, quel problème le registre partagé supprime-t-il en premier ?",
+      "choices": {
+        "A": "L'obligation d'identifier chaque participant",
+        "B": "Le besoin de règles communes entre acteurs",
+        "C": "Les réconciliations entre registres séparés",
+        "D": "La trace des anciens propriétaires du véhicule"
+      },
+      "answer": "C",
+      "explanation": "Chaque acteur tenait son propre registre, avec plusieurs « vérités » à comparer.",
+      "why": {
+        "A": "Les participants restent identifiés : le réseau est permissionné.",
+        "B": "Les smart contracts formalisent justement ces règles.",
+        "D": "L'historique complet est au contraire conservé."
+      },
+      "ref": "Ch. 6 §2",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-fabric-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Où lit-on directement le propriétaire actuel d'une voiture dans Fabric ?",
+      "choices": {
+        "A": "Dans le bloc genesis",
+        "B": "Dans le World State",
+        "C": "Dans le service d'ordonnancement",
+        "D": "Dans la politique d'endossement"
+      },
+      "answer": "B",
+      "explanation": "Il contient l'état actuel des actifs. L'historique des propriétaires est dans la blockchain.",
+      "why": {
+        "A": "Il ne contient que le début de la chaîne.",
+        "C": "L'orderer ordonne les transactions sans gérer l'état.",
+        "D": "Elle dit qui doit signer, pas qui possède un actif."
+      },
+      "ref": "Ch. 6 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Laquelle de ces affirmations sur le ledger Fabric est exacte ?",
+      "choices": {
+        "A": "La blockchain et le World State sont tous deux immuables",
+        "B": "La blockchain est modifiable, le World State est immuable",
+        "C": "La blockchain et le World State sont tous deux modifiables",
+        "D": "La blockchain est immuable, le World State est modifiable"
+      },
+      "answer": "D",
+      "explanation": "On ajoute des blocs sans les modifier, tandis que l'état courant évolue à chaque transaction valide.",
+      "why": {
+        "A": "L'état actuel doit pouvoir changer.",
+        "B": "C'est l'inverse.",
+        "C": "L'historique ne peut pas être réécrit."
+      },
+      "ref": "Ch. 6 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une application doit chercher tous les actifs dont la couleur est « rouge » dans des documents JSON. Quelle base choisir pour le World State ?",
+      "choices": {
+        "A": "Kafka, pour ses requêtes sur les messages",
+        "B": "IPFS, pour ses requêtes sur les fichiers",
+        "C": "CouchDB, pour ses requêtes sur les valeurs",
+        "D": "LevelDB, pour ses requêtes sur les valeurs"
+      },
+      "answer": "C",
+      "explanation": "CouchDB accepte des requêtes riches sur des documents JSON.",
+      "why": {
+        "A": "Kafka était un service d'ordonnancement.",
+        "B": "IPFS est un stockage décentralisé, pas une base du World State.",
+        "D": "LevelDB, la base par défaut, ne permet que des requêtes sur les clés."
+      },
+      "ref": "Ch. 6 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Associe : simule et signe / ordonne et crée les blocs / vérifie et écrit.",
+      "choices": {
+        "A": "Orderer / endorser / committer",
+        "B": "Endorser / orderer / committer",
+        "C": "Committer / orderer / endorser",
+        "D": "Endorser / committer / orderer"
+      },
+      "answer": "B",
+      "explanation": "C'est la séparation des rôles qui fait la modularité de Fabric.",
+      "why": {
+        "A": "L'orderer n'exécute pas le chaincode.",
+        "C": "Le committer vérifie et met à jour le ledger, il ne simule pas.",
+        "D": "Ce n'est pas le committer qui crée les blocs."
+      },
+      "ref": "Ch. 6 §4",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-fabric-008",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "L'orderer reçoit une transaction dont le calcul métier est faux, mais bien endossée. Que fait-il ?",
+      "choices": {
+        "A": "Il l'ordonne dans un bloc sans exécuter le chaincode",
+        "B": "Il la renvoie aux endorsers pour une nouvelle signature",
+        "C": "Il met à jour le World State puis signale l'erreur",
+        "D": "Il réexécute le chaincode et corrige le résultat"
+      },
+      "answer": "A",
+      "explanation": "L'orderer garantit un ordre total ; il ne vérifie pas la logique métier.",
+      "why": {
+        "B": "Il ne juge pas le contenu de la transaction.",
+        "C": "Le World State est mis à jour par les committers.",
+        "D": "L'exécution est le travail des endorsers."
+      },
+      "ref": "Ch. 6 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel composant délivre les certificats X.509, et lequel définit qui est membre et avec quel rôle ?",
+      "choices": {
+        "A": "L'orderer délivre, le MSP définit les membres",
+        "B": "Le MSP délivre, la CA définit les membres",
+        "C": "La CA délivre, le chaincode définit les membres",
+        "D": "La CA délivre, le MSP définit les membres"
+      },
+      "answer": "D",
+      "explanation": "Fabric-CA (ou une CA externe) émet les certificats ; le MSP valide identités et attributs.",
+      "why": {
+        "A": "L'orderer ne gère pas les certificats.",
+        "B": "Les deux rôles sont inversés.",
+        "C": "Le chaincode contient la logique métier."
+      },
+      "ref": "Ch. 6 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-010",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Comment appelle-t-on les smart contracts dans Fabric ?",
+      "choices": {
+        "A": "Channel",
+        "B": "World State",
+        "C": "Chaincode",
+        "D": "Bytecode"
+      },
+      "answer": "C",
+      "explanation": "Il contient la logique métier, s'écrit en Go, Node.js ou Java et est installé sur les peers.",
+      "why": {
+        "A": "Un canal est un sous-réseau privé.",
+        "B": "C'est la base de l'état actuel des actifs.",
+        "D": "C'est le code compilé pour l'EVM d'Ethereum."
+      },
+      "ref": "Ch. 6 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un réseau relie A, B et C. A et B veulent échanger des prix sans que C les voie. Que faire ?",
+      "choices": {
+        "A": "Exiger l'endossement de A et de B",
+        "B": "Créer un canal réservé à A et B",
+        "C": "Remplacer LevelDB par CouchDB chez A et B",
+        "D": "Confier l'ordonnancement à A et B seulement"
+      },
+      "answer": "B",
+      "explanation": "Chaque canal a son propre ledger et ses propres chaincodes, visibles de ses seuls membres.",
+      "why": {
+        "A": "L'endossement dit qui signe, il ne cache pas les données à C.",
+        "C": "La base du World State ne règle pas la confidentialité.",
+        "D": "C recevrait quand même les blocs du canal commun."
+      },
+      "ref": "Ch. 6 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un peer participe à trois canaux. Combien de ledgers conserve-t-il ?",
+      "choices": {
+        "A": "Trois, un par canal",
+        "B": "Un seul, commun aux trois canaux",
+        "C": "Aucun, seul l'orderer les stocke",
+        "D": "Six, un par canal et par rôle"
+      },
+      "answer": "A",
+      "explanation": "Les registres des canaux sont séparés, même sur un peer commun.",
+      "why": {
+        "B": "La séparation des ledgers fait la confidentialité des canaux.",
+        "C": "Ce sont les peers qui conservent le ledger.",
+        "D": "Le rôle du peer ne crée pas de ledger supplémentaire."
+      },
+      "ref": "Ch. 6 §4",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-fabric-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que signifie la politique `AND('Org1.member', 'Org2.member')` ?",
+      "choices": {
+        "A": "Un membre de chaque organisation doit signer",
+        "B": "Un membre de l'une des deux organisations suffit",
+        "C": "Tous les membres des deux organisations doivent signer",
+        "D": "Seules Org1 et Org2 peuvent lire la transaction"
+      },
+      "answer": "A",
+      "explanation": "AND exige les deux ; avec OR, une seule signature suffirait.",
+      "why": {
+        "B": "C'est le comportement de OR.",
+        "C": "Un seul membre par organisation suffit.",
+        "D": "La politique porte sur l'approbation, pas sur la lecture."
+      },
+      "ref": "Ch. 6 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans quel ordre se déroule le cycle d'une transaction Fabric ?",
+      "choices": {
+        "A": "Validation, exécution, ordonnancement",
+        "B": "Exécution, validation, ordonnancement",
+        "C": "Ordonnancement, exécution, validation",
+        "D": "Exécution, ordonnancement, validation"
+      },
+      "answer": "D",
+      "explanation": "Les endorsers simulent et signent, l'orderer crée le bloc, les committers valident et écrivent.",
+      "why": {
+        "A": "La validation vient en dernier, bloc en main.",
+        "B": "Les committers valident des blocs déjà ordonnés.",
+        "C": "Dans Fabric, on exécute avant d'ordonner."
+      },
+      "ref": "Ch. 6 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-015",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Pendant l'endossement, qu'arrive-t-il au ledger ?",
+      "choices": {
+        "A": "Il est mis à jour chez les endorsers uniquement",
+        "B": "Il est mis à jour partout, puis annulé en cas d'erreur",
+        "C": "Rien : le chaincode est seulement simulé",
+        "D": "Il est verrouillé jusqu'à la fin du bloc"
+      },
+      "answer": "C",
+      "explanation": "Les endorsers signent un résultat ; l'écriture n'a lieu qu'à la validation.",
+      "why": {
+        "A": "Aucune écriture n'a lieu à cette étape.",
+        "B": "On n'écrit qu'après vérification par les committers.",
+        "D": "Le cycle ne prévoit pas de verrou global."
+      },
+      "ref": "Ch. 6 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-016",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une transaction arrive dans un bloc sans les signatures exigées par la politique d'endossement. Qui l'écarte ?",
+      "choices": {
+        "A": "Le client, à la réception de l'événement",
+        "B": "Les committers, à la validation",
+        "C": "L'orderer, à la création du bloc",
+        "D": "La CA, à la délivrance du certificat"
+      },
+      "answer": "B",
+      "explanation": "Ils vérifient les signatures et la politique avant de mettre à jour le ledger.",
+      "why": {
+        "A": "Le client est seulement informé du résultat.",
+        "C": "L'orderer ordonne sans contrôler la politique d'endossement.",
+        "D": "La CA intervient sur les identités, pas sur les transactions."
+      },
+      "ref": "Ch. 6 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-017",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel service d'ordonnancement est utilisé par défaut depuis Fabric 2.0 ?",
+      "choices": {
+        "A": "Raft",
+        "B": "SmartBFT",
+        "C": "Solo",
+        "D": "Kafka"
+      },
+      "answer": "A",
+      "explanation": "Raft est intégré à Fabric : un leader élu réplique les blocs aux autres orderers.",
+      "why": {
+        "B": "Disponible à partir de 2.5 pour les réseaux sensibles.",
+        "C": "Un seul orderer, réservé aux tests et obsolète.",
+        "D": "Utilisé en 1.x, il est déprécié."
+      },
+      "ref": "Ch. 6 §6",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-018",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans un consortium Fabric, une organisation qui gère un orderer pourrait tricher. Quel choix s'impose ?",
+      "choices": {
+        "A": "Kafka, car ses composants sont externes au réseau",
+        "B": "Raft, car son leader élu détecte les mensonges",
+        "C": "Solo, car un seul orderer évite les désaccords",
+        "D": "SmartBFT, car il tolère des nœuds malveillants"
+      },
+      "answer": "D",
+      "explanation": "Raft et Kafka sont CFT : ils ne couvrent que les pannes.",
+      "why": {
+        "A": "Kafka ne tolère que les pannes et il est déprécié.",
+        "B": "Raft suppose que les nœuds ne mentent pas.",
+        "C": "C'est un point unique de défaillance et de confiance."
+      },
+      "ref": "Ch. 6 §6 — Piège",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-019",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Un hôpital veut tracer des ordonnances dans Fabric. Où placer le document médical lui-même ?",
+      "choices": {
+        "A": "Sur la chaîne, en clair, pour faciliter l'audit",
+        "B": "Hors chaîne, avec son hash sur la chaîne",
+        "C": "Dans le certificat X.509 du patient",
+        "D": "Dans la politique d'endossement du canal"
+      },
+      "answer": "B",
+      "explanation": "Le hash prouve l'intégrité sans exposer la donnée médicale à tous les nœuds.",
+      "why": {
+        "A": "Une donnée personnelle immuable et répliquée pose problème.",
+        "C": "Un certificat décrit une identité, pas un dossier médical.",
+        "D": "Elle ne contient que des règles de signature."
+      },
+      "ref": "Ch. 6 §7",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-fabric-020",
+      "difficulty": "easy",
+      "tier": "bonus",
+      "question": "Quel projet Hyperledger est dédié à l'identité décentralisée ?",
+      "choices": {
+        "A": "Besu",
+        "B": "Iroha",
+        "C": "Indy",
+        "D": "Sawtooth"
+      },
+      "answer": "C",
+      "explanation": "Indy vise les identités numériques (SSI).",
+      "why": {
+        "A": "Besu est un client compatible Ethereum, écrit en Java.",
+        "B": "Iroha est simple et orienté mobile et fintech.",
+        "D": "Sawtooth est connu pour le consensus PoET et l'IoT."
+      },
+      "ref": "Ch. 6 §7",
+      "source": "resume"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "blockchain-fabric-f001",
+      "kind": "definition",
+      "tier": "core",
+      "front": "De quoi se compose le ledger Fabric ?",
+      "back": "De la blockchain (historique immuable) et du World State (état actuel, modifiable, LevelDB ou CouchDB).",
+      "ref": "Ch. 6 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-f002",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Endorser, orderer, committer ?",
+      "back": "Endorser : simule et signe. Orderer : ordonne et crée les blocs. Committer : vérifie et écrit.",
+      "ref": "Ch. 6 §4",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-fabric-f003",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Un canal dans Fabric ?",
+      "back": "Un sous-réseau privé avec son propre ledger et ses propres chaincodes, pour des transactions confidentielles.",
+      "ref": "Ch. 6 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-f004",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Politique d'endossement ?",
+      "back": "La règle qui définit quels pairs doivent approuver une transaction, avec AND ou OR.",
+      "ref": "Ch. 6 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-f005",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "CA ou MSP ?",
+      "back": "La CA délivre les certificats X.509. Le MSP valide les identités et définit qui est membre, avec quel rôle.",
+      "ref": "Ch. 6 §4",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-fabric-f006",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Cycle d'une transaction Fabric ?",
+      "back": "Execute (simulation et signatures), Order (création du bloc), Validate (contrôle et écriture).",
+      "ref": "Ch. 6 §5",
+      "source": "resume"
+    }
+  ]
+}

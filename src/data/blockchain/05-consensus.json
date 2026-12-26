@@ -1,0 +1,598 @@
+{
+  "id": "consensus",
+  "title": "Mécanismes de consensus",
+  "order": 5,
+  "description": "Fautes byzantines, sûreté et vivacité, finalité, PoW, PoS, DPoS, PBFT, PoA et choix d'un consensus. Avec les exercices du TD.",
+  "questions": [
+    {
+      "id": "blockchain-consensus-001",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un nœud envoie « valide » à un voisin et « invalide » à un autre pour le même bloc. De quelle faute s'agit-il ?",
+      "choices": {
+        "A": "Une faute byzantine",
+        "B": "Une panne par arrêt",
+        "C": "Une attaque Sybil",
+        "D": "Une perte de vivacité"
+      },
+      "answer": "A",
+      "explanation": "Le comportement est arbitraire ou contradictoire, comme celui d'un général traître.",
+      "why": {
+        "B": "Le nœud répond encore : il ne s'est pas arrêté.",
+        "C": "Une attaque Sybil consiste à créer de fausses identités.",
+        "D": "La vivacité est une propriété du système, pas un type de faute."
+      },
+      "ref": "Ch. 5 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une coupure réseau empêche toute décision, mais aucun nœud n'a décidé deux choses contradictoires. Quel est le bilan ?",
+      "choices": {
+        "A": "Sûreté perdue, vivacité préservée",
+        "B": "Sûreté et vivacité perdues",
+        "C": "Sûreté et vivacité préservées",
+        "D": "Vivacité perdue, sûreté préservée"
+      },
+      "answer": "D",
+      "explanation": "Ne rien décider bloque la progression sans créer de contradiction.",
+      "why": {
+        "A": "La sûreté serait perdue avec deux décisions incompatibles.",
+        "B": "Aucune décision contradictoire n'a eu lieu.",
+        "C": "Le système ne progresse plus : la vivacité est perdue."
+      },
+      "ref": "Ch. 5 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-003",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "80 % des validateurs votent pour un bloc contenant une transaction interdite par les règles. Que fait un nœud honnête ?",
+      "choices": {
+        "A": "Il attend l'unanimité des validateurs avant de prendre sa décision",
+        "B": "Il accepte le bloc : la majorité des deux tiers est atteinte",
+        "C": "Il rejette le bloc : un vote ne rend pas valide une transaction interdite",
+        "D": "Il accepte le bloc, puis retire seulement la transaction fautive"
+      },
+      "answer": "C",
+      "explanation": "Le consensus choisit parmi des propositions valides ; chaque nœud vérifie lui-même les règles.",
+      "why": {
+        "A": "Même l'unanimité ne rendrait pas la transaction valide.",
+        "B": "Le seuil porte sur l'accord, pas sur la validité.",
+        "D": "Un bloc est accepté ou rejeté en entier."
+      },
+      "ref": "Ch. 5 §1 — Piège",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Comment PoW, PoS et réseau permissionné limitent-ils une attaque Sybil ?",
+      "choices": {
+        "A": "Calcul, élection, attente aléatoire",
+        "B": "Calcul, stake, contrôle des admissions",
+        "C": "Chiffrement, hachage, signature",
+        "D": "Stake, calcul, contrôle des admissions"
+      },
+      "answer": "B",
+      "explanation": "L'influence dépend d'une ressource coûteuse ou d'une autorisation, pas du nombre d'identités.",
+      "why": {
+        "A": "L'élection relève du DPoS et l'attente aléatoire du PoET.",
+        "C": "Ces outils n'empêchent pas de créer beaucoup d'identités.",
+        "D": "PoW repose sur le calcul, PoS sur le stake."
+      },
+      "ref": "Ch. 5 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel type de finalité associer à Bitcoin, Ethereum et PBFT ?",
+      "choices": {
+        "A": "Déterministe, probabiliste, cryptoéconomique",
+        "B": "Probabiliste, déterministe, cryptoéconomique",
+        "C": "Cryptoéconomique, probabiliste, déterministe",
+        "D": "Probabiliste, cryptoéconomique, déterministe"
+      },
+      "answer": "D",
+      "explanation": "Bitcoin : risque décroissant. Ethereum : contredire coûterait au moins 1/3 du stake. PBFT : décision définitive sous hypothèses.",
+      "why": {
+        "A": "Le risque d'annulation n'est jamais nul sur Bitcoin.",
+        "B": "PBFT ne repose sur aucune sanction de stake.",
+        "C": "Bitcoin n'a pas de stake à sanctionner."
+      },
+      "ref": "Ch. 5 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-006",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Les détenteurs de tokens élisent un ensemble limité de producteurs de blocs. Quel mécanisme est-ce ?",
+      "choices": {
+        "A": "PoA",
+        "B": "DPoS",
+        "C": "PBFT",
+        "D": "PoS"
+      },
+      "answer": "B",
+      "explanation": "L'indice décisif est l'élection : TRON élit par exemple 27 Super Representatives.",
+      "why": {
+        "A": "En PoA, les validateurs sont autorisés pour leur identité, pas élus par les détenteurs.",
+        "C": "PBFT décrit des échanges de messages entre répliques.",
+        "D": "En PoS, un validateur est tiré au sort selon son stake, sans élection de délégués."
+      },
+      "ref": "TD Ex. 1.1 C",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-007",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Un primaire propose un ordre, puis les répliques échangent des PREPARE et des COMMIT. Quel protocole est-ce ?",
+      "choices": {
+        "A": "PBFT",
+        "B": "Raft",
+        "C": "DPoS",
+        "D": "PoW"
+      },
+      "answer": "A",
+      "explanation": "Primaire, PREPARE et COMMIT sont les marqueurs de PBFT.",
+      "why": {
+        "B": "Raft a un leader, mais ne tolère que les pannes et n'a pas ces phases.",
+        "C": "DPoS se reconnaît à l'élection de producteurs.",
+        "D": "PoW repose sur la recherche d'un hash sous une cible."
+      },
+      "ref": "TD Ex. 1.1 D",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-008",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quatre organisations autorisent des validateurs qui exécutent QBFT. Pourquoi demander « PoA ou BFT ? » est-il trompeur ?",
+      "choices": {
+        "A": "BFT est réservé aux réseaux publics, PoA aux réseaux privés",
+        "B": "QBFT remplace la liste des validateurs autorisés",
+        "C": "PoA définit qui participe, QBFT définit comment on s'accorde",
+        "D": "PoA et BFT sont deux noms du même protocole d'accord"
+      },
+      "answer": "C",
+      "explanation": "Les deux répondent à des questions différentes et se combinent.",
+      "why": {
+        "A": "BFT est très utilisé dans les réseaux permissionnés.",
+        "B": "Il faut toujours savoir quels validateurs votent.",
+        "D": "PoA concerne l'admission, pas l'accord."
+      },
+      "ref": "TD Ex. 1.2",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle est la relation entre BFT et PBFT ?",
+      "choices": {
+        "A": "BFT est un protocole, PBFT sa version pour réseaux publics",
+        "B": "BFT tolère les pannes, PBFT tolère les comportements malveillants",
+        "C": "BFT est une propriété, PBFT un protocole qui la possède",
+        "D": "BFT et PBFT désignent exactement la même chose"
+      },
+      "answer": "C",
+      "explanation": "BFT = tolérer des comportements arbitraires. PBFT en est une réalisation concrète.",
+      "why": {
+        "A": "PBFT est surtout adapté aux réseaux permissionnés.",
+        "B": "La tolérance aux seules pannes s'appelle CFT.",
+        "D": "QBFT et SmartBFT sont BFT sans être PBFT."
+      },
+      "ref": "TD Ex. 1.3",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-010",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Combien de nœuds faut-il au minimum pour tolérer f nœuds byzantins avec PBFT ?",
+      "choices": {
+        "A": "3f",
+        "B": "f + 1",
+        "C": "2f + 1",
+        "D": "3f + 1"
+      },
+      "answer": "D",
+      "explanation": "Les nœuds malveillants doivent être strictement moins d'un tiers.",
+      "why": {
+        "A": "Il manque un nœud : les malveillants seraient exactement un tiers, or il en faut strictement moins.",
+        "B": "C'est le nombre de réponses identiques attendues par le client.",
+        "C": "C'est le quorum de commit, pas la taille du réseau."
+      },
+      "ref": "Ch. 5 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un réseau PBFT compte 10 nœuds. Que valent f et le quorum de commit ?",
+      "choices": {
+        "A": "f = 3, quorum = 4",
+        "B": "f = 3, quorum = 7",
+        "C": "f = 2, quorum = 5",
+        "D": "f = 5, quorum = 6"
+      },
+      "answer": "B",
+      "explanation": "f = (10 − 1) / 3 = 3, puis 2f + 1 = 7.",
+      "why": {
+        "A": "4 = f + 1 est le nombre de réponses attendues par le client.",
+        "C": "Ce sont les valeurs pour N = 7.",
+        "D": "PBFT ne tolère pas la moitié des nœuds, mais moins d'un tiers."
+      },
+      "ref": "Ch. 5 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Avec N = 7 et f = 2, combien de réponses concordantes le client PBFT attend-il ?",
+      "choices": {
+        "A": "3",
+        "B": "2",
+        "C": "5",
+        "D": "7"
+      },
+      "answer": "A",
+      "explanation": "f + 1 = 3 : avec au plus 2 menteurs, au moins une réponse vient d'un nœud honnête.",
+      "why": {
+        "B": "Les 2 nœuds byzantins pourraient mentir ensemble.",
+        "C": "5 est le quorum de COMMIT entre répliques.",
+        "D": "Attendre tout le monde bloquerait à la moindre panne."
+      },
+      "ref": "TD Ex. 4.1",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-013",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "N = 7, quorum 5. Une réplique reçoit des COMMIT pour X de A, B, C, D, puis de nouveau A. Peut-elle décider X ?",
+      "choices": {
+        "A": "Non : il faut les 7 COMMIT pour décider",
+        "B": "Oui : 4 suffisent quand un message est répété",
+        "C": "Non : il n'y a que 4 émetteurs distincts",
+        "D": "Oui : cinq messages concordants sont arrivés"
+      },
+      "answer": "C",
+      "explanation": "Une retransmission du même émetteur n'apporte aucune confirmation supplémentaire.",
+      "why": {
+        "A": "5 suffisent ; 7 empêcherait toute tolérance aux fautes.",
+        "B": "Le quorum reste 2f + 1 = 5.",
+        "D": "On compte des nœuds distincts, pas des messages."
+      },
+      "ref": "TD Ex. 4.2 S4",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "N = 7, quorum 5. Une réplique reçoit A:X, B:X, C:X, D:X et E:Y. Quelle décision est possible ?",
+      "choices": {
+        "A": "X : cinq répliques distinctes ont répondu",
+        "B": "Y : le dernier message reçu remplace les autres",
+        "C": "X : 4 voix contre 1 forment une majorité",
+        "D": "Aucune : X n'a que 4 COMMIT concordants"
+      },
+      "answer": "D",
+      "explanation": "Le vote de E porte sur une autre proposition et ne compte pas avec X.",
+      "why": {
+        "A": "Les messages doivent porter sur la même proposition.",
+        "B": "L'ordre d'arrivée ne donne aucune priorité.",
+        "C": "PBFT exige 2f + 1 = 5 voix concordantes, pas une majorité simple."
+      },
+      "ref": "TD Ex. 4.2 S3",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-015",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "N = 7, f = 2. Pourquoi deux quorums de 5 empêchent-ils deux décisions contradictoires ?",
+      "choices": {
+        "A": "Ils partagent au moins 2 membres, forcément tous honnêtes",
+        "B": "Ils partagent au moins 3 membres, dont au moins 1 honnête",
+        "C": "Ils sont disjoints, donc leurs votes ne se mélangent pas",
+        "D": "Ils contiennent les 7 nœuds, donc tous les votes sont connus"
+      },
+      "answer": "B",
+      "explanation": "5 + 5 − 7 = 3 membres communs, au plus 2 byzantins. L'honnête ne valide pas deux propositions contradictoires.",
+      "why": {
+        "A": "L'intersection vaut au moins 3 et peut contenir des byzantins.",
+        "C": "Deux groupes de 5 parmi 7 se recoupent forcément.",
+        "D": "Un quorum ne contient que 5 nœuds."
+      },
+      "ref": "TD Ex. 4.3",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-016",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un réseau PBFT de 7 répliques se coupe en deux groupes de 4 et 3. Que se passe-t-il ?",
+      "choices": {
+        "A": "Aucun groupe ne décide, car le quorum est de 5",
+        "B": "Le groupe de 4 continue, car il est majoritaire",
+        "C": "Chaque groupe décide de son côté",
+        "D": "Le groupe de 3 continue, car il dépasse f = 2"
+      },
+      "answer": "A",
+      "explanation": "4 < 5 et 3 < 5 : perte de vivacité, mais pas de décisions contradictoires.",
+      "why": {
+        "B": "La majorité simple ne suffit pas, il faut 5 COMMIT.",
+        "C": "C'est exactement ce que le quorum empêche.",
+        "D": "Dépasser f ne donne pas un quorum de commit."
+      },
+      "ref": "TD Ex. 4.4",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-017",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Sept répliques PBFT sont hébergées par une seule organisation. Que penser de la garantie f = 2 ?",
+      "choices": {
+        "A": "Elle s'affaiblit : une seule compromission peut toucher les 7",
+        "B": "Elle passe à f = 6 : une organisation compte pour un nœud",
+        "C": "Elle se renforce : l'organisation surveille mieux ses serveurs",
+        "D": "Elle est inchangée : seul le nombre de nœuds compte"
+      },
+      "answer": "A",
+      "explanation": "Le calcul reste le même, mais les nœuds ne sont plus indépendants.",
+      "why": {
+        "B": "La formule donne toujours f = 2 pour N = 7.",
+        "C": "Une panne ou un piratage commun touche tout le monde à la fois.",
+        "D": "Le calcul suppose des fautes indépendantes."
+      },
+      "ref": "Ch. 5 §3 — Étude de cas",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-018",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi PBFT passe-t-il mal à l'échelle ?",
+      "choices": {
+        "A": "Le stake minimal augmente avec le nombre de nœuds",
+        "B": "La difficulté de hachage double à chaque nœud",
+        "C": "Le nombre de messages croît de l'ordre de N²",
+        "D": "La finalité devient probabiliste au-delà de 7 nœuds"
+      },
+      "answer": "C",
+      "explanation": "Chaque réplique échange avec toutes les autres pendant PREPARE et COMMIT.",
+      "why": {
+        "A": "PBFT ne repose pas sur un stake.",
+        "B": "PBFT n'utilise pas de preuve de travail.",
+        "D": "Elle reste déterministe sous les hypothèses."
+      },
+      "ref": "Ch. 5 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-019",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "« Tout PoA garantit automatiquement une finalité immédiate. » Quelle correction est juste ?",
+      "choices": {
+        "A": "La finalité est toujours probabiliste avec PoA",
+        "B": "La finalité dépend du stake déposé par chaque autorité",
+        "C": "La finalité dépend de la puissance de calcul des autorités",
+        "D": "La finalité dépend du protocole d'accord utilisé avec PoA"
+      },
+      "answer": "D",
+      "explanation": "Avec QBFT ou IBFT 2.0, elle est déterministe ; PoA seul n'en dit rien.",
+      "why": {
+        "A": "QBFT donne une finalité déterministe à un réseau PoA.",
+        "B": "PoA repose sur l'identité, pas sur un stake.",
+        "C": "Il n'y a aucune compétition de calcul en PoA."
+      },
+      "ref": "TD Ex. 6.1",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-020",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "« DPoS signifie qu'une personne dispose d'exactement une voix. » Quelle correction est juste ?",
+      "choices": {
+        "A": "Le vote est réservé aux producteurs déjà élus",
+        "B": "Le poids du vote dépend des tokens détenus",
+        "C": "Le vote est tiré au sort à chaque slot",
+        "D": "Le poids du vote dépend du calcul fourni"
+      },
+      "answer": "B",
+      "explanation": "Le poids électoral est proportionnel au stake, selon les règles du réseau.",
+      "why": {
+        "A": "Ce sont les détenteurs de tokens qui votent.",
+        "C": "Le tirage au sort concerne le proposant en PoS.",
+        "D": "C'est la logique du PoW."
+      },
+      "ref": "TD Ex. 6.3",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-021",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quatre organismes identifiés veulent tolérer un membre byzantin, avec une finalité déterministe. Que proposer ?",
+      "choices": {
+        "A": "PoA pour l'admission, PBFT ou QBFT pour l'accord, quorum 3",
+        "B": "PoS pour l'admission, vote simple pour l'accord, quorum 2",
+        "C": "PoA pour l'admission, Raft pour l'accord, majorité de 3",
+        "D": "PoW pour l'admission, PBFT pour l'accord, quorum 4"
+      },
+      "answer": "A",
+      "explanation": "N = 4 = 3 × 1 + 1 tolère f = 1, et le quorum vaut 2 × 1 + 1 = 3.",
+      "why": {
+        "B": "Un quorum de 2 sur 4 peut produire deux décisions contradictoires.",
+        "C": "Raft ne tolère que les pannes, pas un membre malveillant.",
+        "D": "Les membres sont connus : le PoW est inutile, et 4 interdirait toute faute."
+      },
+      "ref": "TD Ex. 5.2",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-022",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une entreprise contrôle seule tous les serveurs et veut un historique auditable. Quelle est la meilleure piste ?",
+      "choices": {
+        "A": "Une blockchain privée, qui supprime la confiance requise",
+        "B": "Une base avec journal en ajout seul, signé et audité",
+        "C": "Un réseau PBFT de 4 serveurs internes, sans audit",
+        "D": "Une blockchain publique en PoW, pour l'accès interne"
+      },
+      "answer": "B",
+      "explanation": "Sans plusieurs parties qui se méfient, la blockchain n'apporte pas grand-chose. La confiance envers l'entreprise demeure.",
+      "why": {
+        "A": "L'entreprise contrôle tous les nœuds et pourrait réécrire l'historique.",
+        "C": "Les 4 serveurs dépendent de la même entreprise.",
+        "D": "Coûteuse, lente et visible de tous."
+      },
+      "ref": "TD Ex. 5.3",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-023",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un réseau administré ne craint que des pannes par arrêt, aucun membre ne ment. Quel consensus suffit ?",
+      "choices": {
+        "A": "PoW",
+        "B": "PBFT",
+        "C": "DPoS",
+        "D": "Raft"
+      },
+      "answer": "D",
+      "explanation": "Raft est CFT : il tolère les nœuds arrêtés et reste plus simple qu'un protocole BFT.",
+      "why": {
+        "A": "Coûteux et prévu pour une admission ouverte.",
+        "B": "Il conviendrait, mais ajoute un coût inutile si personne ne ment.",
+        "C": "Il suppose des tokens et une élection."
+      },
+      "ref": "Ch. 5 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-024",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelles sont les trois propriétés mises en tension par le trilemme de la blockchain ?",
+      "choices": {
+        "A": "Sûreté, vivacité, finalité",
+        "B": "Latence, débit, coût",
+        "C": "Sécurité, décentralisation, scalabilité",
+        "D": "Confidentialité, intégrité, disponibilité"
+      },
+      "answer": "C",
+      "explanation": "Il est difficile d'optimiser les trois à la fois : c'est une grille de lecture, pas un théorème.",
+      "why": {
+        "A": "Ce sont des propriétés d'un protocole de consensus.",
+        "B": "Ce sont des critères mesurables de comparaison.",
+        "D": "C'est la triade classique de la sécurité informatique."
+      },
+      "ref": "Ch. 5 §5",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-025",
+      "difficulty": "easy",
+      "tier": "bonus",
+      "question": "Quel mécanisme repose sur une attente aléatoire dans un environnement d'exécution de confiance ?",
+      "choices": {
+        "A": "Proof of Space",
+        "B": "Proof of Authority",
+        "C": "PoET",
+        "D": "Proof of History"
+      },
+      "answer": "C",
+      "explanation": "Proof of Elapsed Time, utilisé par exemple dans Hyperledger Sawtooth.",
+      "why": {
+        "A": "La ressource est l'espace de stockage.",
+        "B": "Il repose sur l'identité de validateurs autorisés.",
+        "D": "C'est une horloge cryptographique, utilisée par Solana."
+      },
+      "ref": "Ch. 5 §4",
+      "source": "resume"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "blockchain-consensus-f001",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Les formules de PBFT ?",
+      "back": "N = 3f + 1 nœuds, quorum de commit 2f + 1, client f + 1 réponses, intersection de deux quorums ≥ f + 1.",
+      "ref": "Ch. 5 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-f002",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Retrouver f à partir de N ?",
+      "back": "f = partie entière de (N − 1) / 3. N = 4 → 1, N = 7 → 2, N = 10 → 3, N = 13 → 4.",
+      "ref": "Ch. 5 §3",
+      "source": "fedi"
+    },
+    {
+      "id": "blockchain-consensus-f003",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Sûreté ou vivacité ?",
+      "back": "Sûreté : jamais deux décisions contradictoires. Vivacité : les opérations valides finissent par être décidées.",
+      "ref": "Ch. 5 §1",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-f004",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "CFT ou BFT ?",
+      "back": "CFT (Raft, Kafka) tolère les nœuds en panne. BFT (PBFT, QBFT, SmartBFT) tolère aussi ceux qui mentent.",
+      "ref": "Ch. 6 §6",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-f005",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les phases de PBFT ?",
+      "back": "Request, Pre-prepare (le primaire propose l'ordre), Prepare, Commit (2f + 1 messages), Reply.",
+      "ref": "Ch. 5 §3",
+      "source": "resume"
+    },
+    {
+      "id": "blockchain-consensus-f006",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Poids d'un participant ou mécanisme d'accord ?",
+      "back": "Le poids vient du calcul, du stake ou d'une autorisation. L'accord vient du protocole : travail cumulé, votes à 2/3, QBFT…",
+      "ref": "TD — Synthèse",
+      "source": "td"
+    },
+    {
+      "id": "blockchain-consensus-f007",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Les 3 types de finalité ?",
+      "back": "Probabiliste (Bitcoin), cryptoéconomique (Ethereum), déterministe (PBFT).",
+      "ref": "Ch. 5 §1",
+      "source": "resume"
+    }
+  ]
+}

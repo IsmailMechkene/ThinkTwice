@@ -6,12 +6,13 @@ import QuestionGrid from '../components/QuestionGrid'
 import { Button, Card, EmptyState, ProgressBar } from '../components/ui'
 import { useProgress } from '../hooks/useProgress'
 import { useI18n } from '../i18n/I18nContext'
+import { useTitle } from '../hooks/useTitle'
 import { LETTERS, matchesFilter, questionById } from '../lib/content'
 import { arrangeChoices } from '../lib/quiz'
 import { shuffle } from '../lib/random'
 import { clearActiveQuiz, loadActiveQuiz, saveActiveQuiz } from '../lib/activeQuiz'
 import { summarize } from '../lib/scoring'
-import { quizSpecFromParams, resultPath } from '../lib/share'
+import { filterFromParams, quizSpecFromParams, resultPath, setupPath } from '../lib/share'
 
 export const RESULT_KEY = 'thinktwice:lastResult'
 
@@ -70,6 +71,7 @@ function QuizPlayer() {
   const navigate = useNavigate()
   const { progress, answerQuestion, recordSession, currentProfile } = useProgress()
   const { t } = useI18n()
+  useTitle(t('nav.quiz'))
   const profileId = currentProfile.id
   const restored = useSession(params.toString() ? `?${params}` : '', progress, profileId)
   const session = restored?.session
@@ -77,7 +79,7 @@ function QuizPlayer() {
   const [index, setIndex] = useState(restored?.index ?? 0)
   const [answers, setAnswers] = useState(restored?.answers ?? []) // { qid, chosen, correct, order }
   const [visited, setVisited] = useState(restored?.visited ?? []) // questions already shown (unanswered + left = skipped)
-  const [showGrid, setShowGrid] = useState(true)
+  const [showGrid, setShowGrid] = useState(() => matchMedia('(min-width: 768px)').matches) // folded on phones so the question comes first
   const [event, setEvent] = useState(null)
   const [now, setNow] = useState(Date.now())
   const finishedRef = useRef(false)
@@ -133,7 +135,7 @@ function QuizPlayer() {
       if (i < 0 || i >= session.items.length || i === index) return
       setIndex(i)
       setEvent(null)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.scrollTo({ top: 0 })
     },
     [index, session],
   )
@@ -177,6 +179,8 @@ function QuizPlayer() {
   useEffect(() => {
     const onKey = (e) => {
       if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return
+      // Enter on a focused link or button keeps its own action (an answered choice has none left).
+      if (e.key === 'Enter' && e.target.closest?.('a, button, summary') && !e.target.closest('[data-choice]')) return
       const k = e.key.toUpperCase()
       const pos = LETTERS.indexOf(k) >= 0 ? LETTERS.indexOf(k) : ['1', '2', '3', '4'].indexOf(k)
       if (pos >= 0 && current && !answered) choose(current.arranged[pos].orig)
@@ -192,6 +196,15 @@ function QuizPlayer() {
     return () => window.removeEventListener('keydown', onKey)
   }, [current, answered, choose, next, prev])
 
+  // Move focus to the new question so keyboard and screen-reader users follow along.
+  const headingRef = useRef(null)
+  const shownRef = useRef(index)
+  useEffect(() => {
+    if (shownRef.current === index) return
+    shownRef.current = index
+    headingRef.current?.focus({ preventScroll: true })
+  }, [index])
+
   const score = useMemo(() => answers.filter((a) => a?.correct).length, [answers])
 
   // Save the quiz in progress after every answer / question change.
@@ -204,7 +217,7 @@ function QuizPlayer() {
     return (
       <EmptyState
         title={session.mode === 'revise' ? t('player.noMistakes') : t('player.noQuestions')}
-        action={<Button to="/quiz">{t('player.setup')}</Button>}
+        action={<Button to={setupPath(filterFromParams(params))}>{t('player.setup')}</Button>}
       >
         {session.mode === 'revise' ? t('player.noMistakesHint') : t('player.widen')}
       </EmptyState>
@@ -270,6 +283,8 @@ function QuizPlayer() {
           chosen={answered?.chosen ?? null}
           reveal={!!answered && !exam}
           onChoose={choose}
+          headingRef={headingRef}
+          label={t('player.questionOf', { n: index + 1, total: session.items.length })}
         />
       </div>
 
@@ -302,7 +317,7 @@ function QuizPlayer() {
           {isLast ? t('player.seeResults') : answered ? t('player.next') : t('player.skip')} <Icon name="arrow" className="h-4 w-4" />
         </Button>
       </div>
-      <p className="mt-3 hidden text-center text-xs text-neutral-400 sm:block">{t('player.keys')}</p>
+      <p className="mt-3 hidden text-center text-sm text-neutral-600 sm:block dark:text-neutral-400">{t('player.keys')}</p>
     </div>
   )
 }

@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 import { useMistakes } from '../hooks/useMistakes'
 import { useTheme } from '../hooks/useTheme'
 import { useI18n } from '../i18n/I18nContext'
@@ -31,9 +31,28 @@ export default function Layout() {
   const { pathname } = useLocation()
   const { count: mistakes } = useMistakes()
   const [canSave] = useState(storageAvailable)
+  const navigation = useNavigationType()
+  const mainRef = useRef(null)
+  const lastPath = useRef(pathname)
+
+  // New page: start at the top and move focus there. Back/forward keeps the browser's scroll position.
+  useEffect(() => {
+    if (lastPath.current === pathname) return
+    lastPath.current = pathname
+    if (navigation !== 'POP') window.scrollTo(0, 0)
+    mainRef.current?.focus({ preventScroll: true })
+  }, [pathname, navigation])
 
   return (
     <div className="min-h-dvh pb-20 md:pb-0">
+      {/* A button, not a "#main" link: the hash belongs to the router. */}
+      <button
+        type="button"
+        onClick={() => mainRef.current?.focus()}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-accent-600 focus:px-4 focus:py-2 focus:text-white"
+      >
+        {t('nav.skip')}
+      </button>
       <header className="sticky top-0 z-40 border-b border-neutral-200 bg-[var(--paper)] dark:border-neutral-800">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
           <NavLink to="/" className="font-display text-lg leading-none">
@@ -49,7 +68,7 @@ export default function Layout() {
                   `-mb-px flex items-center border-b-2 text-sm transition ${
                     isActive
                       ? 'border-accent-600 font-medium text-accent-700 dark:border-accent-400 dark:text-accent-300'
-                      : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100'
+                      : 'border-transparent text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100'
                   }`
                 }
               >
@@ -79,7 +98,7 @@ export default function Layout() {
         </p>
       )}
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:py-10">
+      <main ref={mainRef} tabIndex={-1} className="mx-auto max-w-6xl px-4 py-6 outline-none sm:py-8">
         <Outlet key={pathname} />
       </main>
 
@@ -95,7 +114,7 @@ export default function Layout() {
             end={n.end}
             className={({ isActive }) =>
               `relative flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${
-                isActive ? 'text-accent-700 dark:text-accent-300' : 'text-neutral-500 dark:text-neutral-400'
+                isActive ? 'text-accent-700 dark:text-accent-300' : 'text-neutral-600 dark:text-neutral-400'
               }`
             }
           >

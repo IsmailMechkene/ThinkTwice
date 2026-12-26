@@ -6,7 +6,7 @@ import Icon from '../components/Icon'
 import { Button, Card, EmptyState, ProgressBar, scoreColor, SectionTitle } from '../components/ui'
 import { LETTERS, questionById } from '../lib/content'
 import { percent, summarize, verdictKey } from '../lib/scoring'
-import { quizPath, resultFromParams, resultPath } from '../lib/share'
+import { filterFromParams, quizPath, resultFromParams, resultPath, setupPath } from '../lib/share'
 import { useI18n } from '../i18n/I18nContext'
 import { RESULT_KEY } from './QuizPlayer'
 
@@ -106,6 +106,10 @@ export default function Results() {
   // Answered wrong vs never answered (skipped, or time ran out). Only answered mistakes go to the mistake bank.
   const wrong = answers.filter((a) => !a.correct && a.chosen != null)
   const skipped = answers.filter((a) => a.chosen == null)
+  // "New quiz" goes back to the subject just played, with the same chapters ticked.
+  const played = filterFromParams(params)
+  const playedSubjects = [...new Set(answers.map((a) => questionById[a.qid].subjectId))]
+  const newQuiz = setupPath(played.subjectIds.length ? played : { subjectIds: playedSubjects.length === 1 ? playedSubjects : [] })
   const minutes = Math.floor(result.durationSec / 60)
 
   return (
@@ -130,7 +134,7 @@ export default function Results() {
                   {t('results.revise')} <Icon name="arrow" className="h-4 w-4" />
                 </Button>
               )}
-              <Button to="/quiz" variant="secondary">
+              <Button to={newQuiz} variant="secondary">
                 {t('results.newQuiz')}
               </Button>
             </div>
