@@ -1,0 +1,307 @@
+{
+  "id": "concepts",
+  "title": "Concepts de base",
+  "order": 1,
+  "description": "Le SI entre pilotage et exécution, reconnaître un SIP ou un SIO, pourquoi urbaniser. Avec le TD 1.",
+  "questions": [
+    {
+      "id": "urbanisation-si-concepts-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "La direction d'une usine fixe l'objectif « réduire les retards de 20 % ». Qui transforme cette décision en plan d'action ?",
+      "choices": {
+        "A": "Les directeurs, au niveau du SIP",
+        "B": "Les techniciens, au niveau du SIO",
+        "C": "Les ingénieurs, au niveau du SI",
+        "D": "Les assistants, au niveau du SIO"
+      },
+      "answer": "C",
+      "explanation": "Le SI est l'intermédiaire : il traduit la décision du pilotage en plan d'action pour l'exécution.",
+      "why": {
+        "A": "Ils décident et fixent la stratégie ; ils ne préparent pas le plan d'action.",
+        "B": "Ils exécutent les tâches une fois le plan établi.",
+        "D": "Ce sont des opérants : ils réalisent les tâches quotidiennes."
+      },
+      "ref": "Ch. 1 — Schéma de l'organisation",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Un système surveille en temps réel les machines d'un atelier pour qu'elles fonctionnent de façon optimale. Comment le classer ?",
+      "choices": {
+        "A": "SIO : activité quotidienne assurée par des opérants",
+        "B": "SIP : la surveillance sert à piloter la stratégie",
+        "C": "SIP : l'optimisation relève de la direction",
+        "D": "SIO : il compile des données pour la direction"
+      },
+      "answer": "A",
+      "explanation": "C'est la gestion des chaînes de production du TD : fréquence quotidienne, optimisation opérationnelle, acteurs opérants.",
+      "why": {
+        "B": "Surveiller des machines est une tâche opérationnelle, pas une décision stratégique.",
+        "C": "Il s'agit ici d'optimisation opérationnelle, assurée par des opérants.",
+        "D": "La catégorie est bonne, mais la justification décrit un SIP."
+      },
+      "ref": "TD 1 — Ex. 1.1",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un tableau de bord compare les ventes par région et aide la direction à planifier le marketing. Quelle justification est correcte ?",
+      "choices": {
+        "A": "SIO : les ventes sont une activité quotidienne",
+        "B": "SIO : il affiche des données de terrain",
+        "C": "SIP : il exécute la stratégie marketing",
+        "D": "SIP : il donne une vue d'ensemble pour décider"
+      },
+      "answer": "D",
+      "explanation": "Le tableau de bord aide la direction à prendre des décisions stratégiques : c'est un SIP (ou SID).",
+      "why": {
+        "A": "Les ventes sont quotidiennes, mais le système sert ici à décider, pas à vendre.",
+        "B": "L'origine des données ne compte pas ; c'est l'usage et l'acteur qui comptent.",
+        "C": "Un SIP aide à décider ; l'exécution relève du SIO."
+      },
+      "ref": "TD 1 — Ex. 1.2",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un système suit les niveaux de stock et alerte le service des achats en cas de rupture. Pourquoi est-ce un SIO ?",
+      "choices": {
+        "A": "Il aide la direction à fixer la politique d'achat",
+        "B": "Il transforme une décision en plan d'action",
+        "C": "Il participe à la gestion quotidienne des ressources",
+        "D": "Il produit une synthèse périodique des achats"
+      },
+      "answer": "C",
+      "explanation": "Il assure la disponibilité des matériaux nécessaires à la production, au jour le jour.",
+      "why": {
+        "A": "Ce serait le rôle d'un SIP ; l'alerte vise un service opérationnel.",
+        "B": "C'est le rôle du SI intermédiaire, pas du SIO.",
+        "D": "Une synthèse périodique pour décider orienterait vers un SIP."
+      },
+      "ref": "TD 1 — Ex. 1.3",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel trio d'indices permet de justifier qu'un système est un SIP ou un SIO ?",
+      "choices": {
+        "A": "Coût, nombre d'utilisateurs, technologie utilisée",
+        "B": "Fréquence, nature des tâches, nature des acteurs",
+        "C": "Taille des données, sécurité, temps de réponse",
+        "D": "Fréquence, langage de programmation, coût"
+      },
+      "answer": "B",
+      "explanation": "Ce sont les trois éléments soulignés dans la correction du TD 1.",
+      "why": {
+        "A": "Ces critères ne disent pas si le système sert à décider ou à exécuter.",
+        "C": "Ce sont des caractéristiques techniques, présentes à tous les niveaux.",
+        "D": "Seule la fréquence est un indice du cours."
+      },
+      "ref": "TD 1 — Ex. 1",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-006",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Deux rapports utilisent les mêmes données financières : l'un liste les factures à payer aujourd'hui, l'autre évalue les résultats du trimestre pour la direction. Comment les classer ?",
+      "choices": {
+        "A": "Les deux sont des SIP, car ils sont financiers",
+        "B": "Les deux sont des SIO, car les données sont identiques",
+        "C": "Le premier est un SIO, le second est un SIP",
+        "D": "Le premier est un SIP, le second est un SIO"
+      },
+      "answer": "C",
+      "explanation": "Le premier sert une tâche quotidienne d'opérant, le second une décision stratégique de la direction.",
+      "why": {
+        "A": "Le domaine ne détermine pas la catégorie.",
+        "B": "Les mêmes données peuvent servir à exécuter ou à décider.",
+        "D": "C'est l'inverse : la direction et le trimestre indiquent le pilotage."
+      },
+      "ref": "TD 1 — Ex. 1.4",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-007",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans quel ordre un SI fait-il circuler l'information ?",
+      "choices": {
+        "A": "Collecter, traiter, exploiter, communiquer",
+        "B": "Collecter, exploiter, traiter, communiquer",
+        "C": "Traiter, collecter, communiquer, exploiter",
+        "D": "Collecter, communiquer, traiter, exploiter"
+      },
+      "answer": "A",
+      "explanation": "On recueille l'information, on la transforme, on l'utilise, puis on la diffuse.",
+      "why": {
+        "B": "On traite l'information avant de pouvoir l'exploiter.",
+        "C": "On ne peut pas traiter une information non collectée.",
+        "D": "La communication vient à la fin, pas avant le traitement."
+      },
+      "ref": "Ch. 1 — Définition du SI",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-008",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans une entreprise, modifier un processus en perturbe plusieurs autres, et personne ne sait plus quels systèmes sont reliés. Que décrit cette situation ?",
+      "choices": {
+        "A": "Un cycle TOGAF en cours",
+        "B": "L'effet « plat de spaghetti »",
+        "C": "Un découpage en couches",
+        "D": "Une hiérarchie zone, quartier, bloc"
+      },
+      "answer": "B",
+      "explanation": "Le SI est mal organisé et les processus dépendent trop les uns des autres : c'est la raison d'urbaniser.",
+      "why": {
+        "A": "TOGAF est une approche pour organiser le SI, pas un désordre.",
+        "C": "Le découpage sépare les responsabilités ; ici tout est emmêlé.",
+        "D": "Cette hiérarchie est justement un résultat ordonné de l'urbanisation."
+      },
+      "ref": "Ch. 1 — Urbanisation",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle phrase définit le mieux l'urbanisation d'un SI ?",
+      "choices": {
+        "A": "Le remplacement complet des anciennes applications",
+        "B": "L'installation d'un réseau reliant tous les sites",
+        "C": "La rédaction des procédures suivies par les opérants",
+        "D": "Des approches pour organiser le SI au service de la stratégie"
+      },
+      "answer": "D",
+      "explanation": "Urbaniser, c'est réorganiser le SI pour qu'il serve la stratégie et reste facile à faire évoluer.",
+      "why": {
+        "A": "On réorganise l'existant ; tout remplacer n'est pas le but.",
+        "B": "C'est un sujet de la vue technique seulement.",
+        "C": "Cela décrit l'exécution, pas l'organisation du SI."
+      },
+      "ref": "Ch. 1 — Pourquoi urbaniser ?",
+      "source": "resume"
+    },
+    {
+      "id": "urbanisation-si-concepts-010",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Une nouvelle loi oblige une banque à revoir ses objectifs et aussi ses tâches quotidiennes. Que montre cet exemple ?",
+      "choices": {
+        "A": "L'environnement agit seulement sur le pilotage",
+        "B": "L'organisation est isolée de son environnement",
+        "C": "L'environnement remplace le SIP dans la décision",
+        "D": "L'environnement agit sur le pilotage et sur l'exécution"
+      },
+      "answer": "D",
+      "explanation": "Dans le schéma du cours, les flèches de l'environnement touchent l'organisation à ses différents niveaux.",
+      "why": {
+        "A": "Les tâches quotidiennes changent aussi dans cet exemple.",
+        "B": "La loi vient de l'extérieur et transforme l'organisation.",
+        "C": "Il influence la décision, mais les directeurs décident toujours."
+      },
+      "ref": "Ch. 1 — Schéma de l'organisation",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-011",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Quel est le rôle du SI entre le SIP et le SIO ?",
+      "choices": {
+        "A": "Transmettre les ordres du SIP au SIO, sans retour",
+        "B": "Faire circuler l'information dans les deux sens",
+        "C": "Remonter les résultats du SIO, sans rien redescendre",
+        "D": "Remplacer les deux niveaux par un seul système"
+      },
+      "answer": "B",
+      "explanation": "Les décisions descendent vers l'exécution, et les informations de l'exécution remontent vers le pilotage.",
+      "why": {
+        "A": "Le schéma montre aussi des flèches de remontée.",
+        "C": "Les décisions doivent aussi descendre vers le SIO.",
+        "D": "Il relie les niveaux ; il ne les supprime pas."
+      },
+      "ref": "Ch. 1 — Schéma de l'organisation",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-012",
+      "difficulty": "easy",
+      "tier": "bonus",
+      "question": "Dans un cours, on lit « SID » à la place d'un autre sigle. De quel système parle-t-on ?",
+      "choices": {
+        "A": "Du SIO, le système opérant",
+        "B": "Du SI, le système intermédiaire",
+        "C": "Du SIP, le système de pilotage",
+        "D": "De BPMN, la notation des processus"
+      },
+      "answer": "C",
+      "explanation": "SID signifie système d'information décisionnel : c'est l'autre nom du SIP.",
+      "why": {
+        "A": "Le SIO exécute ; il n'est pas décisionnel.",
+        "B": "Le SI transforme la décision en plan d'action.",
+        "D": "BPMN est une notation graphique, pas un niveau du SI."
+      },
+      "ref": "TD 1 — Ex. 1.2",
+      "source": "ch1"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "urbanisation-si-concepts-f001",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "SIP, SI, SIO : qui fait quoi ?",
+      "back": "SIP : décide (directeurs, managers). SI : transforme la décision en plan d'action (ingénieurs). SIO : exécute (techniciens, secrétaires, assistants).",
+      "ref": "Ch. 1",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-f002",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 4 étapes d'un SI ?",
+      "back": "Collecter → traiter → exploiter → communiquer.",
+      "ref": "Ch. 1",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-f003",
+      "kind": "why",
+      "tier": "core",
+      "front": "Pourquoi urbaniser un SI ?",
+      "back": "Parce qu'il est mal organisé et que ses processus dépendent trop les uns des autres : l'effet « plat de spaghetti ».",
+      "ref": "Ch. 1",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-f004",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "3 indices pour justifier SIP ou SIO ?",
+      "back": "La fréquence, la nature des tâches et la nature des acteurs.",
+      "ref": "TD 1",
+      "source": "ch1"
+    },
+    {
+      "id": "urbanisation-si-concepts-f005",
+      "kind": "definition",
+      "tier": "bonus",
+      "front": "Que veut dire SID ?",
+      "back": "Système d'information décisionnel : un autre nom du SIP.",
+      "ref": "TD 1",
+      "source": "ch1"
+    }
+  ]
+}

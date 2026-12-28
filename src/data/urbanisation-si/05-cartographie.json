@@ -1,0 +1,451 @@
+{
+  "id": "cartographie",
+  "title": "Cartographie et visions du SI",
+  "order": 5,
+  "description": "Les vues stratégique, métier, fonctionnelle, applicative et technique, les macro-processus et le découpage zone, quartier, bloc.",
+  "questions": [
+    {
+      "id": "urbanisation-si-cartographie-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "À quoi sert la cartographie d'un SI ?",
+      "choices": {
+        "A": "À représenter visuellement ses composants et leurs dépendances",
+        "B": "À localiser les bureaux et les clients de l'entreprise",
+        "C": "À programmer les applications utilisées par les métiers",
+        "D": "À remplacer la stratégie par une description technique"
+      },
+      "answer": "A",
+      "explanation": "Elle donne une vue globale de l'architecture, du fonctionnement et des points critiques.",
+      "why": {
+        "B": "Il s'agit d'une carte du système d'information, pas d'une carte géographique.",
+        "C": "Elle représente les applications ; elle ne les développe pas.",
+        "D": "La stratégie est au contraire le point de départ de la démarche."
+      },
+      "ref": "Ch. 4 §A",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans quel ordre suit-on les étapes de la cartographie ?",
+      "choices": {
+        "A": "Stratégique, fonctionnelle, métier, applicative, technique",
+        "B": "Stratégique, métier, fonctionnelle, applicative, technique",
+        "C": "Métier, stratégique, fonctionnelle, technique, applicative",
+        "D": "Technique, applicative, fonctionnelle, métier, stratégique"
+      },
+      "answer": "B",
+      "explanation": "On part des objectifs pour descendre vers l'infrastructure.",
+      "why": {
+        "A": "On décrit les processus métier avant les services du SI.",
+        "C": "La stratégie vient en premier et la technique en dernier.",
+        "D": "C'est l'ordre inverse de la démarche."
+      },
+      "ref": "Ch. 4 §C",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-003",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Le cours annonce quatre visions du SI, mais une démarche en cinq étapes. Quelle étape s'ajoute aux quatre visions ?",
+      "choices": {
+        "A": "La vue fonctionnelle",
+        "B": "La vue applicative",
+        "C": "La vue métier",
+        "D": "La vue stratégique"
+      },
+      "answer": "D",
+      "explanation": "Les quatre visions sont métier, fonctionnelle, applicative et technique ; la démarche commence par la stratégie.",
+      "why": {
+        "A": "Elle fait partie des quatre visions.",
+        "B": "Elle fait partie des quatre visions.",
+        "C": "Elle fait partie des quatre visions."
+      },
+      "ref": "Ch. 4 §B et §C",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "« Le SI doit permettre de calculer la TVA », sans dire avec quel logiciel. De quelle vue s'agit-il ?",
+      "choices": {
+        "A": "De la vue fonctionnelle",
+        "B": "De la vue applicative",
+        "C": "De la vue technique",
+        "D": "De la vue stratégique"
+      },
+      "answer": "A",
+      "explanation": "Elle décrit ce que le SI doit faire, indépendamment des applications.",
+      "why": {
+        "B": "Elle nommerait le logiciel qui fait le calcul.",
+        "C": "Elle décrirait les serveurs et les réseaux.",
+        "D": "Elle décrirait un objectif global et ses moyens."
+      },
+      "ref": "Ch. 4 — Étape 3",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle association entre vue et question est correcte ?",
+      "choices": {
+        "A": "Métier : comment ? Fonctionnelle : avec quoi ?",
+        "B": "Métier : quoi ? Fonctionnelle : pourquoi ?",
+        "C": "Métier : pourquoi ? Fonctionnelle : quoi ?",
+        "D": "Métier : avec quoi ? Fonctionnelle : comment ?"
+      },
+      "answer": "C",
+      "explanation": "La vue métier exprime le « pourquoi » du SI et la vue fonctionnelle le « quoi ».",
+      "why": {
+        "A": "« Comment ? » est la vue applicative et « avec quoi ? » la vue technique.",
+        "B": "Les deux questions sont inversées.",
+        "D": "« Avec quoi ? » désigne la vue technique."
+      },
+      "ref": "Ch. 4 — Représentation cartographique",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-006",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "« Sur quoi tournent les applications, et comment tout est-il câblé et protégé ? » Quelle vue y répond ?",
+      "choices": {
+        "A": "La vue technique",
+        "B": "La vue applicative",
+        "C": "La vue fonctionnelle",
+        "D": "La vue métier"
+      },
+      "answer": "A",
+      "explanation": "Elle représente l'infrastructure : réseaux, sécurité, serveurs, conteneurs.",
+      "why": {
+        "B": "Elle liste les logiciels, pas ce qui les fait tourner.",
+        "C": "Elle est indépendante de la technologie.",
+        "D": "Elle décrit les processus, les acteurs et les règles métier."
+      },
+      "ref": "Ch. 4 — Étape 5",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-007",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Une université remplace un logiciel de cours en ligne par un autre, sans changer ses services ni ses processus. Quelles vues restent identiques ?",
+      "choices": {
+        "A": "Les vues métier et applicative",
+        "B": "Les vues fonctionnelle et applicative",
+        "C": "Aucune des cinq vues, tout doit être refait",
+        "D": "Les vues métier et fonctionnelle"
+      },
+      "answer": "D",
+      "explanation": "Elles ne dépendent ni des applications ni de la technologie.",
+      "why": {
+        "A": "La vue applicative change, car elle liste les logiciels.",
+        "B": "La vue applicative doit afficher le nouveau logiciel.",
+        "C": "L'intérêt du découpage est justement de limiter l'effet d'un changement."
+      },
+      "ref": "Ch. 4 — Étapes 2 et 3",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans la vue stratégique, « accroître la performance du groupe » est l'objectif et « réduire les coûts » un moyen. Comment les placer sur l'Ishikawa ?",
+      "choices": {
+        "A": "Le moyen à la tête, l'objectif sur une arête",
+        "B": "L'objectif et le moyen tous deux à la tête",
+        "C": "L'objectif à la tête, le moyen sur une arête",
+        "D": "L'objectif et le moyen sur deux arêtes"
+      },
+      "answer": "C",
+      "explanation": "Dans la vue stratégique, la tête porte la stratégie et les arêtes portent les moyens.",
+      "why": {
+        "A": "C'est l'inverse : les moyens mènent vers l'objectif.",
+        "B": "La tête porte seulement la stratégie visée.",
+        "D": "Le diagramme n'aurait plus de but."
+      },
+      "ref": "Ch. 4 — Étape 1",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-009",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Qu'est-ce qu'un macro-processus ?",
+      "choices": {
+        "A": "Un conteneur de plusieurs applications",
+        "B": "Un conteneur de plusieurs processus métier",
+        "C": "Une action élémentaire d'une phase",
+        "D": "Un bloc fonctionnel informatisé"
+      },
+      "answer": "B",
+      "explanation": "Exemple du cours : la scolarité, qui gère les étudiants, les emplois, etc.",
+      "why": {
+        "A": "Les applications appartiennent à la vue applicative.",
+        "C": "C'est l'opposé : une action est la plus petite étape.",
+        "D": "C'est une unité de la vue fonctionnelle."
+      },
+      "ref": "Ch. 4 — Étape 2",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Le macro-processus « Recrutement » **inclut** toujours « Expression des besoins en recrutement ». Quel lien dessiner ?",
+      "choices": {
+        "A": "« extend », de l'expression des besoins vers le recrutement",
+        "B": "« include », de l'expression des besoins vers le recrutement",
+        "C": "« include », du recrutement vers l'expression des besoins",
+        "D": "Un trait simple, comme pour un acteur du recrutement"
+      },
+      "answer": "C",
+      "explanation": "Ce lien indique un processus toujours exécuté ; la flèche va vers le processus inclus.",
+      "why": {
+        "A": "Ce lien désigne un processus exécuté selon le cas.",
+        "B": "Le type est bon, mais la flèche est dans le mauvais sens.",
+        "D": "Le trait simple relie les acteurs, comme le candidat."
+      },
+      "ref": "Ch. 4 — Étape 2",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi « Concours externe » et « Mobilité interne » sont-ils reliés à « Recrutement » par « extend » ?",
+      "choices": {
+        "A": "Ils sont exécutés seulement selon le cas",
+        "B": "Ils sont exécutés à chaque recrutement",
+        "C": "Ils sont des acteurs du recrutement",
+        "D": "Ils sont des macro-processus indépendants"
+      },
+      "answer": "A",
+      "explanation": "Un recrutement passe par l'une ou l'autre voie, pas forcément par toutes.",
+      "why": {
+        "B": "Ce serait un lien « include ».",
+        "C": "Les acteurs sont le candidat et le directeur d'unité.",
+        "D": "Ce sont des processus métier rattachés au recrutement."
+      },
+      "ref": "Ch. 4 — Étape 2",
+      "source": "resume"
+    },
+    {
+      "id": "urbanisation-si-cartographie-012",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel est l'ordre du découpage fonctionnel, du plus grand au plus petit ?",
+      "choices": {
+        "A": "Quartier, zone, bloc",
+        "B": "Zone, quartier, bloc",
+        "C": "Bloc, quartier, zone",
+        "D": "Zone, bloc, quartier"
+      },
+      "answer": "B",
+      "explanation": "Comme une ville : le grand domaine, le sous-domaine, puis l'unité de service.",
+      "why": {
+        "A": "La zone est plus grande que le quartier.",
+        "C": "C'est l'ordre du plus petit au plus grand.",
+        "D": "Le quartier contient les blocs."
+      },
+      "ref": "Ch. 4 — Étape 3",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans la zone « Finance », comment classer « Trésorerie » et « Calcul TVA » ?",
+      "choices": {
+        "A": "Trésorerie : bloc ; Calcul TVA : quartier",
+        "B": "Trésorerie : zone ; Calcul TVA : quartier",
+        "C": "Trésorerie : quartier ; Calcul TVA : zone",
+        "D": "Trésorerie : quartier ; Calcul TVA : bloc"
+      },
+      "answer": "D",
+      "explanation": "La trésorerie est un sous-domaine homogène ; le calcul de TVA rend un service précis.",
+      "why": {
+        "A": "Les deux niveaux sont inversés.",
+        "B": "La zone est déjà « Finance ».",
+        "C": "Une zone est un grand domaine, pas un service précis."
+      },
+      "ref": "Ch. 4 — Étape 3",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "« Rédiger des profils d'emploi » est informatisé, mais « Valider des profils d'emploi » ne l'est pas. Que faut-il en conclure ?",
+      "choices": {
+        "A": "Seule la rédaction est un bloc, la validation est hors du SI",
+        "B": "La validation est un quartier, car une personne la réalise",
+        "C": "Les deux sont des applications de la vue applicative",
+        "D": "Les deux sont des blocs fonctionnels du quartier « Emplois »"
+      },
+      "answer": "D",
+      "explanation": "Un bloc rend un service ; il peut être informatisé ou non informatisé.",
+      "why": {
+        "A": "Le cours prévoit des blocs fonctionnels non informatisés.",
+        "B": "Le niveau dépend de la taille du domaine, pas de l'informatisation.",
+        "C": "Ce sont des fonctions ; aucun logiciel n'est nommé."
+      },
+      "ref": "Ch. 4 — Exemple université",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-015",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans une université, dans quelle vue apparaît « Moodle » ?",
+      "choices": {
+        "A": "Dans la vue fonctionnelle",
+        "B": "Dans la vue applicative",
+        "C": "Dans la vue technique",
+        "D": "Dans la vue métier"
+      },
+      "answer": "B",
+      "explanation": "Elle montre les logiciels mis à disposition, classés par domaine ; Moodle est en pédagogie.",
+      "why": {
+        "A": "Elle décrirait le service « cours en ligne », sans nommer le logiciel.",
+        "C": "Elle montrerait le serveur qui héberge Moodle.",
+        "D": "Elle décrirait le processus d'enseignement et ses acteurs."
+      },
+      "ref": "Ch. 4 — Étape 4",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-016",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Comment les étapes de la cartographie correspondent-elles aux niveaux SIP, SI et SIO ?",
+      "choices": {
+        "A": "Stratégique et métier : SIP ; fonctionnelle : SI ; le reste : SIO",
+        "B": "Stratégique : SIP ; métier : SI ; fonctionnelle et le reste : SIO",
+        "C": "Stratégique : SIP ; métier et fonctionnelle : SI ; le reste : SIO",
+        "D": "Stratégique : SI ; métier et fonctionnelle : SIP ; le reste : SIO"
+      },
+      "answer": "C",
+      "explanation": "Les vues applicative et technique sont au niveau SIO.",
+      "why": {
+        "A": "Le cours place la vue métier au niveau SI.",
+        "B": "La vue fonctionnelle est au niveau SI.",
+        "D": "La stratégie relève du pilotage, donc du SIP."
+      },
+      "ref": "Ch. 4 §C",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-017",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Pour décrire une bibliothèque, un étudiant place « serveur de base de données » dans la vue applicative. Quelle correction faire ?",
+      "choices": {
+        "A": "Le déplacer dans la vue technique",
+        "B": "Le déplacer dans la vue fonctionnelle",
+        "C": "Le garder et ajouter sa zone",
+        "D": "Le déplacer dans la vue métier"
+      },
+      "answer": "A",
+      "explanation": "Les serveurs, les réseaux et la sécurité forment l'infrastructure.",
+      "why": {
+        "B": "Cette vue ne dépend d'aucune technologie.",
+        "C": "La zone est un découpage de la vue fonctionnelle.",
+        "D": "Cette vue décrit des processus et des acteurs."
+      },
+      "ref": "Ch. 4 — Étapes 4 et 5",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-018",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Dans l'exemple de l'université, quel est le rôle de « Ressources humaines » et de « Formations » ?",
+      "choices": {
+        "A": "RH est un quartier, Formations une de ses zones",
+        "B": "RH est une zone, Formations un de ses quartiers",
+        "C": "RH est une zone, Formations un de ses blocs",
+        "D": "RH et Formations sont deux zones séparées"
+      },
+      "answer": "B",
+      "explanation": "La zone Z3 (RH) contient les quartiers Personnels, Emplois, Emplois budgétaires et Formations.",
+      "why": {
+        "A": "Une zone contient des quartiers, pas l'inverse.",
+        "C": "Un bloc serait un service précis à l'intérieur du quartier.",
+        "D": "Formations appartient à la zone RH."
+      },
+      "ref": "Ch. 4 — Exemple université",
+      "source": "carto"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "urbanisation-si-cartographie-f001",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 5 étapes de la cartographie ?",
+      "back": "Stratégique → métier → fonctionnelle → applicative → technique.",
+      "ref": "Ch. 4 §C",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-f002",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Quelle question pour chaque vue ?",
+      "back": "Métier : pourquoi ? Fonctionnelle : quoi ? Applicative : comment, avec quelles applications ? Technique : avec quoi ?",
+      "ref": "Ch. 4",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-f003",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Zone, quartier, bloc ?",
+      "back": "Zone : grand domaine (Finance). Quartier : sous-domaine homogène (Trésorerie). Bloc : service clair (Calcul TVA).",
+      "ref": "Ch. 4 — Étape 3",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-f004",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "« include » ou « extend » ?",
+      "back": "include : processus toujours exécuté. extend : processus exécuté selon le cas.",
+      "ref": "Ch. 4 — Étape 2",
+      "source": "resume"
+    },
+    {
+      "id": "urbanisation-si-cartographie-f005",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Qu'est-ce qu'un macro-processus ?",
+      "back": "Un conteneur de plusieurs processus métier. Exemple : la scolarité.",
+      "ref": "Ch. 4 — Étape 2",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-f006",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Vues et niveaux SIP, SI, SIO ?",
+      "back": "Stratégique : SIP. Métier et fonctionnelle : SI. Applicative et technique : SIO.",
+      "ref": "Ch. 4 §C",
+      "source": "carto"
+    },
+    {
+      "id": "urbanisation-si-cartographie-f007",
+      "kind": "why",
+      "tier": "core",
+      "front": "Quelles vues survivent à un changement de logiciel ?",
+      "back": "Les vues métier et fonctionnelle : elles ne dépendent ni des applications ni de la technologie.",
+      "ref": "Ch. 4",
+      "source": "carto"
+    }
+  ]
+}

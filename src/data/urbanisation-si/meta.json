@@ -1,0 +1,42 @@
+{
+  "name": "Urbanisation des SI",
+  "description": "SIP, SI et SIO, Zachman, TOGAF, découpage en couches, processus métier, BPMN et cartographie : tout le cours, avec les exercices de TD.",
+  "icon": "🏙️",
+  "color": "#b45309",
+  "language": "fr",
+  "contributors": [
+    "Ismail"
+  ],
+  "sources": {
+    "resume": {
+      "label": "Résumé du cours (Ismail)",
+      "file": "courses/urbanisation/Résumé urbanisation des systèmes d information.pdf",
+      "author": "Ismail"
+    },
+    "ch1": {
+      "label": "Chapitre 1 et TD 1 corrigé",
+      "file": "courses/urbanisation/Chap 1 conception et mise en ouvres des SID.pdf",
+      "author": ""
+    },
+    "ch2": {
+      "label": "Chapitre 2 et TD 2 corrigé",
+      "file": "courses/urbanisation/Chap 2.pdf",
+      "author": ""
+    },
+    "ch3": {
+      "label": "Chapitre 3 et exercices",
+      "file": "courses/urbanisation/Chap 3.pdf",
+      "author": ""
+    },
+    "bpmn": {
+      "label": "BPMN et exercice corrigé",
+      "file": "courses/urbanisation/BPMN conception.pdf",
+      "author": ""
+    },
+    "carto": {
+      "label": "Chapitre 4 : cartographie",
+      "file": "courses/urbanisation/Cartographie.pdf",
+      "author": ""
+    }
+  }
+}

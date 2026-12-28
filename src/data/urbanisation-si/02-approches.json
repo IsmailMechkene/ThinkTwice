@@ -1,0 +1,502 @@
+{
+  "id": "approches",
+  "title": "Approches d'urbanisation",
+  "order": 2,
+  "description": "Zachman, TOGAF et le découpage en couches : contenu, comparaison et choix selon le cas. Avec le TD 2.",
+  "questions": [
+    {
+      "id": "urbanisation-si-approches-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Une entreprise a des systèmes hérités mal intégrés et veut ajouter des services au fil de sa croissance. Quelle approche recommander ?",
+      "choices": {
+        "A": "Zachman, pour sa vue exhaustive",
+        "B": "Les couches, pour leur mise en œuvre facile",
+        "C": "TOGAF, pour sa flexibilité et son ouverture",
+        "D": "Zachman, pour son déroulement séquentiel"
+      },
+      "answer": "C",
+      "explanation": "C'est la réponse du TD 2 : TOGAF combine la flexibilité et l'ouverture sur les systèmes externes.",
+      "why": {
+        "A": "Il est complet, mais trop rigide pour des besoins qui changent.",
+        "B": "Elles conviennent à de petits systèmes, pas à des processus complexes et hérités.",
+        "D": "Un déroulement séquentiel rend justement l'évolution difficile."
+      },
+      "ref": "TD 2 — Partie 1",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une administration a des processus stables, peu perturbés par l'extérieur, et veut une description exhaustive. Quelle approche choisir ?",
+      "choices": {
+        "A": "TOGAF",
+        "B": "Zachman",
+        "C": "Le découpage en couches",
+        "D": "BPMN"
+      },
+      "answer": "B",
+      "explanation": "Il vise les environnements rigides et donne une vue complète ; le cours cite les gouvernements et les grands industriels.",
+      "why": {
+        "A": "Sa force est l'adaptation au changement, peu utile ici.",
+        "C": "Il est moins détaillé sur les aspects métier.",
+        "D": "C'est une notation de processus, pas une approche d'urbanisation."
+      },
+      "ref": "Ch. 2 §1",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-003",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Une PME de 12 personnes a un environnement clair et peu de processus. Quelle approche est la plus adaptée ?",
+      "choices": {
+        "A": "Zachman",
+        "B": "TOGAF",
+        "C": "Le découpage en couches",
+        "D": "Zachman, puis TOGAF"
+      },
+      "answer": "C",
+      "explanation": "Il est simple, modulaire et facile à mettre en œuvre pour une petite équipe.",
+      "why": {
+        "A": "Il serait excessif pour un système simple.",
+        "B": "Il peut être perçu comme lourd par une petite entreprise.",
+        "D": "Cumuler deux cadres lourds aggrave le problème."
+      },
+      "ref": "Ch. 2 §3",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-004",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Comment est construite la grille de Zachman ?",
+      "choices": {
+        "A": "6 points de vue croisés avec 6 questions",
+        "B": "4 couches croisées avec 6 questions",
+        "C": "8 phases placées autour des exigences",
+        "D": "6 points de vue croisés avec 3 niveaux"
+      },
+      "answer": "A",
+      "explanation": "Du planificateur à l'opérateur en lignes ; quoi, comment, où, qui, quand, pourquoi en colonnes.",
+      "why": {
+        "B": "Les 4 couches appartiennent à une autre approche.",
+        "C": "C'est la description du cycle TOGAF.",
+        "D": "Les colonnes sont des questions, pas les niveaux SIP, SI et SIO."
+      },
+      "ref": "Ch. 2 §1",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un client demande un nouveau service en ligne. Quel rôle joue-t-il dans la grille de Zachman ?",
+      "choices": {
+        "A": "Propriétaire : il prend en charge la demande",
+        "B": "Planificateur : il fait la demande",
+        "C": "Concepteur : il propose l'idée de solution",
+        "D": "Opérateur : il utilise le service final"
+      },
+      "answer": "B",
+      "explanation": "Dans le cours, le planificateur est le déclencheur, par exemple le client.",
+      "why": {
+        "A": "Le propriétaire reçoit la demande ; il ne la formule pas.",
+        "C": "Le client exprime un besoin, pas une solution.",
+        "D": "L'opérateur est celui qui exécute, au niveau SIO."
+      },
+      "ref": "Ch. 2 §1",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans Zachman, quelle est la différence entre le concepteur et l'architecte ?",
+      "choices": {
+        "A": "Le concepteur valide l'idée, l'architecte la propose",
+        "B": "Le concepteur prépare le plan, l'architecte l'exécute",
+        "C": "Le concepteur est au SIP, l'architecte est au SIO",
+        "D": "Le concepteur propose l'idée, l'architecte la valide"
+      },
+      "answer": "D",
+      "explanation": "Les deux sont au niveau SI, et c'est souvent la même personne.",
+      "why": {
+        "A": "Les rôles sont inversés.",
+        "B": "Le plan revient à l'ingénieur et l'exécution à l'opérateur.",
+        "C": "Les deux sont au niveau SI."
+      },
+      "ref": "Ch. 2 §1",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel enchaînement associe correctement les rôles de Zachman à leur niveau ?",
+      "choices": {
+        "A": "Propriétaire : SI ; ingénieur : SIO ; opérateur : SIO",
+        "B": "Propriétaire : SIP ; ingénieur : SIO ; opérateur : SI",
+        "C": "Propriétaire : SIO ; ingénieur : SI ; opérateur : SIP",
+        "D": "Propriétaire : SIP ; ingénieur : SI ; opérateur : SIO"
+      },
+      "answer": "D",
+      "explanation": "Le propriétaire prend la demande en charge, l'ingénieur prépare le plan d'action, l'opérateur exécute.",
+      "why": {
+        "A": "Le propriétaire est au pilotage et l'ingénieur au niveau SI.",
+        "B": "L'ingénieur et l'opérateur sont inversés.",
+        "C": "Le propriétaire et l'opérateur sont inversés."
+      },
+      "ref": "Ch. 2 §1",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pour les dossiers médicaux de HealthTech, on note : « médecins, infirmiers et administrateurs utilisent le système ». Dans quelle colonne de Zachman ?",
+      "choices": {
+        "A": "Quoi ?",
+        "B": "Qui ?",
+        "C": "Où ?",
+        "D": "Pourquoi ?"
+      },
+      "answer": "B",
+      "explanation": "Cette colonne décrit les acteurs qui participent au processus.",
+      "why": {
+        "A": "Cette colonne décrit les données, par exemple les dossiers.",
+        "C": "Cette colonne décrit les entités et leurs connexions.",
+        "D": "Cette colonne décrit l'objectif et la motivation."
+      },
+      "ref": "TD 2 — Partie 2",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-009",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "« Un résultat d'analyse ne peut être publié qu'après sa validation. » Quelle question de Zachman cette dépendance concerne-t-elle ?",
+      "choices": {
+        "A": "Comment ?",
+        "B": "Pourquoi ?",
+        "C": "Quand ?",
+        "D": "Quoi ?"
+      },
+      "answer": "C",
+      "explanation": "Cette colonne regroupe le temps, les jointures et les dépendances entre étapes.",
+      "why": {
+        "A": "Cette colonne décrit le processus lui-même, avec un diagramme de séquence ou d'activité.",
+        "B": "La phrase donne un ordre à respecter, pas une motivation.",
+        "D": "La donnée est citée, mais la phrase porte sur l'ordre des étapes."
+      },
+      "ref": "Ch. 2 §1",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Vous devez remplir la colonne « Comment ? » de Zachman. Que fournissez-vous ?",
+      "choices": {
+        "A": "Un diagramme d'activité du processus",
+        "B": "La liste des sites et de leurs liaisons",
+        "C": "Le nombre de demandes à traiter",
+        "D": "Le but visé par la demande"
+      },
+      "answer": "A",
+      "explanation": "« Comment ? » (Function) décrit le processus, par des diagrammes de séquence ou d'activité.",
+      "why": {
+        "B": "C'est la colonne « Où ? » (Network).",
+        "C": "C'est la colonne « Quoi ? » (Data).",
+        "D": "C'est la colonne « Pourquoi ? » (Motivation)."
+      },
+      "ref": "Ch. 2 §1",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-011",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel élément est au centre du cycle TOGAF et échange avec toutes les phases ?",
+      "choices": {
+        "A": "La vision de l'architecture",
+        "B": "La gestion des exigences",
+        "C": "La phase préliminaire",
+        "D": "La gestion du changement"
+      },
+      "answer": "B",
+      "explanation": "Elle communique dans les deux sens avec chaque phase, de A à H.",
+      "why": {
+        "A": "C'est la phase A, sur le cercle.",
+        "C": "Elle est avant le cycle, reliée à la phase A.",
+        "D": "C'est la phase H, la dernière du cycle."
+      },
+      "ref": "Ch. 2 §2",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "À la fin d'un cycle TOGAF, le pilotage (SIP) ne confirme pas le résultat. Que se passe-t-il ?",
+      "choices": {
+        "A": "On arrête le projet d'urbanisation",
+        "B": "On passe à la grille de Zachman",
+        "C": "On livre le produit sans confirmation",
+        "D": "On recommence le cycle"
+      },
+      "answer": "D",
+      "explanation": "La phase H termine TOGAF si le SIP confirme ; sinon, on répète le cycle.",
+      "why": {
+        "A": "L'approche est itérative : on ajuste au lieu d'abandonner.",
+        "B": "TOGAF prévoit lui-même la suite, sans changer d'approche.",
+        "C": "La confirmation du SIP est la condition de fin."
+      },
+      "ref": "Ch. 2 §2",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-013",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quel ordre des phases TOGAF est correct ?",
+      "choices": {
+        "A": "Vision, business, SI, technique, opportunités",
+        "B": "Vision, technique, SI, business, opportunités",
+        "C": "Business, vision, SI, opportunités, technique",
+        "D": "Vision, SI, business, technique, opportunités"
+      },
+      "answer": "A",
+      "explanation": "Ce sont les phases A, B, C, D et E.",
+      "why": {
+        "B": "On part du métier pour aller vers la technique, pas l'inverse.",
+        "C": "La vision (A) vient en premier et la technique (D) précède les opportunités (E).",
+        "D": "L'architecture du business (B) précède celle des SI (C)."
+      },
+      "ref": "Ch. 2 §2",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "L'équipe réalise l'implémentation de la solution, au niveau SIO. Dans quelle phase TOGAF du cours se trouve-t-elle ?",
+      "choices": {
+        "A": "E. Opportunités et solutions",
+        "B": "G. Gouvernance de la mise en œuvre",
+        "C": "F. Planification de la migration",
+        "D": "D. Architecture technique"
+      },
+      "answer": "C",
+      "explanation": "Le cours associe cette phase à l'implémentation, au niveau SIO.",
+      "why": {
+        "A": "On y définit les solutions stratégiques et conceptuelles (SIP et SI).",
+        "B": "On y confirme le produit déjà réalisé (SI).",
+        "D": "On y choisit l'architecture la plus adéquate."
+      },
+      "ref": "Ch. 2 §2",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-015",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelles phases de TOGAF forment le bloc « architecture » du cycle ?",
+      "choices": {
+        "A": "B, C et D : business, SI, technique",
+        "B": "A, B et C : vision, business, SI",
+        "C": "D, E et F : technique, opportunités, migration",
+        "D": "F, G et H : migration, gouvernance, changement"
+      },
+      "answer": "A",
+      "explanation": "Le cours les entoure comme phases d'architecture logicielle et d'attributs de qualité.",
+      "why": {
+        "B": "La vision analyse les besoins ; il manque l'architecture technique.",
+        "C": "E définit les solutions et F les implémente.",
+        "D": "Ces phases réalisent et confirment ; elles ne conçoivent pas l'architecture."
+      },
+      "ref": "Ch. 2 §2",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-016",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans le découpage en couches, où place-t-on les composants logiciels qui réalisent les services ?",
+      "choices": {
+        "A": "Dans la couche fonctionnelle",
+        "B": "Dans la couche technique",
+        "C": "Dans la couche métier",
+        "D": "Dans la couche applicative"
+      },
+      "answer": "D",
+      "explanation": "Elle structure le système en composants logiciels : c'est l'implémentation des services.",
+      "why": {
+        "A": "Elle décrit les services, pas les logiciels qui les réalisent.",
+        "B": "Elle contient l'infrastructure qui fait tourner ces composants.",
+        "C": "Elle décrit le métier dans le langage de ses acteurs."
+      },
+      "ref": "Ch. 2 §3",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-017",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "« Vue complète, mais séquentielle, difficile à déployer et excessive pour un système simple. » Quelle approche est décrite ?",
+      "choices": {
+        "A": "TOGAF",
+        "B": "Le découpage en couches",
+        "C": "Zachman",
+        "D": "BMM"
+      },
+      "answer": "C",
+      "explanation": "Il est exhaustif et rigoureux, mais rigide, séquentiel et exigeant en expertise.",
+      "why": {
+        "A": "Sa couverture est complète aussi, mais il est itératif et flexible.",
+        "B": "Il est séquentiel aussi, mais facile à mettre en œuvre.",
+        "D": "C'est un modèle d'objectifs stratégiques, pas une approche d'urbanisation."
+      },
+      "ref": "Tableau comparatif",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-018",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une équipe veut mettre à jour une partie du SI sans toucher au reste. Quel avantage du découpage en couches utilise-t-elle ?",
+      "choices": {
+        "A": "Chaque couche répète le cycle complet",
+        "B": "Chaque couche peut évoluer indépendamment",
+        "C": "Chaque couche répond aux six questions",
+        "D": "Chaque couche détaille tout le métier"
+      },
+      "answer": "B",
+      "explanation": "La séparation des responsabilités améliore la maintenabilité.",
+      "why": {
+        "A": "Répéter un cycle est le principe de TOGAF.",
+        "C": "Les six questions sont celles de Zachman.",
+        "D": "L'approche est au contraire moins détaillée sur le métier."
+      },
+      "ref": "Tableau comparatif",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-019",
+      "difficulty": "hard",
+      "tier": "bonus",
+      "question": "On classe les approches de la plus facile à la plus difficile à mettre en œuvre. Quel est le bon ordre ?",
+      "choices": {
+        "A": "TOGAF, couches, Zachman",
+        "B": "Couches, Zachman, TOGAF",
+        "C": "Couches, TOGAF, Zachman",
+        "D": "Zachman, TOGAF, couches"
+      },
+      "answer": "C",
+      "explanation": "Les couches sont faciles, TOGAF est moyennement difficile, Zachman demande une grande expertise.",
+      "why": {
+        "A": "TOGAF demande de l'expertise ; les couches sont plus simples.",
+        "B": "Zachman est plus difficile que TOGAF, car plus rigide et plus détaillé.",
+        "D": "C'est l'ordre inverse."
+      },
+      "ref": "Tableau comparatif",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-020",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Quel inconvénient de TOGAF une petite entreprise doit-elle surveiller ?",
+      "choices": {
+        "A": "Il peut être trop lourd pour sa taille",
+        "B": "Il ne permet pas de revenir en arrière",
+        "C": "Il ignore complètement l'aspect métier",
+        "D": "Il convient seulement aux processus figés"
+      },
+      "answer": "A",
+      "explanation": "TOGAF demande de l'expertise et un processus bien structuré.",
+      "why": {
+        "B": "Il est itératif et permet des ajustements en continu.",
+        "C": "La phase B est consacrée au métier.",
+        "D": "C'est le cas de Zachman ; TOGAF vise le changement."
+      },
+      "ref": "Tableau comparatif",
+      "source": "ch2"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "urbanisation-si-approches-f001",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Zachman, TOGAF, couches : quand choisir chacun ?",
+      "back": "Zachman : grand système stable. TOGAF : système qui change. Couches : petit système simple.",
+      "ref": "Ch. 2",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-f002",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 6 points de vue de Zachman ?",
+      "back": "Planificateur, propriétaire, concepteur, architecte, ingénieur, opérateur.",
+      "ref": "Ch. 2 §1",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-f003",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 6 questions de Zachman ?",
+      "back": "Quoi (données), comment (processus), où (réseau), qui (acteurs), quand (temps), pourquoi (motivation).",
+      "ref": "Ch. 2 §1",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-f004",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les phases A à D de TOGAF ?",
+      "back": "A. Vision de l'architecture. B. Architecture du business. C. Architecture des SI. D. Architecture technique.",
+      "ref": "Ch. 2 §2",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-f005",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les phases E à H de TOGAF ?",
+      "back": "E. Opportunités et solutions. F. Planification de la migration. G. Gouvernance de la mise en œuvre. H. Gestion du changement.",
+      "ref": "Ch. 2 §2",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-f006",
+      "kind": "why",
+      "tier": "core",
+      "front": "Quand le cycle TOGAF se termine-t-il ?",
+      "back": "Quand le SIP confirme le résultat en phase H. Sinon, on recommence le cycle.",
+      "ref": "Ch. 2 §2",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-f007",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 4 couches et leur contenu ?",
+      "back": "Métier : le métier. Fonctionnelle : les services. Applicative : les logiciels. Technique : l'infrastructure.",
+      "ref": "Ch. 2 §3",
+      "source": "ch2"
+    },
+    {
+      "id": "urbanisation-si-approches-f008",
+      "kind": "why",
+      "tier": "core",
+      "front": "TD 2 : pourquoi TOGAF pour l'entreprise de services ?",
+      "back": "Ses processus sont complexes et hérités. TOGAF combine la flexibilité et l'ouverture sur les systèmes externes.",
+      "ref": "TD 2",
+      "source": "ch2"
+    }
+  ]
+}

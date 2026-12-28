@@ -1,0 +1,442 @@
+{
+  "id": "bpmn",
+  "title": "BPMN",
+  "order": 4,
+  "description": "Symboles, branchements, piscines et couloirs, flux de séquence et de message. Avec l'exercice d'achat de matériel audiovisuel.",
+  "questions": [
+    {
+      "id": "urbanisation-si-bpmn-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Selon le cours, pourquoi utiliser BPMN plutôt qu'un diagramme d'activité ?",
+      "choices": {
+        "A": "BPMN décrit mieux l'infrastructure technique du SI",
+        "B": "BPMN génère le code des applications du SI",
+        "C": "BPMN fixe les objectifs stratégiques du projet",
+        "D": "BPMN peut représenter plusieurs SI et leur évolution"
+      },
+      "answer": "D",
+      "explanation": "Le diagramme d'activité ne gère qu'un seul SI à la fois et n'est pas évolutif.",
+      "why": {
+        "A": "BPMN modélise des processus métier, pas l'infrastructure.",
+        "B": "C'est une notation graphique de modélisation.",
+        "C": "C'est le rôle du BMM."
+      },
+      "ref": "BPMN — Introduction",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Vous modélisez « Vérifier le dossier ». Quel symbole utiliser ?",
+      "choices": {
+        "A": "Un losange avec un signe +",
+        "B": "Un rectangle aux coins arrondis",
+        "C": "Un cercle à bord épais",
+        "D": "Un cercle contenant une horloge"
+      },
+      "answer": "B",
+      "explanation": "C'est le symbole d'une activité, réalisée par un humain, un système ou un sous-processus.",
+      "why": {
+        "A": "C'est un branchement.",
+        "C": "C'est un événement de fin.",
+        "D": "C'est une minuterie."
+      },
+      "ref": "BPMN — Éléments de workflow",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-003",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Un hôpital et un laboratoire externe échangent des résultats. Comment les représenter ?",
+      "choices": {
+        "A": "Deux couloirs d'une même piscine",
+        "B": "Deux activités d'un même couloir",
+        "C": "Deux piscines distinctes",
+        "D": "Deux branches d'un même losange"
+      },
+      "answer": "C",
+      "explanation": "Une piscine représente une organisation ou un participant ; les participants externes ont leur propre piscine.",
+      "why": {
+        "A": "Les couloirs séparent les rôles internes d'une même organisation.",
+        "B": "Une organisation n'est pas une activité.",
+        "D": "Un losange sépare des flux, pas des organisations."
+      },
+      "ref": "BPMN — Éléments d'organisation",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Les services « Ventes » et « Comptabilité » d'une même entreprise participent au processus. Que dessiner ?",
+      "choices": {
+        "A": "Une piscine avec deux couloirs",
+        "B": "Deux piscines reliées par des messages",
+        "C": "Un couloir avec deux piscines",
+        "D": "Une piscine sans aucune division"
+      },
+      "answer": "A",
+      "explanation": "L'entreprise est la piscine et chaque service interne est un couloir (lane).",
+      "why": {
+        "B": "On réserve les piscines séparées aux participants externes.",
+        "C": "C'est la piscine qui contient les couloirs, pas l'inverse.",
+        "D": "On ne verrait plus qui fait quoi."
+      },
+      "ref": "BPMN — Éléments d'organisation",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "L'entreprise envoie un bon de commande à son fournisseur, placé dans une autre piscine. Quelle flèche tracer ?",
+      "choices": {
+        "A": "Une flèche pleine (flux de séquence)",
+        "B": "Une flèche en pointillés (flux de message)",
+        "C": "Une flèche pleine passant par un losange",
+        "D": "Aucune flèche, seulement une annotation"
+      },
+      "answer": "B",
+      "explanation": "Entre deux piscines, on utilise toujours un flux de message.",
+      "why": {
+        "A": "Le flux de séquence reste à l'intérieur d'une piscine.",
+        "C": "Le losange ne permet pas à un flux de séquence de changer de piscine.",
+        "D": "L'échange doit être visible dans le diagramme."
+      },
+      "ref": "BPMN — Méthode",
+      "source": "resume"
+    },
+    {
+      "id": "urbanisation-si-bpmn-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans une même piscine, le patron signe un document puis le coordinateur le reçoit. Quel lien relie les deux couloirs ?",
+      "choices": {
+        "A": "Un flux de message, en pointillés",
+        "B": "Aucun lien, car les couloirs sont isolés",
+        "C": "Un losange placé entre les deux couloirs",
+        "D": "Un flux de séquence, en trait plein"
+      },
+      "answer": "D",
+      "explanation": "On reste dans la même piscine : la flèche pleine peut passer d'un couloir à l'autre.",
+      "why": {
+        "A": "Il est réservé aux échanges entre piscines.",
+        "B": "Les couloirs partagent le même processus.",
+        "C": "Il n'y a ni choix ni parallélisme ici."
+      },
+      "ref": "BPMN — Exercice audiovisuel",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-007",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "« Attendre 48 heures avant de vérifier la réception. » Quel événement utiliser ?",
+      "choices": {
+        "A": "Un cercle avec une horloge",
+        "B": "Un cercle avec une enveloppe",
+        "C": "Un cercle à bord épais",
+        "D": "Un losange avec un pentagone"
+      },
+      "answer": "A",
+      "explanation": "La minuterie représente l'attente d'une durée.",
+      "why": {
+        "B": "Il représente la réception d'un message.",
+        "C": "Il marque la fin du processus.",
+        "D": "Il attend le premier événement parmi plusieurs, pas une seule durée."
+      },
+      "ref": "BPMN — Symboles",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Après validation, on doit préparer le colis **et** éditer la facture en même temps. Quel branchement choisir ?",
+      "choices": {
+        "A": "Un losange avec X",
+        "B": "Un losange vide",
+        "C": "Un losange avec +",
+        "D": "Un losange avec un pentagone"
+      },
+      "answer": "C",
+      "explanation": "Le + ouvre des branches parallèles, toutes exécutées.",
+      "why": {
+        "A": "Il ne laisse passer qu'une seule branche.",
+        "B": "Comme le X, il exprime un choix unique.",
+        "D": "Il suit la branche du premier événement qui arrive."
+      },
+      "ref": "BPMN — Branchements",
+      "source": "resume"
+    },
+    {
+      "id": "urbanisation-si-bpmn-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "« Si le client est reconnu, on valide ; sinon, il saisit ses informations. » Quel branchement convient ?",
+      "choices": {
+        "A": "Un losange vide ou avec X",
+        "B": "Un losange avec +",
+        "C": "Un losange avec un pentagone",
+        "D": "Un cercle avec une enveloppe"
+      },
+      "answer": "A",
+      "explanation": "C'est un choix exclusif : une seule branche est suivie.",
+      "why": {
+        "B": "Les deux branches seraient exécutées en parallèle.",
+        "C": "Le choix dépend d'une condition, pas de l'arrivée d'un événement.",
+        "D": "Un événement de message ne représente pas une décision."
+      },
+      "ref": "BPMN — Exemple d'achat en ligne",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-010",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Après l'envoi d'une offre, le processus attend : le client accepte, le client refuse ou une semaine passe. Quel branchement utiliser ?",
+      "choices": {
+        "A": "Un losange avec X",
+        "B": "Un losange avec +",
+        "C": "Un rectangle avec une boucle",
+        "D": "Un losange avec un pentagone"
+      },
+      "answer": "D",
+      "explanation": "Ce branchement suit la branche du premier événement qui arrive : message ou minuterie.",
+      "why": {
+        "A": "Il évalue une condition déjà connue ; ici on attend un événement.",
+        "B": "Il lancerait les trois branches en parallèle.",
+        "C": "Il répète une activité ; il ne choisit pas entre des événements."
+      },
+      "ref": "BPMN — Exemple de la bibliothèque",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Comment distinguer l'événement de début de l'événement de fin ?",
+      "choices": {
+        "A": "Le cercle de fin a un bord en pointillés",
+        "B": "Le cercle de fin contient une horloge",
+        "C": "Le cercle de fin a un bord épais",
+        "D": "Le cercle de fin est remplacé par un losange"
+      },
+      "answer": "C",
+      "explanation": "Le début est un cercle simple à bord fin.",
+      "why": {
+        "A": "Les pointillés servent aux flux de message.",
+        "B": "L'horloge indique une minuterie.",
+        "D": "Le losange est un branchement."
+      },
+      "ref": "BPMN — Symboles",
+      "source": "resume"
+    },
+    {
+      "id": "urbanisation-si-bpmn-012",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans quel ordre construire un diagramme BPMN selon la méthode du résumé ?",
+      "choices": {
+        "A": "Activités, flèches, participants, début et fins, décisions",
+        "B": "Participants, début et fins, activités, décisions, flèches",
+        "C": "Début et fins, décisions, flèches, activités, participants",
+        "D": "Participants, flèches, début et fins, décisions, activités"
+      },
+      "answer": "B",
+      "explanation": "On identifie d'abord qui participe, et on relie le tout à la fin.",
+      "why": {
+        "A": "Sans participants, on ne sait pas dans quel couloir placer les activités.",
+        "C": "Les participants sont la première étape, pas la dernière.",
+        "D": "On relie les éléments après les avoir placés."
+      },
+      "ref": "BPMN — Méthode",
+      "source": "resume"
+    },
+    {
+      "id": "urbanisation-si-bpmn-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Achat de matériel audiovisuel : comment organiser les participants ?",
+      "choices": {
+        "A": "Chaque participant a sa propre piscine, même le patron",
+        "B": "Tous sont des couloirs d'une piscine, même le fournisseur",
+        "C": "Le fournisseur a sa piscine ; patron et comptabilité ont des couloirs",
+        "D": "Le patron a sa piscine ; fournisseur et comptabilité ont des couloirs"
+      },
+      "answer": "C",
+      "explanation": "Le fournisseur est externe ; le patron et la comptabilité appartiennent à l'entreprise.",
+      "why": {
+        "A": "Les rôles internes sont des couloirs de la piscine de l'entreprise.",
+        "B": "Le fournisseur est une organisation externe.",
+        "D": "C'est le fournisseur qui est externe, pas le patron."
+      },
+      "ref": "Exercice audiovisuel",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-014",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Achat de matériel audiovisuel : le patron refuse la soumission. Que se passe-t-il ?",
+      "choices": {
+        "A": "Le processus se termine",
+        "B": "Le fournisseur prépare une autre offre",
+        "C": "La comptabilité vérifie la facture",
+        "D": "Le coordinateur passe la commande"
+      },
+      "answer": "A",
+      "explanation": "L'énoncé précise qu'en cas de refus, le processus se termine.",
+      "why": {
+        "B": "L'énoncé ne prévoit pas de nouvelle soumission après un refus.",
+        "C": "Aucune facture n'existe sans achat.",
+        "D": "La commande demande une soumission signée."
+      },
+      "ref": "Exercice audiovisuel",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-015",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Achat de matériel audiovisuel : la marchandise reçue ne correspond pas à la commande. Quelle suite est correcte ?",
+      "choices": {
+        "A": "Retour au fournisseur, puis fin immédiate du processus",
+        "B": "Retour au fournisseur, puis attente d'une nouvelle réception",
+        "C": "Numérisation du produit, puis réclamation au fournisseur",
+        "D": "Transmission au patron, puis nouvelle signature"
+      },
+      "answer": "B",
+      "explanation": "L'énoncé prévoit une boucle : le produit est retourné et on attend une nouvelle livraison.",
+      "why": {
+        "A": "Le processus se termine quand le paiement est effectué ou en cas de refus du patron.",
+        "C": "On numérise seulement un produit conforme.",
+        "D": "Le patron intervient sur la soumission, pas sur la marchandise."
+      },
+      "ref": "Exercice audiovisuel",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-016",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Achat de matériel audiovisuel : d'après l'énoncé, à quoi la comptabilité compare-t-elle la facture ?",
+      "choices": {
+        "A": "Au catalogue",
+        "B": "Au besoin du coordinateur",
+        "C": "Au stock disponible",
+        "D": "À la soumission"
+      },
+      "answer": "D",
+      "explanation": "Si la facture ne concorde pas avec la soumission, elle est retournée au fournisseur.",
+      "why": {
+        "A": "Le catalogue reçoit les caractéristiques du produit conforme.",
+        "B": "Le besoin lance le processus ; il ne sert pas à contrôler la facture.",
+        "C": "L'énoncé ne parle pas de contrôle du stock."
+      },
+      "ref": "Exercice audiovisuel",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-017",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Un étudiant relie par une flèche pleine « Passer commande » (entreprise) à « Préparer les articles » (fournisseur). Quelle est l'erreur ?",
+      "choices": {
+        "A": "Une activité ne peut pas envoyer d'information",
+        "B": "Il manque un losange entre les deux activités",
+        "C": "Le fournisseur doit être un couloir de l'entreprise",
+        "D": "Un flux de séquence ne traverse pas deux piscines"
+      },
+      "answer": "D",
+      "explanation": "Il faut un flux de message en pointillés entre l'entreprise et le fournisseur.",
+      "why": {
+        "A": "Une activité peut émettre un flux de message.",
+        "B": "Il n'y a pas de décision à représenter.",
+        "C": "Le fournisseur est externe : sa piscine séparée est correcte."
+      },
+      "ref": "BPMN — Méthode",
+      "source": "resume"
+    },
+    {
+      "id": "urbanisation-si-bpmn-018",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Demande de congé : l'employé attend « congé accepté » ou « congé refusé ». Que représentent ces deux cercles avec enveloppe ?",
+      "choices": {
+        "A": "L'envoi de la demande de congé",
+        "B": "La réception d'un message",
+        "C": "La fin du processus de l'employé",
+        "D": "L'attente d'une durée fixée"
+      },
+      "answer": "B",
+      "explanation": "Chaque cercle attend une notification envoyée par le moteur de processus.",
+      "why": {
+        "A": "La demande part de l'activité « request leave ».",
+        "C": "Les fins sont des cercles à bord épais, placés après.",
+        "D": "Une durée serait représentée par une horloge."
+      },
+      "ref": "BPMN — Exemple de demande de congé",
+      "source": "bpmn"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "urbanisation-si-bpmn-f001",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Qu'est-ce que BPMN ?",
+      "back": "Une notation graphique qui modélise les processus métier d'une organisation.",
+      "ref": "BPMN",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-f002",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Piscine ou couloir ?",
+      "back": "Piscine (pool) : une organisation ou un participant. Couloir (lane) : un rôle ou un service interne.",
+      "ref": "BPMN",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-f003",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Flèche pleine ou pointillés ?",
+      "back": "Pleine : flux de séquence, dans une piscine. Pointillés : flux de message, entre deux piscines.",
+      "ref": "BPMN",
+      "source": "resume"
+    },
+    {
+      "id": "urbanisation-si-bpmn-f004",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Losange X, + ou pentagone ?",
+      "back": "X ou vide : un seul choix. + : branches en parallèle. Pentagone : le premier événement qui arrive.",
+      "ref": "BPMN",
+      "source": "resume"
+    },
+    {
+      "id": "urbanisation-si-bpmn-f005",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Cercle avec enveloppe ? Avec horloge ?",
+      "back": "Enveloppe : recevoir une notification. Horloge : attendre un certain temps.",
+      "ref": "BPMN",
+      "source": "bpmn"
+    },
+    {
+      "id": "urbanisation-si-bpmn-f006",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 5 étapes pour dessiner un BPMN ?",
+      "back": "1. Participants. 2. Début et fins. 3. Activités dans les couloirs. 4. Décisions, attentes, messages. 5. Flèches.",
+      "ref": "BPMN — Méthode",
+      "source": "resume"
+    }
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "id": "processus",
+  "title": "Description des processus métier",
+  "order": 3,
+  "description": "BMM, Ishikawa, déclencheur, phases, actions, résultats et anomalies. Avec les exercices livraisons et réclamations.",
+  "questions": [
+    {
+      "id": "urbanisation-si-processus-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Au lancement d'un projet, quel outil modélise les objectifs stratégiques ?",
+      "choices": {
+        "A": "BMM",
+        "B": "Ishikawa",
+        "C": "BPMN",
+        "D": "TOGAF"
+      },
+      "answer": "A",
+      "explanation": "Le Business Motivation Model est l'outil du cours pour modéliser les objectifs stratégiques, une seule fois au début.",
+      "why": {
+        "B": "Dans ce chapitre, il sert à évaluer la stratégie, après le BMM.",
+        "C": "Il dessine les processus métier, pas les objectifs.",
+        "D": "C'est une approche d'urbanisation."
+      },
+      "ref": "Ch. 3 — BMM",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quels sont les quatre blocs du BMM ?",
+      "choices": {
+        "A": "Objectifs, acteurs, actions, résultats",
+        "B": "Objectifs, moyens, influenceurs, évaluation",
+        "C": "Zones, quartiers, blocs, services",
+        "D": "Causes, effets, moyens, indicateurs"
+      },
+      "answer": "B",
+      "explanation": "Ce sont les quatre blocs dessinés dans le cours.",
+      "why": {
+        "A": "Actions et résultats décrivent les phases d'un processus.",
+        "C": "Ce vocabulaire appartient à la vue fonctionnelle.",
+        "D": "Causes et effets renvoient au diagramme d'Ishikawa."
+      },
+      "ref": "Ch. 3 — BMM",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-003",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans un diagramme d'Ishikawa, « serveurs anciens » et « personnel non formé » expliquent « livraisons en retard ». Où placer ce dernier élément ?",
+      "choices": {
+        "A": "Sur une arête du diagramme",
+        "B": "Dans le bloc « influenceurs »",
+        "C": "Au début de la ligne centrale",
+        "D": "À la tête du diagramme"
+      },
+      "answer": "D",
+      "explanation": "La tête porte le problème (l'effet) ; les arêtes portent les causes.",
+      "why": {
+        "A": "Les arêtes portent les causes, ici les serveurs et la formation.",
+        "B": "Ce bloc appartient au BMM.",
+        "C": "La ligne centrale mène au problème, qui est au bout."
+      },
+      "ref": "Ch. 3 — Ishikawa",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel enchaînement décrit le passage de la stratégie à l'exécution ?",
+      "choices": {
+        "A": "Raffinement (SIP), décision (SI), opération (SIO)",
+        "B": "Décision (SIP), opération (SI), raffinement (SIO)",
+        "C": "Opération (SIO), raffinement (SI), décision (SIP)",
+        "D": "Décision (SIP), raffinement (SI), opération (SIO)"
+      },
+      "answer": "D",
+      "explanation": "On décide au pilotage, on détaille au niveau SI, puis on exécute.",
+      "why": {
+        "A": "La décision appartient au SIP et le raffinement au SI.",
+        "B": "On détaille avant d'exécuter, et l'opération relève du SIO.",
+        "C": "On part de la stratégie, pas de l'exécution."
+      },
+      "ref": "Ch. 3 — Modélisation",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel énoncé est un déclencheur complet au sens du cours ?",
+      "choices": {
+        "A": "Un rendez-vous est réservé sur le portail web",
+        "B": "Un patient réserve un rendez-vous sur le portail web",
+        "C": "Un patient réserve un rendez-vous dans la journée",
+        "D": "Un patient se connecte, car le portail web est ouvert"
+      },
+      "answer": "B",
+      "explanation": "Il contient l'acteur (patient), l'activité (réserver) et le SI (portail web).",
+      "why": {
+        "A": "L'acteur manque : on ne sait pas qui réserve.",
+        "C": "Le SI utilisé n'est pas précisé.",
+        "D": "L'activité qui lance le processus, la réservation, n'est pas indiquée."
+      },
+      "ref": "Ch. 3 — Déclencheur",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-006",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Que doit contenir la première phase d'un processus métier ?",
+      "choices": {
+        "A": "Une action et un résultat seulement",
+        "B": "Un déclencheur et une anomalie",
+        "C": "Un déclencheur et une action",
+        "D": "Un objectif et un moyen"
+      },
+      "answer": "C",
+      "explanation": "La phase 1 comporte au moins ces deux étapes ; à partir de la phase 2, on a action + résultat.",
+      "why": {
+        "A": "C'est la structure des phases à partir de la deuxième.",
+        "B": "L'anomalie est un défaut, pas une étape prévue.",
+        "D": "Ce sont des blocs du BMM."
+      },
+      "ref": "Ch. 3 — Phases",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "La phase « paiement » produit « commande confirmée ». Quel est le rôle de ce résultat ?",
+      "choices": {
+        "A": "Il déclenche la phase suivante",
+        "B": "Il termine le processus métier",
+        "C": "Il remplace l'action suivante",
+        "D": "Il signale une anomalie du paiement"
+      },
+      "answer": "A",
+      "explanation": "Le résultat de la phase i déclenche la phase i + 1.",
+      "why": {
+        "B": "Il reste des phases après le paiement.",
+        "C": "La phase suivante garde sa propre action.",
+        "D": "Une confirmation est un résultat normal."
+      },
+      "ref": "Ch. 3 — Phases",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-008",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "« Action : le système vérifie le stock. Résultat : si l'article manque, le client est notifié. » Quelle correction faut-il faire ?",
+      "choices": {
+        "A": "Mettre la vérification dans le résultat, et la notification en action",
+        "B": "Mettre la décision dans l'action, et la mise à jour du stock en résultat",
+        "C": "Supprimer la décision, car un processus n'a pas de condition",
+        "D": "Ajouter un nouveau déclencheur externe au début de cette phase"
+      },
+      "answer": "B",
+      "explanation": "La correction du cours place « disponible ou non » dans l'action ; le résultat est le stock mis à jour.",
+      "why": {
+        "A": "La vérification est bien une action ; c'est la décision qui est mal placée.",
+        "C": "Les décisions font partie des relations possibles dans une action.",
+        "D": "Le résultat de la phase précédente suffit à déclencher celle-ci."
+      },
+      "ref": "Ex. 1 — Gestion des stocks",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "« Une fois livrée, la commande est considérée comme terminée. » Quelle anomalie relève-t-on dans cette phase ?",
+      "choices": {
+        "A": "Le client ne devrait pas être notifié",
+        "B": "Le transporteur ne peut pas être un acteur",
+        "C": "La livraison devrait précéder le paiement",
+        "D": "Le cas « commande non livrée » est oublié"
+      },
+      "answer": "D",
+      "explanation": "Il faut prévoir l'échec de la livraison, pas seulement le cas normal.",
+      "why": {
+        "A": "La notification du suivi est normale et ne pose pas de problème.",
+        "B": "Un acteur externe peut participer au processus.",
+        "C": "L'ordre n'est pas l'anomalie relevée par la correction."
+      },
+      "ref": "Ex. 1 — Livraison",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-010",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans la gestion des livraisons, pourquoi la correction critique-t-elle la gestion des réclamations placée dans une action du service après-vente ?",
+      "choices": {
+        "A": "La réclamation est un processus métier à part entière",
+        "B": "La réclamation est un simple résultat de la livraison",
+        "C": "La réclamation relève uniquement de la direction",
+        "D": "La réclamation doit être placée avant le paiement"
+      },
+      "answer": "A",
+      "explanation": "Elle a son propre déclencheur et ses propres phases ; une action doit être élémentaire.",
+      "why": {
+        "B": "C'est un processus complet, pas un résultat.",
+        "C": "Le service client la traite ; ce n'est pas la raison de la critique.",
+        "D": "Le problème est la taille de l'action, pas sa position."
+      },
+      "ref": "Ex. 1 — Service après-vente",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "« Le système de paiement sécurisé vérifie les fonds et valide la transaction. » Quelle information manque selon la correction ?",
+      "choices": {
+        "A": "Si le paiement est vérifié avant d'être validé",
+        "B": "Si le système de paiement doit être sécurisé",
+        "C": "Si le système de paiement est interne ou externe",
+        "D": "Si le client a bien passé une commande"
+      },
+      "answer": "C",
+      "explanation": "Sans cette précision, on ne sait pas quel SI réalise l'action.",
+      "why": {
+        "A": "L'énoncé dit déjà que les fonds sont vérifiés, puis la transaction validée.",
+        "B": "L'énoncé le précise déjà.",
+        "D": "C'est le déclencheur de la phase 1, déjà connu."
+      },
+      "ref": "Ex. 1 — Paiement",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi la phase « préparation de la commande » est-elle la mieux décrite de l'exercice ?",
+      "choices": {
+        "A": "On y voit clairement qui fait quoi",
+        "B": "Elle contient plusieurs décisions",
+        "C": "Elle est réalisée sans aucun acteur",
+        "D": "Elle regroupe plusieurs processus"
+      },
+      "answer": "A",
+      "explanation": "L'équipe logistique prélève, emballe et étiquette ; le résultat est une commande prête.",
+      "why": {
+        "B": "Elle n'en contient pas ; ce n'est pas un critère de qualité.",
+        "C": "L'équipe logistique est justement nommée.",
+        "D": "Regrouper des processus serait un défaut."
+      },
+      "ref": "Ex. 1 — Préparation",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-013",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Qu'est-ce qu'une anomalie dans la description d'un processus ?",
+      "choices": {
+        "A": "Un choix entre deux branches possibles",
+        "B": "Un événement qui lance le processus",
+        "C": "Un résultat qui lance la phase suivante",
+        "D": "Un défaut qui oblige à revenir en arrière"
+      },
+      "answer": "D",
+      "explanation": "Exemple du cours : une information manquante.",
+      "why": {
+        "A": "C'est une décision, une relation normale entre activités.",
+        "B": "C'est le déclencheur.",
+        "C": "C'est l'enchaînement normal des phases."
+      },
+      "ref": "Ch. 3 — Anomalie",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans la gestion des réclamations, quel élément joue le rôle de déclencheur ?",
+      "choices": {
+        "A": "L'agent enregistre la réclamation dans le système",
+        "B": "Une notification est envoyée au responsable concerné",
+        "C": "Un client contacte le service client par un formulaire",
+        "D": "Le responsable consulte l'historique du client"
+      },
+      "answer": "C",
+      "explanation": "On retrouve l'acteur (client), l'activité (contacter) et le canal utilisé (formulaire).",
+      "why": {
+        "A": "C'est l'action de la première phase.",
+        "B": "C'est le résultat de la première phase.",
+        "D": "C'est une action de la phase d'analyse."
+      },
+      "ref": "Ex. 2 — Réception",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-015",
+      "difficulty": "hard",
+      "tier": "bonus",
+      "question": "Dans la gestion des réclamations, la phase d'analyse a pour résultat : « si la réclamation est fondée, action corrective ; sinon, rejet ». En appliquant la règle vue pour les stocks, que corriger ?",
+      "choices": {
+        "A": "Déplacer l'analyse du responsable dans le résultat",
+        "B": "Déplacer la décision « fondée ou non » dans l'action",
+        "C": "Supprimer le rejet, car il interrompt le processus",
+        "D": "Remplacer la décision par un second déclencheur"
+      },
+      "answer": "B",
+      "explanation": "La règle de l'exercice 1 est la même : la décision appartient au bloc action.",
+      "why": {
+        "A": "L'analyse est une activité : elle reste dans l'action.",
+        "C": "Le rejet est un cas réel qu'il faut décrire.",
+        "D": "Un processus a un déclencheur ; la décision n'en est pas un."
+      },
+      "ref": "Ex. 1 et 2",
+      "source": "ch3"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "urbanisation-si-processus-f001",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "BMM ou Ishikawa ?",
+      "back": "Le BMM modélise la stratégie, une seule fois au lancement. Ishikawa l'évalue par un diagramme cause-effet.",
+      "ref": "Ch. 3",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-f002",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 4 blocs du BMM ?",
+      "back": "Objectifs, moyens, influenceurs, évaluation.",
+      "ref": "Ch. 3",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-f003",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Un bon déclencheur = ?",
+      "back": "Activité + acteur + SI. Exemple : un client (qui) passe une commande (quoi) sur la plateforme e-commerce (SI).",
+      "ref": "Ch. 3",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-f004",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Phase 1 ou phases suivantes : quel contenu ?",
+      "back": "Phase 1 : déclencheur + action. À partir de la phase 2 : action + résultat.",
+      "ref": "Ch. 3",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-f005",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Que contient une action ?",
+      "back": "Des activités et leurs relations : fusion, jointure, décision. Elle doit être élémentaire.",
+      "ref": "Ch. 3",
+      "source": "ch3"
+    },
+    {
+      "id": "urbanisation-si-processus-f006",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les 4 anomalies de l'exercice livraisons ?",
+      "back": "Paiement interne ou externe non précisé, décision du stock mal placée, cas non livré oublié, réclamation traitée comme une action.",
+      "ref": "Ex. 1",
+      "source": "ch3"
+    }
+  ]
+}
