@@ -1,0 +1,370 @@
+{
+  "id": "essaims",
+  "title": "Fourmis, PSO et loups gris",
+  "order": 11,
+  "description": "Intelligence en essaim : phéromone, vitesse des particules et chefs de meute, avec les calculs.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-essaims-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Comment les fourmis communiquent-elles dans ACO ?",
+      "choices": {
+        "A": "Par un chef qui donne la direction",
+        "B": "Par un échange direct de leurs positions",
+        "C": "Par la phéromone déposée sur les chemins",
+        "D": "Par le croisement de leurs tournées"
+      },
+      "answer": "C",
+      "explanation": "Cette communication par l'environnement s'appelle la stigmergie.",
+      "why": {
+        "A": "C'est l'idée des loups gris.",
+        "B": "Elles passent par l'environnement.",
+        "D": "C'est l'algorithme génétique."
+      },
+      "ref": "§10.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "ACO : deux villes sont possibles, à distance 2 et 4, avec la même phéromone et α = β = 1. Quelles sont les probabilités ?",
+      "choices": {
+        "A": "50 % et 50 %",
+        "B": "80 % et 20 %",
+        "C": "33 % et 67 %",
+        "D": "67 % et 33 %"
+      },
+      "answer": "D",
+      "explanation": "η = 1/d : 0,5 et 0,25. Donc 0,5/0,75 et 0,25/0,75.",
+      "why": {
+        "A": "La phéromone est égale, mais pas la visibilité.",
+        "B": "Ce serait avec β = 2.",
+        "C": "La ville proche doit être favorisée : η = 1/d."
+      },
+      "ref": "Colonie de fourmis",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans ACO, on règle α = 0. Comment se comportent les fourmis ?",
+      "choices": {
+        "A": "Elles ne déposent plus de phéromone",
+        "B": "Elles favorisent seulement les villes proches",
+        "C": "Elles suivent seulement la phéromone",
+        "D": "Elles choisissent toutes les villes au hasard égal"
+      },
+      "answer": "B",
+      "explanation": "La phéromone ne compte plus : il reste la visibilité, un comportement glouton.",
+      "why": {
+        "A": "α règle son influence, pas le dépôt.",
+        "C": "C'est le cas pour β = 0.",
+        "D": "La visibilité η compte encore."
+      },
+      "ref": "§10.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "À quoi sert l'évaporation de la phéromone ?",
+      "choices": {
+        "A": "À renforcer le chemin le plus court",
+        "B": "À interdire les villes déjà visitées",
+        "C": "À oublier peu à peu les mauvais chemins",
+        "D": "À rendre la visibilité plus forte"
+      },
+      "answer": "C",
+      "explanation": "Le facteur (1 − ρ) réduit toutes les traces, donc on continue d'explorer.",
+      "why": {
+        "A": "C'est le rôle du dépôt Q/L.",
+        "B": "Elles sont simplement exclues du choix.",
+        "D": "La visibilité vaut 1/d et ne change pas."
+      },
+      "ref": "§10.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-005",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "ACO : τ = 2, ρ = 0,5 et Q = 100. Une seule fourmi passe sur cet arc, avec une tournée de longueur 50. Que devient τ ?",
+      "choices": {
+        "A": "3",
+        "B": "1",
+        "C": "1,5",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "(1 − 0,5) × 2 + 100/50 = 1 + 2.",
+      "why": {
+        "B": "On a oublié le dépôt.",
+        "C": "Le dépôt est Q/L = 2, pas L/Q = 0,5.",
+        "D": "On a oublié l'évaporation : 2 + 2."
+      },
+      "ref": "§10.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-006",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans PSO, que représente Pbest ?",
+      "choices": {
+        "A": "La meilleure position trouvée par la particule",
+        "B": "La vitesse maximale de la particule",
+        "C": "La meilleure position trouvée par le groupe",
+        "D": "La position actuelle de la particule"
+      },
+      "answer": "A",
+      "explanation": "C'est sa mémoire personnelle.",
+      "why": {
+        "B": "Pbest est une position, pas une vitesse.",
+        "C": "C'est Gbest.",
+        "D": "C'est x."
+      },
+      "ref": "PSO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "PSO : x = 4, v = 1, Pbest = 3, Gbest = 6, w = 0,9, c₁ = c₂ = 2, r₁ = r₂ = 0,5. Quelle est la nouvelle position ?",
+      "choices": {
+        "A": "1,9",
+        "B": "7,9",
+        "C": "5,9",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "v = 0,9 − 1 + 2 = 1,9, puis x = 4 + 1,9.",
+      "why": {
+        "A": "C'est la nouvelle vitesse, pas la position.",
+        "B": "Le souvenir vaut 3 − 4 = −1, pas +1.",
+        "D": "La particule va vers Gbest sans forcément l'atteindre."
+      },
+      "ref": "PSO, exemple à la main",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-008",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "PSO : x = 2, v = 1, Pbest = 4, Gbest = 7, w = 0,5, c₁ = c₂ = 2, r₁ = r₂ = 0,5, bornes [0 ; 8]. Quelle est la nouvelle position ?",
+      "choices": {
+        "A": "7,5",
+        "B": "8",
+        "C": "2",
+        "D": "9,5"
+      },
+      "answer": "B",
+      "explanation": "v = 0,5 + 2 + 5 = 7,5, donc x = 9,5, ramené à la borne 8.",
+      "why": {
+        "A": "C'est la vitesse.",
+        "C": "On n'annule pas le déplacement, on borne.",
+        "D": "9,5 sort des bornes : on revient à 8."
+      },
+      "ref": "PSO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "PSO : on augmente l'inertie w. Quel est l'effet ?",
+      "choices": {
+        "A": "Plus de mémoire personnelle",
+        "B": "Plus d'exploitation",
+        "C": "Plus d'influence du groupe",
+        "D": "Plus d'exploration"
+      },
+      "answer": "D",
+      "explanation": "La particule garde plus d'élan et va plus loin.",
+      "why": {
+        "A": "C'est c₁ qui la règle.",
+        "B": "C'est l'effet d'un w petit.",
+        "C": "C'est c₂ qui la règle."
+      },
+      "ref": "PSO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "PSO : au premier pas, v = 0 et Pbest = x. Quelle force fait bouger la particule ?",
+      "choices": {
+        "A": "Seulement l'inertie",
+        "B": "Seulement l'influence du groupe",
+        "C": "Seulement la mémoire personnelle",
+        "D": "Aucune, elle reste immobile"
+      },
+      "answer": "B",
+      "explanation": "L'élan et le souvenir sont nuls : il reste c₂r₂(Gbest − x).",
+      "why": {
+        "A": "v = 0, donc w·v = 0.",
+        "C": "Pbest − x = 0.",
+        "D": "Seule la particule placée en Gbest reste immobile."
+      },
+      "ref": "§10.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un essaim relié en Gbest reste souvent dans un optimum local. Que peut-on essayer ?",
+      "choices": {
+        "A": "Un coefficient c₂ plus grand",
+        "B": "Une population identique au départ",
+        "C": "Un voisinage Lbest en anneau",
+        "D": "Une inertie w plus petite"
+      },
+      "answer": "C",
+      "explanation": "Chacun écoute ses voisins : plus lent, mais explore mieux.",
+      "why": {
+        "A": "Le groupe attirerait encore plus tout le monde.",
+        "B": "Il y aurait encore moins de diversité.",
+        "D": "On exploiterait encore plus."
+      },
+      "ref": "Qui écoute qui ?",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-012",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Loups gris : qui guide la meute ?",
+      "choices": {
+        "A": "Les trois meilleures solutions α, β et δ",
+        "B": "Le meilleur souvenir de chaque loup",
+        "C": "La meilleure solution α seule",
+        "D": "Tous les loups à égalité"
+      },
+      "answer": "A",
+      "explanation": "La nouvelle position est la moyenne de leurs trois propositions.",
+      "why": {
+        "B": "C'est l'idée de Pbest dans PSO.",
+        "C": "β et δ comptent aussi.",
+        "D": "Les ω suivent les trois chefs."
+      },
+      "ref": "Loups gris",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-013",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "GWO : chefs en 2, 3 et 4, loup en X = 6, A = 0,5 et C = 1 pour les trois. Quelle est la nouvelle position ?",
+      "choices": {
+        "A": "3",
+        "B": "4,5",
+        "C": "0",
+        "D": "1,5"
+      },
+      "answer": "D",
+      "explanation": "D = 4, 3, 2 donc propositions 0, 1,5 et 3. Moyenne 1,5.",
+      "why": {
+        "A": "C'est la moyenne des chefs, ou la proposition de δ seule.",
+        "B": "On a fait chef + A·D au lieu de chef − A·D.",
+        "C": "C'est la proposition de α seule."
+      },
+      "ref": "Loups gris",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "GWO : a = 1 et r₁ = 0,25. Que vaut A et que fait le loup ?",
+      "choices": {
+        "A": "A = 0,5, il s'éloigne",
+        "B": "A = 1,5, il s'éloigne",
+        "C": "A = −0,5, il s'éloigne",
+        "D": "A = −0,5, il attaque"
+      },
+      "answer": "D",
+      "explanation": "A = 2a·r₁ − a = 0,5 − 1, et |A| < 1 : exploitation.",
+      "why": {
+        "A": "Le calcul donne −0,5, et |A| < 1 veut dire attaquer.",
+        "B": "On retire a, on ne l'ajoute pas.",
+        "C": "C'est |A| qui compte : 0,5 < 1."
+      },
+      "ref": "Loups gris",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-015",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "GWO : pourquoi a descend-il de 2 à 0 ?",
+      "choices": {
+        "A": "Pour passer de l'exploration à l'exploitation",
+        "B": "Pour ne garder que le chef α à la fin",
+        "C": "Pour passer de l'exploitation à l'exploration",
+        "D": "Pour réduire le nombre de loups"
+      },
+      "answer": "A",
+      "explanation": "|A| peut dépasser 1 au début, puis reste sous 1.",
+      "why": {
+        "B": "Les trois chefs guident jusqu'au bout.",
+        "C": "C'est l'inverse de l'effet obtenu.",
+        "D": "La population ne change pas."
+      },
+      "ref": "Loups gris",
+      "source": "metaheuristiques"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-essaims-f001",
+      "kind": "formula",
+      "tier": "core",
+      "front": "ACO : probabilité de choisir la ville j ?",
+      "back": "τ^α × η^β, divisé par la somme des mêmes produits sur les villes possibles. η = 1/distance.",
+      "ref": "Colonie de fourmis",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-f002",
+      "kind": "formula",
+      "tier": "core",
+      "front": "ACO : mise à jour de la phéromone ?",
+      "back": "τ = (1 − ρ)τ + Σ Q/Lk. Évaporation, puis dépôt des fourmis passées par l'arc.",
+      "ref": "Colonie de fourmis",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-f003",
+      "kind": "formula",
+      "tier": "core",
+      "front": "PSO : vitesse et position ?",
+      "back": "v = w·v + c₁r₁(Pbest − x) + c₂r₂(Gbest − x), puis x = x + v. On borne ensuite x.",
+      "ref": "PSO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-f004",
+      "kind": "formula",
+      "tier": "core",
+      "front": "GWO : formules ?",
+      "back": "D = |C·Xchef − X|, Xk = Xchef − A·D, X′ = moyenne des trois. A = 2a·r₁ − a, C = 2r₂.",
+      "ref": "Loups gris",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-essaims-f005",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "GWO : |A| > 1 ou |A| < 1 ?",
+      "back": "|A| > 1 : le loup s'éloigne (exploration). |A| < 1 : il attaque (exploitation).",
+      "ref": "Loups gris",
+      "source": "metaheuristiques"
+    }
+  ]
+}

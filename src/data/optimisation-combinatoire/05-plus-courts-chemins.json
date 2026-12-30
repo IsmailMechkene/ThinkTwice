@@ -1,0 +1,374 @@
+{
+  "id": "chemins",
+  "title": "Plus courts chemins",
+  "order": 5,
+  "description": "Bellman, Dijkstra, Bellman-Ford et Floyd-Warshall : lequel choisir et comment remplir le tableau.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-chemins-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Un graphe a des circuits et des coûts négatifs, mais aucun circuit négatif. On part d'un seul sommet. Quel algorithme ?",
+      "choices": {
+        "A": "Bellman-Ford",
+        "B": "Dijkstra",
+        "C": "Bellman",
+        "D": "Kruskal"
+      },
+      "answer": "A",
+      "explanation": "Il accepte les coûts négatifs et les circuits.",
+      "why": {
+        "B": "Il exige des coûts positifs.",
+        "C": "Il exige un graphe sans circuit.",
+        "D": "Il construit un arbre couvrant minimal."
+      },
+      "ref": "Lequel choisir ?",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "On veut les plus courts chemins entre toutes les paires de sommets. Quel algorithme ?",
+      "choices": {
+        "A": "Bellman",
+        "B": "Prim",
+        "C": "Dijkstra",
+        "D": "Floyd-Warshall"
+      },
+      "answer": "D",
+      "explanation": "Il remplit la matrice D[i][j] pour toutes les paires, en O(n³).",
+      "why": {
+        "A": "Il part d'un seul sommet, sans circuit.",
+        "B": "Il cherche un arbre couvrant, pas des chemins.",
+        "C": "Il part d'un seul sommet."
+      },
+      "ref": "§5.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Le graphe est sans circuit et certains coûts sont négatifs. Quel algorithme suffit ?",
+      "choices": {
+        "A": "Prim, en ajoutant l'arête la moins chère",
+        "B": "Bellman, en calculant chaque sommet une seule fois",
+        "C": "Dijkstra, en fixant le sommet le plus proche",
+        "D": "Aucun, car les coûts négatifs sont interdits"
+      },
+      "answer": "B",
+      "explanation": "Sans circuit, chaque distance est définitive dès que les prédécesseurs sont calculés.",
+      "why": {
+        "A": "Prim construit un arbre couvrant.",
+        "C": "Un coût négatif peut améliorer un sommet déjà fixé.",
+        "D": "Ils sont permis tant qu'il n'y a pas de circuit négatif."
+      },
+      "ref": "Bellman",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dijkstra depuis A. Après avoir fixé A puis B, quel sommet fixe-t-on, et à quelle distance ?",
+      "code": "Routes à double sens :\nA-B 7    A-D 15   B-C 12   B-E 4   B-F 16\nE-D 2    E-F 14   D-C 5    C-F 3",
+      "choices": {
+        "A": "D, à 15",
+        "B": "E, à 11",
+        "C": "E, à 4",
+        "D": "C, à 19"
+      },
+      "answer": "B",
+      "explanation": "Distances : C = 19, D = 15, E = 7 + 4 = 11, F = 23. Le plus petit est E.",
+      "why": {
+        "A": "E vaut 11, donc il est plus proche.",
+        "C": "4 est la route B-E : il faut ajouter la distance de B.",
+        "D": "E et D sont plus proches."
+      },
+      "ref": "Dijkstra",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-005",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dijkstra : quelle est la longueur du plus court chemin de A à F ?",
+      "code": "Routes à double sens :\nA-B 7    A-D 15   B-C 12   B-E 4   B-F 16\nE-D 2    E-F 14   D-C 5    C-F 3",
+      "choices": {
+        "A": "25",
+        "B": "22",
+        "C": "23",
+        "D": "21"
+      },
+      "answer": "D",
+      "explanation": "A → B → E → D → C → F : 7 + 4 + 2 + 5 + 3 = 21.",
+      "why": {
+        "A": "C'est A → B → E → F.",
+        "B": "C'est A → B → C → F.",
+        "C": "C'est A → B → F, trouvé d'abord mais amélioré ensuite."
+      },
+      "ref": "Dijkstra",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans Dijkstra, F vaut 23. On fixe E (11), et la route E-F coûte 14. Que devient F ?",
+      "choices": {
+        "A": "Il reste à 23",
+        "B": "Il est fixé à 23",
+        "C": "Il passe à 25",
+        "D": "Il passe à 14"
+      },
+      "answer": "A",
+      "explanation": "11 + 14 = 25 > 23 : on ne change que si c'est plus petit.",
+      "why": {
+        "B": "On fixe seulement le sommet non fixé le plus proche.",
+        "C": "On ne remplace pas une distance par une plus grande.",
+        "D": "Il faut ajouter la distance de E."
+      },
+      "ref": "Dijkstra",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-007",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Pourquoi Dijkstra échoue-t-il avec des coûts négatifs ?",
+      "choices": {
+        "A": "Il tourne sans fin sur chaque arc négatif",
+        "B": "Il ne sait pas additionner des distances négatives",
+        "C": "Un sommet déjà fixé pourrait encore s'améliorer",
+        "D": "Il exige un graphe sans circuit"
+      },
+      "answer": "C",
+      "explanation": "Dijkstra ne revient jamais sur un sommet fixé.",
+      "why": {
+        "A": "Il fixe chaque sommet une seule fois, donc il se termine.",
+        "B": "L'addition ne pose aucun problème.",
+        "D": "C'est Bellman qui l'exige."
+      },
+      "ref": "Dijkstra",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Bellman : dans quel cas peut-on calculer la distance d'un sommet ?",
+      "choices": {
+        "A": "Quand il est le plus proche du départ",
+        "B": "Quand tous ses successeurs sont calculés",
+        "C": "Quand au moins un prédécesseur est calculé",
+        "D": "Quand tous ses prédécesseurs sont calculés"
+      },
+      "answer": "D",
+      "explanation": "d(j) est le minimum de d(i) + coût sur tous les prédécesseurs i.",
+      "why": {
+        "A": "C'est la règle de Dijkstra.",
+        "B": "On avance depuis le départ, pas depuis l'arrivée.",
+        "C": "Un autre prédécesseur pourrait donner mieux."
+      },
+      "ref": "Bellman",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-009",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Bellman depuis le sommet 1 (graphe de l'examen 2025-26). Que vaut la distance du sommet 8 ?",
+      "code": "Arcs :\n1->2 : 3    1->3 : -2\n2->4 : 4    2->5 : 1\n3->4 : 1    3->5 : 3\n4->6 : 2    4->7 : -1\n5->6 : -1   5->7 : 3\n6->8 : 2    7->8 : -4",
+      "choices": {
+        "A": "−2",
+        "B": "−6",
+        "C": "2",
+        "D": "−4"
+      },
+      "answer": "B",
+      "explanation": "1 → 3 → 4 → 7 → 8 : −2 + 1 − 1 − 4 = −6.",
+      "why": {
+        "A": "C'est la distance du sommet 7.",
+        "C": "C'est la distance par le sommet 6 : 0 + 2.",
+        "D": "C'est le dernier arc 7 → 8 seul."
+      },
+      "ref": "Bellman",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-010",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Bellman depuis le sommet 1. Que vaut la distance du sommet 6, et d'où vient-on ?",
+      "code": "Arcs :\n1->2 : 3    1->3 : -2\n2->4 : 4    2->5 : 1\n3->4 : 1    3->5 : 3\n4->6 : 2    4->7 : -1\n5->6 : -1   5->7 : 3\n6->8 : 2    7->8 : -4",
+      "choices": {
+        "A": "1, par le sommet 4",
+        "B": "2, par le sommet 5",
+        "C": "0, par le sommet 5",
+        "D": "0, par le sommet 4"
+      },
+      "answer": "C",
+      "explanation": "d(4) = −1 et d(5) = 1, donc min(−1 + 2 ; 1 − 1).",
+      "why": {
+        "A": "Par 4 on obtient bien 1, mais par 5 on obtient 0.",
+        "B": "Le coût de 5 → 6 est −1, pas +1.",
+        "D": "Par 4 on obtient −1 + 2 = 1."
+      },
+      "ref": "Bellman",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Bellman-Ford : quand peut-on s'arrêter avant la fin ?",
+      "choices": {
+        "A": "Quand deux lignes successives sont identiques",
+        "B": "Quand tous les sommets ont été atteints",
+        "C": "Quand une distance devient négative",
+        "D": "Quand le sommet d'arrivée a une distance finie"
+      },
+      "answer": "A",
+      "explanation": "Si rien n'a changé, plus rien ne changera.",
+      "why": {
+        "B": "Atteint ne veut pas dire optimal.",
+        "C": "Les distances négatives sont permises.",
+        "D": "Elle peut encore baisser aux itérations suivantes."
+      },
+      "ref": "Bellman-Ford",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un graphe a 7 sommets et pas de circuit négatif. Combien d'itérations de Bellman-Ford au maximum ?",
+      "choices": {
+        "A": "6",
+        "B": "8",
+        "C": "7",
+        "D": "49"
+      },
+      "answer": "A",
+      "explanation": "Au maximum n − 1 itérations.",
+      "why": {
+        "B": "La limite est n − 1, pas n + 1.",
+        "C": "Si ça baisse encore à l'itération n = 7, il y a un circuit négatif.",
+        "D": "n² n'est pas la limite du nombre d'itérations."
+      },
+      "ref": "Bellman-Ford",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Bellman-Ford : à l'itération n, une distance baisse encore. Que faut-il conclure ?",
+      "choices": {
+        "A": "Il faut continuer jusqu'à deux lignes identiques",
+        "B": "Le graphe n'a pas de circuit",
+        "C": "Il y a un circuit négatif, donc pas de solution",
+        "D": "La dernière ligne est la solution optimale"
+      },
+      "answer": "C",
+      "explanation": "On pourrait tourner dans ce circuit et baisser le coût sans fin.",
+      "why": {
+        "A": "Elles n'arriveront jamais avec un circuit négatif.",
+        "B": "C'est le contraire.",
+        "D": "Elle peut encore baisser."
+      },
+      "ref": "Bellman-Ford",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-014",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Floyd-Warshall, k = 1 : D[4][1] = 2, D[1][2] = 3 et D[4][2] = ∞. Que devient D[4][2] ?",
+      "choices": {
+        "A": "6",
+        "B": "5",
+        "C": "2",
+        "D": "∞"
+      },
+      "answer": "B",
+      "explanation": "min(∞ ; 2 + 3) = 5.",
+      "why": {
+        "A": "On additionne les deux distances, on ne les multiplie pas.",
+        "C": "Il faut ajouter D[1][2].",
+        "D": "Le détour par le sommet 1 donne un chemin."
+      },
+      "ref": "§5.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-015",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Floyd-Warshall : comment repère-t-on un circuit négatif ?",
+      "choices": {
+        "A": "Une ligne ne change pas à l'étape k",
+        "B": "Une case hors diagonale devient négative",
+        "C": "Une case reste à ∞ à la fin",
+        "D": "Une case de la diagonale devient négative"
+      },
+      "answer": "D",
+      "explanation": "Aller de i à i avec un coût négatif, c'est un circuit négatif.",
+      "why": {
+        "A": "La ligne k et la colonne k ne changent jamais à l'étape k.",
+        "B": "Un simple arc négatif peut le causer.",
+        "C": "Cela veut dire qu'aucun chemin n'existe."
+      },
+      "ref": "§5.1",
+      "source": "resume"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-chemins-f001",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Bellman, Dijkstra ou Bellman-Ford ?",
+      "back": "Sans circuit : Bellman. Circuits et coûts positifs : Dijkstra. Circuits et coûts négatifs : Bellman-Ford.",
+      "ref": "Lequel choisir ?",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-f002",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Formule de Floyd-Warshall ?",
+      "back": "D[i][j] = min(D[i][j], D[i][k] + D[k][j]) pour k = 1..n, en O(n³).",
+      "ref": "§5.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-f003",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Comment détecter un circuit négatif ?",
+      "back": "Bellman-Ford : ça baisse encore à l'itération n. Floyd : une case de la diagonale devient négative.",
+      "ref": "§5.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-f004",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Règle de Bellman ?",
+      "back": "d(j) = min(d(i) + coût de i vers j) sur tous les prédécesseurs i de j.",
+      "ref": "Bellman",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-chemins-f005",
+      "kind": "why",
+      "tier": "core",
+      "front": "Dans le tableau, que veut dire 19/B ? À quoi ça sert ?",
+      "back": "Distance 19 en venant de B. On remonte depuis l'arrivée pour lire le chemin.",
+      "ref": "§5.1",
+      "source": "resume"
+    }
+  ]
+}

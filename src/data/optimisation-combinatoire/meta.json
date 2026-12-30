@@ -1,0 +1,25 @@
+{
+  "name": "Optimisation combinatoire",
+  "description": "Simplexe, Branch & Bound, Little, méthode hongroise, graphes, flot, contraintes et métaheuristiques : tout le cours, avec des calculs à refaire.",
+  "icon": "🧭",
+  "color": "#be185d",
+  "language": "fr",
+  "contributors": [],
+  "sources": {
+    "resume": {
+      "label": "Résumé d'optimisation",
+      "file": "courses/optimisation combinatoire/Resume_Optimisation.pdf",
+      "author": ""
+    },
+    "metaheuristiques": {
+      "label": "Métaheuristiques (fiche et exercices)",
+      "file": "courses/optimisation combinatoire/Metaheuristiques (1).pdf",
+      "author": ""
+    },
+    "fiches-nadou": {
+      "label": "Fiches de Nadou, partie 1 (graphes, flot, contraintes)",
+      "file": "courses/optimisation combinatoire/optimisation nadou partie 1.pdf",
+      "author": "Nadou"
+    }
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "id": "entiers",
+  "title": "Branch & Bound, Cut et Price",
+  "order": 3,
+  "description": "Relaxation, bornes, sac à dos, coupes de Gomory et génération de colonnes.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-entiers-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Que fait la relaxation au début du Branch & Bound ?",
+      "choices": {
+        "A": "Elle supprime les contraintes en ≤",
+        "B": "Elle arrondit la solution à l'entier le plus proche",
+        "C": "Elle remplace le max par un min",
+        "D": "Elle oublie la contrainte « entier »"
+      },
+      "answer": "D",
+      "explanation": "On résout le problème avec des variables réelles, puis on branche si besoin.",
+      "why": {
+        "A": "Les autres contraintes sont conservées.",
+        "B": "L'arrondi peut être infaisable ou non optimal.",
+        "C": "L'objectif reste le même."
+      },
+      "ref": "§3.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "La relaxation donne x = 2,67. Quels fils crée-t-on en branchant sur x ?",
+      "choices": {
+        "A": "x = 2 et x = 3",
+        "B": "x ≤ 2 et x ≥ 3",
+        "C": "x ≤ 3 et x ≥ 2",
+        "D": "x ≤ 2,67 et x ≥ 2,67"
+      },
+      "answer": "B",
+      "explanation": "On exclut tout l'intervalle entre 2 et 3, qui ne contient aucun entier.",
+      "why": {
+        "A": "On perdrait les autres valeurs entières possibles.",
+        "C": "Les deux fils contiendraient encore 2,67.",
+        "D": "La solution fractionnaire ne serait pas éliminée."
+      },
+      "ref": "§3.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "La relaxation donne x₁ = 2,33 et x₂ = 2,67. Selon la règle du cours, sur quelle variable brancher ?",
+      "choices": {
+        "A": "x₂, car sa valeur est la plus grande",
+        "B": "x₁, car sa partie décimale est la plus petite",
+        "C": "x₂, car sa partie décimale est la plus grande",
+        "D": "x₁, car c'est la première dans l'ordre"
+      },
+      "answer": "C",
+      "explanation": "0,67 > 0,33.",
+      "why": {
+        "A": "C'est la partie décimale qui compte, pas la valeur.",
+        "B": "La règle prend la plus grande partie décimale.",
+        "D": "L'ordre des variables n'est pas le critère."
+      },
+      "ref": "§3.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "En maximisation, une solution entière donne LB = 27. Un autre nœud a une relaxation Z = 26,75. Que faire ?",
+      "choices": {
+        "A": "Couper ce nœud",
+        "B": "Brancher sur ce nœud",
+        "C": "Remplacer LB par 26,75",
+        "D": "Arrondir 26,75 à 27 et le garder"
+      },
+      "answer": "A",
+      "explanation": "Un fils n'est jamais meilleur que son père : rien sous ce nœud ne dépassera 26,75, donc 27 tient.",
+      "why": {
+        "B": "Ses fils auront Z ≤ 26,75 < 27 : c'est inutile.",
+        "C": "LB vient d'une solution entière et ne diminue pas.",
+        "D": "Une borne ne s'arrondit pas vers le haut ici."
+      },
+      "ref": "§3.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Laquelle de ces situations ne permet PAS de couper une branche (maximisation) ?",
+      "choices": {
+        "A": "Sa solution est entière",
+        "B": "Sa valeur Z est inférieure à LB",
+        "C": "Son problème est infaisable",
+        "D": "Sa solution est fractionnaire avec Z > LB"
+      },
+      "answer": "D",
+      "explanation": "Elle peut encore cacher une meilleure solution entière : il faut brancher.",
+      "why": {
+        "A": "Le nœud est terminé, on met à jour LB si besoin.",
+        "B": "Elle ne peut plus gagner.",
+        "C": "Une branche sans solution est coupée."
+      },
+      "ref": "§3.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-006",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "max 5x₁ + 6x₂ avec x₁ + x₂ ≤ 5, 4x₁ + 7x₂ ≤ 28, x entiers. Quelle est la solution optimale ?",
+      "choices": {
+        "A": "(5 ; 0), Z = 25",
+        "B": "(2 ; 3), Z = 28",
+        "C": "(1 ; 3), Z = 23",
+        "D": "(3 ; 2), Z = 27"
+      },
+      "answer": "D",
+      "explanation": "3 + 2 = 5 et 12 + 14 = 26 ≤ 28 : faisable, et la relaxation plafonne à 27,67.",
+      "why": {
+        "A": "Faisable, mais 25 < 27.",
+        "B": "8 + 21 = 29 > 28 : infaisable.",
+        "C": "Faisable, mais 23 < 27."
+      },
+      "ref": "§3.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-007",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Pour le sac à dos, dans quel ordre examine-t-on les objets ?",
+      "choices": {
+        "A": "Par rapport valeur/poids décroissant",
+        "B": "Par valeur décroissante",
+        "C": "Par poids croissant",
+        "D": "Par rapport poids/valeur décroissant"
+      },
+      "answer": "A",
+      "explanation": "On commence par les objets qui rapportent le plus par unité de poids.",
+      "why": {
+        "B": "Un objet cher mais très lourd passerait trop tôt.",
+        "C": "Un objet léger peut n'avoir presque aucune valeur.",
+        "D": "Ce serait commencer par les moins intéressants."
+      },
+      "ref": "§3.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Sac à dos, W = 10. On a pris un objet (valeur 40, poids 4). Le prochain objet a une valeur 42 et un poids 7. Que vaut la borne UB ?",
+      "choices": {
+        "A": "100",
+        "B": "76",
+        "C": "40",
+        "D": "82"
+      },
+      "answer": "B",
+      "explanation": "UB = 40 + (10 − 4) × 42/7 = 40 + 36 = 76.",
+      "why": {
+        "A": "On a multiplié par W = 10 au lieu de la place restante 6.",
+        "C": "La borne compte aussi la place restante.",
+        "D": "C'est 40 + 42 : l'objet entier ne rentre pas."
+      },
+      "ref": "§3.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Branch & Bound du sac à dos : pourquoi la borne UB est-elle optimiste ?",
+      "choices": {
+        "A": "Elle prend le plus mauvais rapport restant",
+        "B": "Elle ignore la capacité du sac",
+        "C": "Elle fait comme si on pouvait couper le prochain objet",
+        "D": "Elle suppose que tous les objets sont pris"
+      },
+      "answer": "C",
+      "explanation": "On remplit toute la place restante au meilleur rapport, ce qui n'est pas toujours possible.",
+      "why": {
+        "A": "Elle prend le meilleur rapport restant.",
+        "B": "Elle utilise la place restante W − w.",
+        "D": "Elle ne compte qu'une fraction du prochain objet."
+      },
+      "ref": "§3.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-010",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Sac à dos W = 10, valeurs (40, 42, 25, 12), poids (4, 7, 5, 3). Quel est l'optimum ?",
+      "choices": {
+        "A": "Objets {1, 2}, valeur 82",
+        "B": "Objets {2, 4}, valeur 54",
+        "C": "Objets {1, 3}, valeur 65",
+        "D": "Objets {1, 3, 4}, valeur 77"
+      },
+      "answer": "C",
+      "explanation": "Poids 4 + 5 = 9 ≤ 10, et aucune autre combinaison faisable ne fait mieux.",
+      "why": {
+        "A": "Poids 4 + 7 = 11 > 10.",
+        "B": "Poids 10, faisable, mais 54 < 65.",
+        "D": "Poids 4 + 5 + 3 = 12 > 10."
+      },
+      "ref": "§3.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-011",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Dans le Least Cost B&B du sac à dos, quand coupe-t-on un nœud ?",
+      "choices": {
+        "A": "Quand C > meilleur UB",
+        "B": "Quand C est négatif",
+        "C": "Quand C est le plus petit de l'arbre",
+        "D": "Quand C < meilleur UB"
+      },
+      "answer": "A",
+      "explanation": "Tout est écrit avec des signes moins : on cherche le plus petit, donc un C trop grand est éliminé.",
+      "why": {
+        "B": "C est toujours négatif ici, à cause des signes moins.",
+        "C": "C'est au contraire le prochain nœud à développer.",
+        "D": "Un petit C est prometteur : c'est lui qu'on développe."
+      },
+      "ref": "§3.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-012",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelle est la propriété d'une bonne coupe en Branch & Cut ?",
+      "choices": {
+        "A": "Elle garde la solution fractionnaire mais change l'objectif",
+        "B": "Elle élimine toutes les solutions fractionnaires d'un coup",
+        "C": "Elle supprime des variables pour accélérer le calcul",
+        "D": "Elle élimine la solution fractionnaire sans perdre de solution entière"
+      },
+      "answer": "D",
+      "explanation": "On ajoute une contrainte qui resserre la relaxation.",
+      "why": {
+        "A": "L'objectif ne change pas.",
+        "B": "S'il reste des fractions, on recommence ou on branche.",
+        "C": "Une coupe ajoute une contrainte."
+      },
+      "ref": "§3.3",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pour une coupe de Gomory, quelle est la partie fractionnaire de −1/3 ?",
+      "choices": {
+        "A": "−1/3",
+        "B": "2/3",
+        "C": "1/3",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "−1/3 = −1 + 2/3, et la partie fractionnaire est toujours entre 0 et 1.",
+      "why": {
+        "A": "Elle doit être positive ou nulle.",
+        "C": "On ne prend pas la valeur absolue : ⌊−1/3⌋ = −1.",
+        "D": "−1/3 n'est pas entier."
+      },
+      "ref": "§3.3",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Une ligne du simplexe est x₁ + (7/3)e₁ − (1/3)e₂ = 7/3. Quelle coupe de Gomory donne-t-elle ?",
+      "choices": {
+        "A": "(1/3)e₁ + (2/3)e₂ ≤ 1/3",
+        "B": "(1/3)e₁ + (2/3)e₂ ≥ 1/3",
+        "C": "(7/3)e₁ + (1/3)e₂ ≥ 7/3",
+        "D": "(1/3)e₁ + (1/3)e₂ ≥ 1/3"
+      },
+      "answer": "B",
+      "explanation": "Parties fractionnaires : 7/3 → 1/3, −1/3 → 2/3, second membre 7/3 → 1/3.",
+      "why": {
+        "A": "La coupe est en ≥.",
+        "C": "Il faut les parties fractionnaires, pas les coefficients.",
+        "D": "La partie fractionnaire de −1/3 est 2/3."
+      },
+      "ref": "§3.3",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-015",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "En Branch & Price (min), les prix duaux sont y_A = 0,4 et y_B = 0,3. Un patron coûte 1 et contient 2A + 1B. Faut-il l'ajouter ?",
+      "choices": {
+        "A": "Non, car son coût réduit est négatif",
+        "B": "Non, son coût réduit vaut 0,1",
+        "C": "Oui, son coût réduit vaut 0,3",
+        "D": "Oui, son coût réduit vaut −0,1"
+      },
+      "answer": "D",
+      "explanation": "c̄ = 1 − (2×0,4 + 0,3) = −0,1 < 0 : il améliore la solution.",
+      "why": {
+        "A": "En minimisation, négatif veut dire intéressant.",
+        "B": "Le calcul est 1 − 1,1 = −0,1.",
+        "C": "On n'a compté qu'un seul A, et un coût réduit positif ne s'ajoute pas."
+      },
+      "ref": "§3.4",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-016",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "En Branch & Price, plus aucun coût réduit n'est négatif, mais la solution est fractionnaire. Que fait-on ?",
+      "choices": {
+        "A": "On branche",
+        "B": "On s'arrête, la solution est optimale",
+        "C": "On ajoute la variable au plus petit coût réduit",
+        "D": "On arrondit chaque variable vers le bas"
+      },
+      "answer": "A",
+      "explanation": "La relaxation est optimale : il ne reste qu'à forcer l'intégralité.",
+      "why": {
+        "B": "Elle ne respecte pas encore l'intégralité.",
+        "C": "Avec c̄ ≥ 0, elle n'améliore rien.",
+        "D": "La demande pourrait ne plus être satisfaite."
+      },
+      "ref": "§3.4",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-017",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelle association est juste ?",
+      "choices": {
+        "A": "Cut et Price ajoutent tous les deux des contraintes",
+        "B": "Cut supprime des variables, Price supprime des contraintes",
+        "C": "Cut ajoute des contraintes, Price ajoute des variables",
+        "D": "Cut ajoute des variables, Price ajoute des contraintes"
+      },
+      "answer": "C",
+      "explanation": "Branch & Cut resserre avec des coupes, Branch & Price génère des colonnes.",
+      "why": {
+        "A": "Price ajoute les variables au coût réduit négatif.",
+        "B": "Les deux méthodes ajoutent, elles ne suppriment pas.",
+        "D": "C'est l'inverse."
+      },
+      "ref": "§3.3 et §3.4",
+      "source": "resume"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-entiers-f001",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Branch & Bound : quand couper une branche (max) ?",
+      "back": "Solution entière, problème infaisable, ou Z ≤ LB.",
+      "ref": "§3.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-f002",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Borne du sac à dos ?",
+      "back": "UB = valeur actuelle + (W − w) × v/p du prochain objet.",
+      "ref": "§3.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-f003",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Coupe de Gomory ?",
+      "back": "Σ fⱼeⱼ ≥ f_b, avec f = a − ⌊a⌋, toujours entre 0 et 1. Exemple : −1/3 donne 2/3.",
+      "ref": "§3.3",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-f004",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Branch & Price : quand ajouter une variable (min) ?",
+      "back": "Quand son coût réduit c̄ = c − valeur duale est négatif.",
+      "ref": "§3.4",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-entiers-f005",
+      "kind": "why",
+      "tier": "core",
+      "front": "Pourquoi peut-on jeter un nœud moins bon que LB ?",
+      "back": "Un fils n'est jamais meilleur que son père (max : Z fils ≤ Z père).",
+      "ref": "§3.1",
+      "source": "resume"
+    }
+  ]
+}

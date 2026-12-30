@@ -1,0 +1,256 @@
+{
+  "id": "meta",
+  "title": "Métaheuristiques : les idées communes",
+  "order": 8,
+  "description": "Exploration, exploitation, convergence prématurée, complexité et comparaison honnête.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-meta-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelle est la différence entre une heuristique et une métaheuristique ?",
+      "choices": {
+        "A": "L'heuristique est approchée, la métaheuristique est exacte",
+        "B": "L'heuristique vise un problème précis, la métaheuristique est générale",
+        "C": "L'heuristique est générale, la métaheuristique vise un problème précis",
+        "D": "L'heuristique garantit l'optimum, la métaheuristique la vitesse"
+      },
+      "answer": "B",
+      "explanation": "Aucune des deux ne garantit l'optimum.",
+      "why": {
+        "A": "Une métaheuristique est approchée elle aussi.",
+        "C": "C'est l'inverse.",
+        "D": "L'heuristique ne garantit pas l'optimum."
+      },
+      "ref": "Définition",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Une recherche se concentre autour de la meilleure solution actuelle. Que fait-elle ?",
+      "choices": {
+        "A": "De la diversification",
+        "B": "De la relaxation",
+        "C": "De l'exploitation",
+        "D": "De l'exploration"
+      },
+      "answer": "C",
+      "explanation": "Exploiter, c'est descendre dans le creux où l'on est.",
+      "why": {
+        "A": "C'est un autre nom de l'exploration.",
+        "B": "C'est une étape du Branch & Bound.",
+        "D": "Explorer, c'est sauter vers un autre creux."
+      },
+      "ref": "Explorer ou exploiter",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-003",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Comment doser exploration et exploitation au cours du temps ?",
+      "choices": {
+        "A": "Explorer au début, exploiter à la fin",
+        "B": "Explorer du début à la fin",
+        "C": "Exploiter au début, explorer à la fin",
+        "D": "Garder toujours autant des deux"
+      },
+      "answer": "A",
+      "explanation": "Le poids α de l'exploration est grand au début, petit à la fin.",
+      "why": {
+        "B": "Sans exploitation, on ne converge pas.",
+        "C": "On risquerait d'être bloqué trop tôt.",
+        "D": "Le cours fait baisser α pendant la recherche."
+      },
+      "ref": "Le dosage",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Très vite, tous les individus d'une population se ressemblent et le score ne bouge plus. Quel est le problème ?",
+      "choices": {
+        "A": "Trop d'exploration",
+        "B": "Un nombre d'itérations trop petit",
+        "C": "Une fonction unimodale",
+        "D": "La convergence prématurée"
+      },
+      "answer": "D",
+      "explanation": "Trop d'exploitation trop tôt : on est bloqué dans un optimum local.",
+      "why": {
+        "A": "La population resterait dispersée.",
+        "B": "Continuer ne suffit pas si la diversité a disparu.",
+        "C": "Avec un seul optimum, il n'y a pas de piège local."
+      },
+      "ref": "Explorer ou exploiter",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel type de fonction choisir pour tester la capacité d'exploration d'un algorithme ?",
+      "choices": {
+        "A": "Linéaire à une variable",
+        "B": "Déterministe à un seul optimum",
+        "C": "Unimodale",
+        "D": "Multimodale"
+      },
+      "answer": "D",
+      "explanation": "Elle a plusieurs optimums locaux dont il faut savoir sortir.",
+      "why": {
+        "A": "Elle n'a pas de pièges locaux à éviter.",
+        "B": "Un seul optimum ne teste pas l'exploration.",
+        "C": "Un seul optimum : elle teste l'exploitation."
+      },
+      "ref": "Le vocabulaire commun",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-006",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Initialisation : les bornes sont [5 ; 10] et rand = 0,4. Que vaut x ?",
+      "choices": {
+        "A": "7",
+        "B": "2",
+        "C": "4",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": "x = LB + rand × (UB − LB) = 5 + 0,4 × 5.",
+      "why": {
+        "B": "C'est 0,4 × 5, sans ajouter LB.",
+        "C": "C'est 0,4 × 10 : on a oublié la borne basse.",
+        "D": "C'est 5 + 0,4 × 10 : il faut UB − LB."
+      },
+      "ref": "Les 4 étapes",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "On double la population N et on divise par deux le nombre d'itérations T. Que devient O(T × N × D) ?",
+      "choices": {
+        "A": "Elle double",
+        "B": "Elle ne change pas",
+        "C": "Elle est divisée par deux",
+        "D": "Elle est multipliée par quatre"
+      },
+      "answer": "B",
+      "explanation": "2N × T/2 = N × T.",
+      "why": {
+        "A": "La baisse de T compense la hausse de N.",
+        "C": "La hausse de N compense la baisse de T.",
+        "D": "Un facteur 2 est annulé par un facteur 1/2."
+      },
+      "ref": "Complexité",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-008",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "T = 100 et N = 30 pour deux algorithmes. A évalue chaque individu deux fois par itération, B une fois. Pourquoi la comparaison est-elle injuste ?",
+      "choices": {
+        "A": "A et B n'ont pas la même population",
+        "B": "A et B n'ont pas le même nombre d'itérations",
+        "C": "A fait 6000 évaluations et B 3000",
+        "D": "A fait 3000 évaluations et B 6000"
+      },
+      "answer": "C",
+      "explanation": "Il faut le même nombre d'évaluations de f, pas d'itérations.",
+      "why": {
+        "A": "N = 30 pour les deux.",
+        "B": "T = 100 pour les deux.",
+        "D": "C'est A qui évalue deux fois."
+      },
+      "ref": "Comparer deux algorithmes",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi lancer chaque algorithme environ 30 fois avant de comparer ?",
+      "choices": {
+        "A": "Parce que la fonction objectif change à chaque fois",
+        "B": "Parce que la population grandit à chaque exécution",
+        "C": "Parce que le hasard change le résultat à chaque exécution",
+        "D": "Parce que l'optimum est garanti après 30 exécutions"
+      },
+      "answer": "C",
+      "explanation": "On compare moyenne et écart-type, avec un test de Wilcoxon.",
+      "why": {
+        "A": "La note d'une solution est déterministe.",
+        "B": "Chaque exécution est indépendante.",
+        "D": "Rien ne garantit l'optimum."
+      },
+      "ref": "Comparer deux algorithmes",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel algorithme garde les mêmes solutions et les déplace, au lieu d'en créer et d'en éliminer ?",
+      "choices": {
+        "A": "PSO",
+        "B": "Algorithme génétique",
+        "C": "Recuit simulé",
+        "D": "Hill Climbing"
+      },
+      "answer": "A",
+      "explanation": "C'est la famille des essaims.",
+      "why": {
+        "B": "Il crée des enfants et élimine des individus.",
+        "C": "Il n'a qu'une seule solution, pas un groupe.",
+        "D": "C'est une méthode à solution unique."
+      },
+      "ref": "Les trois familles",
+      "source": "metaheuristiques"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-meta-f001",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Exploration ou exploitation ?",
+      "back": "Exploration : chercher loin, sauter vers un autre creux. Exploitation : chercher près de la solution actuelle.",
+      "ref": "Explorer ou exploiter",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-f002",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Convergence prématurée ?",
+      "back": "La population devient trop semblable trop tôt : on reste bloqué dans un optimum local.",
+      "ref": "§7",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-f003",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Initialiser x entre LB et UB ?",
+      "back": "x = LB + rand × (UB − LB), avec rand entre 0 et 1.",
+      "ref": "Les 4 étapes",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-meta-f004",
+      "kind": "why",
+      "tier": "core",
+      "front": "Comment comparer deux métaheuristiques honnêtement ?",
+      "back": "Même nombre d'évaluations de f, même population de départ, environ 30 exécutions, moyenne, écart-type et test de Wilcoxon.",
+      "ref": "Comparer deux algorithmes",
+      "source": "metaheuristiques"
+    }
+  ]
+}

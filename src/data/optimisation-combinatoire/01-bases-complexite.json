@@ -1,0 +1,235 @@
+{
+  "id": "bases",
+  "title": "Vocabulaire et complexité",
+  "order": 1,
+  "description": "Modéliser, méthodes exactes ou approchées, classes P et NP, ordres de grandeur, et quel algorithme pour quel problème.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-bases-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Une entreprise veut une solution dont l'optimalité est garantie, même si le calcul est long. Quelle méthode convient ?",
+      "choices": {
+        "A": "Le recuit simulé",
+        "B": "L'algorithme génétique",
+        "C": "La recherche tabou",
+        "D": "Le Branch & Bound"
+      },
+      "answer": "D",
+      "explanation": "C'est une méthode exacte : l'optimum est garanti, mais le calcul peut être très lent.",
+      "why": {
+        "A": "C'est une métaheuristique : aucune garantie d'optimum.",
+        "B": "C'est une méthode approchée à population.",
+        "C": "C'est une métaheuristique à solution unique, sans garantie."
+      },
+      "ref": "§1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans un modèle, on doit choisir le nombre entier de camions à envoyer sur chaque route. De quel type d'optimisation s'agit-il ?",
+      "choices": {
+        "A": "Combinatoire, car les variables sont entières",
+        "B": "Continue, car les contraintes sont linéaires",
+        "C": "Combinatoire, car il y a plusieurs routes",
+        "D": "Continue, car l'objectif est un coût"
+      },
+      "answer": "A",
+      "explanation": "Variables entières ou discrètes : optimisation combinatoire.",
+      "why": {
+        "B": "Des contraintes linéaires existent aussi avec des variables entières.",
+        "C": "Le nombre de choix ne suffit pas : ce sont les variables entières qui comptent.",
+        "D": "C'est le type des variables qui compte, pas l'objectif."
+      },
+      "ref": "§1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-003",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel est l'ordre de grandeur d'un algorithme qui fait 5n² + 100n + 3000 opérations ?",
+      "choices": {
+        "A": "O(n² log n)",
+        "B": "O(n)",
+        "C": "O(n²)",
+        "D": "O(n³)"
+      },
+      "answer": "C",
+      "explanation": "On garde seulement le terme qui grandit le plus vite, sans son coefficient.",
+      "why": {
+        "A": "Les termes s'ajoutent, ils ne se multiplient pas.",
+        "B": "Le terme en n² finit par dépasser 100n.",
+        "D": "Aucun terme ne grandit aussi vite que n³."
+      },
+      "ref": "§1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel classement va du plus rapide au plus lent quand n est grand ?",
+      "choices": {
+        "A": "O(n²), O(n log n), O(2ⁿ), O(n!)",
+        "B": "O(n log n), O(n²), O(n!), O(2ⁿ)",
+        "C": "O(n log n), O(2ⁿ), O(n²), O(n!)",
+        "D": "O(n log n), O(n²), O(2ⁿ), O(n!)"
+      },
+      "answer": "D",
+      "explanation": "n log n < n² < 2ⁿ < n!.",
+      "why": {
+        "A": "n log n grandit moins vite que n².",
+        "B": "La factorielle dépasse l'exponentielle 2ⁿ.",
+        "C": "Une exponentielle dépasse tout polynôme."
+      },
+      "ref": "§1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "On sait vérifier en temps polynomial une solution proposée d'un problème. Que peut-on en conclure ?",
+      "choices": {
+        "A": "Le problème est NP-complet",
+        "B": "Le problème est dans NP",
+        "C": "Le problème est NP-difficile",
+        "D": "Le problème est dans P"
+      },
+      "answer": "B",
+      "explanation": "C'est la définition de NP : vérifier vite, sans forcément savoir résoudre vite.",
+      "why": {
+        "A": "Il faudrait aussi que tout problème NP s'y ramène.",
+        "C": "Il faudrait qu'il soit au moins aussi dur que tout NP.",
+        "D": "P demande de résoudre en temps polynomial, pas seulement de vérifier."
+      },
+      "ref": "§1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-006",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel problème du cours se résout en temps polynomial ?",
+      "choices": {
+        "A": "N'importe quel problème NP-difficile",
+        "B": "Le voyageur de commerce",
+        "C": "L'affectation",
+        "D": "Le sac à dos"
+      },
+      "answer": "C",
+      "explanation": "L'affectation est dans P, comme le plus court chemin.",
+      "why": {
+        "A": "NP-difficile veut dire au moins aussi dur que tout NP.",
+        "B": "Il est cité comme NP-difficile.",
+        "D": "Il est cité comme NP-difficile."
+      },
+      "ref": "§1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-007",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quelle est la différence entre NP-complet et NP-difficile ?",
+      "choices": {
+        "A": "NP-complet exige en plus d'être dans NP",
+        "B": "NP-difficile exige en plus d'être dans NP",
+        "C": "NP-complet se résout en temps polynomial",
+        "D": "NP-difficile est plus facile que tout problème NP"
+      },
+      "answer": "A",
+      "explanation": "Les deux sont au moins aussi durs que tout NP, mais un NP-complet appartient à NP.",
+      "why": {
+        "B": "C'est l'inverse.",
+        "C": "Ce serait la classe P.",
+        "D": "Il est au moins aussi dur que tout NP."
+      },
+      "ref": "§1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-008",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "On veut placer des examens dans un minimum de créneaux, sans conflit pour les étudiants. Quel outil choisir ?",
+      "choices": {
+        "A": "La coloration de graphe",
+        "B": "Le flot maximum",
+        "C": "La méthode hongroise",
+        "D": "L'arbre couvrant minimal"
+      },
+      "answer": "A",
+      "explanation": "Deux examens en conflit sont voisins, et une couleur est un créneau.",
+      "why": {
+        "B": "Il cherche le débit maximal entre s et t.",
+        "C": "Elle affecte une tâche à chaque ouvrier.",
+        "D": "Il relie tous les sommets au moindre coût."
+      },
+      "ref": "§12.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une découpe industrielle a un nombre énorme de variables, une par patron de découpe. Quelle méthode est prévue pour ce cas ?",
+      "choices": {
+        "A": "Algorithme de Little",
+        "B": "Branch & Cut",
+        "C": "Branch & Price",
+        "D": "Méthode hongroise"
+      },
+      "answer": "C",
+      "explanation": "On part de quelques variables et on ajoute seulement celles qui améliorent le résultat.",
+      "why": {
+        "A": "Il résout le voyageur de commerce.",
+        "B": "Il ajoute des contraintes, pas des variables.",
+        "D": "Elle résout l'affectation."
+      },
+      "ref": "§12.1",
+      "source": "resume"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-bases-f001",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Méthode exacte ou approchée ?",
+      "back": "Exacte : optimum garanti, parfois très lent. Approchée : bonne solution, vite, sans garantie.",
+      "ref": "§1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-f002",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "P, NP, NP-complet, NP-difficile ?",
+      "back": "P : résolu en temps polynomial. NP : vérifié en temps polynomial. NP-complet : dans NP, et tout NP s'y ramène. NP-difficile : au moins aussi dur que tout NP.",
+      "ref": "§1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-f003",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Ordre des complexités, du plus rapide au plus lent ?",
+      "back": "O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!).",
+      "ref": "§1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-bases-f004",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Que faut-il choisir pour modéliser un problème ?",
+      "back": "Les variables, l'objectif (max ou min) et les contraintes.",
+      "ref": "§1",
+      "source": "resume"
+    }
+  ]
+}

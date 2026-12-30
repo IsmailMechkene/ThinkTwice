@@ -1,0 +1,319 @@
+{
+  "id": "solution-unique",
+  "title": "Hill Climbing, recuit, tabou et 2-opt",
+  "order": 9,
+  "description": "Améliorer une seule solution et sortir des optimums locaux.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-solution-unique-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel est le principal défaut du Hill Climbing ?",
+      "choices": {
+        "A": "Il reste bloqué au premier optimum local",
+        "B": "Il accepte trop de solutions pires",
+        "C": "Il a besoin d'une grande population",
+        "D": "Il oublie la meilleure solution trouvée"
+      },
+      "answer": "A",
+      "explanation": "Il n'accepte que des voisins meilleurs, donc il n'explore pas.",
+      "why": {
+        "B": "Il n'en accepte aucune.",
+        "C": "Il travaille avec une seule solution.",
+        "D": "Sa solution ne fait que s'améliorer."
+      },
+      "ref": "Une seule solution",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Recuit simulé, on minimise. Solution actuelle 30, voisin 34, T = 2. Quelle est la probabilité d'accepter ?",
+      "choices": {
+        "A": "1",
+        "B": "0,14",
+        "C": "0",
+        "D": "0,61"
+      },
+      "answer": "B",
+      "explanation": "Δ = 4, donc P = e^(−4/2) = e^(−2) ≈ 0,14.",
+      "why": {
+        "A": "Le voisin est pire, il n'est pas accepté d'office.",
+        "C": "Le recuit accepte parfois une solution pire.",
+        "D": "C'est pour Δ = 1 : e^(−1/2)."
+      },
+      "ref": "Recuit simulé",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Recuit simulé, on minimise. Solution actuelle 30, voisin 24, T = 2. Que se passe-t-il ?",
+      "choices": {
+        "A": "Il est refusé car l'écart est trop grand",
+        "B": "Il est accepté avec la probabilité 0,05",
+        "C": "Le voisin est toujours accepté",
+        "D": "Il est accepté avec la probabilité 0,61"
+      },
+      "answer": "C",
+      "explanation": "24 < 30 : une solution meilleure est acceptée d'office.",
+      "why": {
+        "A": "Un grand gain est une bonne nouvelle.",
+        "B": "Ce serait le cas en maximisation, avec Δ = 6.",
+        "D": "Ce serait un voisin pire de 1."
+      },
+      "ref": "Recuit simulé",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-004",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Recuit simulé, cette fois on maximise. Solution actuelle 30, voisin 31, T = 2. Quelle est la probabilité d'accepter ?",
+      "choices": {
+        "A": "0,61",
+        "B": "0,14",
+        "C": "1",
+        "D": "0,05"
+      },
+      "answer": "C",
+      "explanation": "En maximisation, 31 est meilleur que 30 : accepté d'office.",
+      "why": {
+        "A": "C'est la réponse en minimisation.",
+        "B": "C'est le cas d'un écart défavorable de 4.",
+        "D": "C'est le cas du voisin 24 en maximisation."
+      },
+      "ref": "Recuit simulé",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Actuelle = 20, voisin = 22, on minimise. On passe de T = 4 à T = 1. Que devient la probabilité d'accepter ?",
+      "choices": {
+        "A": "Elle baisse de 0,61 à 0,14",
+        "B": "Elle reste à 0,61",
+        "C": "Elle baisse de 1 à 0",
+        "D": "Elle monte de 0,14 à 0,61"
+      },
+      "answer": "A",
+      "explanation": "e^(−2/4) = 0,61 puis e^(−2/1) = 0,14 : on accepte moins le pire.",
+      "why": {
+        "B": "P dépend de T.",
+        "C": "T = 4 ne donne pas 1, et T = 1 ne donne pas 0.",
+        "D": "Baisser T rend plus sévère, pas plus tolérant."
+      },
+      "ref": "Exercice 6",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-006",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quand la température du recuit tend vers 0, à quoi ressemble l'algorithme ?",
+      "choices": {
+        "A": "À un algorithme génétique",
+        "B": "À une recherche au hasard",
+        "C": "À une recherche tabou",
+        "D": "À une simple descente"
+      },
+      "answer": "D",
+      "explanation": "Il n'accepte presque plus de solution pire : c'est de l'exploitation.",
+      "why": {
+        "A": "Il n'y a toujours qu'une solution.",
+        "B": "C'est le cas quand T est très grande.",
+        "C": "Le recuit n'a pas de liste d'interdits."
+      },
+      "ref": "§8",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Recherche tabou : tous les voisins non interdits sont moins bons que la solution actuelle. Que fait-on ?",
+      "choices": {
+        "A": "On s'arrête, c'est un optimum",
+        "B": "On prend le meilleur d'entre eux",
+        "C": "On en prend un avec la probabilité e^(−Δ/T)",
+        "D": "On vide la liste taboue"
+      },
+      "answer": "B",
+      "explanation": "Le tabou accepte de dégrader, et la liste empêche de revenir en arrière.",
+      "why": {
+        "A": "C'est le comportement du Hill Climbing.",
+        "C": "C'est la règle du recuit simulé.",
+        "D": "On pourrait revenir aussitôt en arrière."
+      },
+      "ref": "§8",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une recherche tabou repasse sans cesse par les mêmes solutions. Que faut-il changer ?",
+      "choices": {
+        "A": "Baisser la température",
+        "B": "Allonger la liste taboue",
+        "C": "Refuser tout voisin moins bon",
+        "D": "Raccourcir la liste taboue"
+      },
+      "answer": "B",
+      "explanation": "Une liste trop courte fait tourner en rond.",
+      "why": {
+        "A": "C'est un réglage du recuit.",
+        "C": "On serait bloqué au premier optimum local.",
+        "D": "On oublierait encore plus vite les solutions visitées."
+      },
+      "ref": "§8",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-009",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Recuit ou tabou : qu'est-ce qui les distingue ?",
+      "choices": {
+        "A": "Le recuit refuse le pire, le tabou l'accepte",
+        "B": "Le recuit utilise une mémoire, le tabou le hasard",
+        "C": "Le recuit a une population, le tabou une solution",
+        "D": "Le recuit utilise le hasard, le tabou une mémoire"
+      },
+      "answer": "D",
+      "explanation": "Le tabou garde une liste des dernières solutions.",
+      "why": {
+        "A": "Les deux peuvent accepter une solution pire.",
+        "B": "C'est l'inverse.",
+        "C": "Les deux n'ont qu'une solution."
+      },
+      "ref": "Recuit ou tabou ?",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Une tournée coûte 124. Un 2-opt enlève deux routes de 20 et 20 et ajoute 15 et 18. Quel est le résultat ?",
+      "choices": {
+        "A": "Δ = −7, accepté, nouveau coût 117",
+        "B": "Δ = 7, refusé, le coût reste 124",
+        "C": "Δ = −7, accepté, nouveau coût 131",
+        "D": "Δ = −7, refusé, le coût reste 124"
+      },
+      "answer": "A",
+      "explanation": "Δ = (15 + 18) − (20 + 20) = −7 < 0.",
+      "why": {
+        "B": "Δ = routes ajoutées − routes enlevées, donc négatif.",
+        "C": "Un Δ négatif fait baisser le coût.",
+        "D": "Un Δ négatif est une amélioration."
+      },
+      "ref": "2-opt",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-011",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Tournée A D B C F E A. Un 2-opt remplace A-D et C-F par A-C et D-F. Quelle est la nouvelle tournée ?",
+      "choices": {
+        "A": "A D C B F E A",
+        "B": "A C B D E F A",
+        "C": "A C B D F E A",
+        "D": "A C D B F E A"
+      },
+      "answer": "C",
+      "explanation": "Le morceau D B C, entre les deux coupes, se retourne en C B D.",
+      "why": {
+        "A": "La route A-D devait disparaître.",
+        "B": "La fin F E ne change pas.",
+        "D": "Le morceau doit être retourné en entier."
+      },
+      "ref": "2-opt",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Combien de mouvements 2-opt faut-il tester pour une tournée de 8 villes ?",
+      "choices": {
+        "A": "12",
+        "B": "28",
+        "C": "40",
+        "D": "20"
+      },
+      "answer": "D",
+      "explanation": "n(n − 3)/2 = 8 × 5 / 2.",
+      "why": {
+        "A": "C'est 8 × 3 / 2.",
+        "B": "C'est 8 × 7 / 2, le nombre de paires de villes.",
+        "C": "On a oublié de diviser par 2."
+      },
+      "ref": "2-opt",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle est la différence entre first et best improvement ?",
+      "choices": {
+        "A": "First teste tous les mouvements, best s'arrête au premier",
+        "B": "First prend le premier Δ < 0, best prend le plus négatif",
+        "C": "First accepte Δ ≥ 0, best le refuse",
+        "D": "First donne l'optimum local, best l'optimum global"
+      },
+      "answer": "B",
+      "explanation": "First : étapes rapides mais nombreuses. Best : étapes lentes mais moins nombreuses.",
+      "why": {
+        "A": "C'est l'inverse.",
+        "C": "Les deux exigent Δ < 0.",
+        "D": "Aucun ne garantit l'optimum global."
+      },
+      "ref": "2-opt",
+      "source": "metaheuristiques"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-solution-unique-f001",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Recuit simulé : probabilité d'accepter un voisin pire ?",
+      "back": "P = e^(−Δ/T). En min, Δ = f(voisin) − f(actuelle). En max, on inverse le signe.",
+      "ref": "Recuit simulé",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-f002",
+      "kind": "why",
+      "tier": "core",
+      "front": "Liste taboue trop courte ou trop longue ?",
+      "back": "Trop courte : on tourne en rond. Trop longue : on interdit de bons mouvements.",
+      "ref": "Recherche tabou",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-f003",
+      "kind": "formula",
+      "tier": "core",
+      "front": "2-opt : Δ et nombre de mouvements ?",
+      "back": "Δ = routes ajoutées − routes enlevées, accepté si Δ < 0. Il y a n(n − 3)/2 mouvements.",
+      "ref": "2-opt",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-solution-unique-f004",
+      "kind": "why",
+      "tier": "core",
+      "front": "Pourquoi 2-opt est-il rapide à évaluer ?",
+      "back": "Δ se calcule en O(1) avec 4 routes, au lieu de refaire toute la somme en O(n).",
+      "ref": "§8",
+      "source": "resume"
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "id": "graphes",
+  "title": "Arbres, coloration, PERT et flot maximum",
+  "order": 6,
+  "description": "Kruskal, Prim, Welsh-Powell, chemin critique et Ford-Fulkerson.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-graphes-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Un réseau électrique relie 12 villes par un arbre couvrant minimal. Combien de lignes contient-il ?",
+      "choices": {
+        "A": "11",
+        "B": "12",
+        "C": "66",
+        "D": "10"
+      },
+      "answer": "A",
+      "explanation": "Un arbre sur n sommets a n − 1 arêtes.",
+      "why": {
+        "B": "Avec 12 arêtes pour 12 sommets, il y aurait un cycle.",
+        "C": "C'est le nombre de paires de villes, 12 × 11 / 2.",
+        "D": "Il manquerait une arête pour tout relier."
+      },
+      "ref": "§5.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel est le poids de l'arbre couvrant minimal de ce graphe ?",
+      "code": "Arêtes et poids :\nfc 1   ab 3   bc 4   ac 4\ned 5   af 7   cd 9",
+      "choices": {
+        "A": "26",
+        "B": "33",
+        "C": "22",
+        "D": "20"
+      },
+      "answer": "C",
+      "explanation": "Kruskal : fc 1, ab 3, bc 4, ed 5, cd 9. On rejette ac et af, qui ferment un cycle.",
+      "why": {
+        "A": "ac (4) en trop : il ferme le cycle a-b-c.",
+        "B": "C'est la somme de toutes les arêtes.",
+        "D": "C'est avec af (7) au lieu de cd (9) : cycle, et e, d restent isolés."
+      },
+      "ref": "§5.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Kruskal : l'arête suivante est la moins chère, mais ses deux extrémités sont déjà reliées. Que faire ?",
+      "choices": {
+        "A": "Arrêter, l'arbre est terminé",
+        "B": "La prendre, car elle est la moins chère",
+        "C": "La prendre et enlever la plus chère du cycle",
+        "D": "La rejeter, elle ferme un cycle"
+      },
+      "answer": "D",
+      "explanation": "On prend les arêtes par poids croissant, sauf celles qui ferment un cycle.",
+      "why": {
+        "A": "On s'arrête à n − 1 arêtes, pas au premier cycle.",
+        "B": "Un arbre n'a pas de cycle.",
+        "C": "Kruskal ne retire jamais une arête choisie."
+      },
+      "ref": "§5.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle est la différence entre Prim et Kruskal ?",
+      "choices": {
+        "A": "Prim trouve un arbre de poids plus petit",
+        "B": "Prim fait grandir un seul arbre depuis un sommet",
+        "C": "Prim trie toutes les arêtes au départ",
+        "D": "Prim accepte les cycles et Kruskal les refuse"
+      },
+      "answer": "B",
+      "explanation": "Kruskal trie toutes les arêtes et peut avancer par morceaux séparés.",
+      "why": {
+        "A": "Les deux donnent le même poids total.",
+        "C": "C'est Kruskal qui les trie.",
+        "D": "Aucun des deux n'accepte de cycle."
+      },
+      "ref": "§5.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-005",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans quel ordre Welsh-Powell traite-t-il les sommets ?",
+      "choices": {
+        "A": "Par distance au premier sommet",
+        "B": "Par poids d'arête croissant",
+        "C": "Par degré décroissant",
+        "D": "Par degré croissant"
+      },
+      "answer": "C",
+      "explanation": "Le degré est le nombre de voisins : les plus contraints passent d'abord.",
+      "why": {
+        "A": "Aucune distance n'intervient dans la coloration.",
+        "B": "C'est l'ordre de Kruskal.",
+        "D": "Les sommets les plus contraints passeraient en dernier."
+      },
+      "ref": "§5.3",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-006",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Welsh-Powell avec l'ordre A, D, B, C, E. Quelle coloration obtient-on ?",
+      "code": "Arêtes : A-B, A-C, A-D, B-C, D-E",
+      "choices": {
+        "A": "{A, E}, {D, B}, {C}",
+        "B": "{A, D}, {B, E}, {C}",
+        "C": "{A}, {D, B}, {C, E}",
+        "D": "{A, E}, {D}, {B, C}"
+      },
+      "answer": "A",
+      "explanation": "E n'est pas voisin de A. Ensuite D et B ne sont pas voisins. C est voisin de A et de B : couleur 3.",
+      "why": {
+        "B": "A et D sont voisins.",
+        "C": "E n'est pas voisin de A : il prend la couleur 1.",
+        "D": "B et C sont voisins."
+      },
+      "ref": "§5.3",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Welsh-Powell donne 4 couleurs sur un graphe. Que peut-on affirmer ?",
+      "choices": {
+        "A": "4 couleurs suffisent, mais moins est peut-être possible",
+        "B": "4 est le nombre minimal de couleurs",
+        "C": "Le graphe a exactement 4 sommets",
+        "D": "Il faut au moins 4 couleurs"
+      },
+      "answer": "A",
+      "explanation": "C'est une heuristique : dans l'exemple du cours, elle donne 4 alors que 3 suffisent.",
+      "why": {
+        "B": "L'heuristique ne le garantit pas.",
+        "C": "Plusieurs sommets peuvent partager une couleur.",
+        "D": "La coloration obtenue ne prouve pas de minimum."
+      },
+      "ref": "§5.3",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-008",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Comment reconnaît-on le chemin critique dans un PERT ?",
+      "choices": {
+        "A": "Ses tâches ont la plus grande marge",
+        "B": "Il contient le moins de tâches",
+        "C": "Ses tâches ont une marge totale nulle",
+        "D": "Ses tâches ont les plus longues durées"
+      },
+      "answer": "C",
+      "explanation": "Le moindre retard sur l'une d'elles retarde tout le projet.",
+      "why": {
+        "A": "C'est l'inverse : ces tâches peuvent attendre.",
+        "B": "Le nombre de tâches n'intervient pas.",
+        "D": "Une tâche longue peut avoir de la marge."
+      },
+      "ref": "§5.4",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle est la durée minimale de ce projet ?",
+      "code": "Tâche  Durée  Après\nA      3      -\nB      4      A\nC      5      A\nD      2      A\nE      2      B et C\nF      3      D",
+      "choices": {
+        "A": "8",
+        "B": "10",
+        "C": "9",
+        "D": "19"
+      },
+      "answer": "B",
+      "explanation": "A (3) + C (5) + E (2) = 10. L'autre branche A, D, F finit à 8.",
+      "why": {
+        "A": "C'est A + D + F, qui n'est pas le plus long.",
+        "C": "C'est A + B + E : E doit aussi attendre C.",
+        "D": "C'est la somme de toutes les durées, sans parallélisme."
+      },
+      "ref": "§5.4",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-010",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans ce projet, quelle est la marge totale de D ?",
+      "code": "Tâche  Durée  Après\nA      3      -\nB      4      A\nC      5      A\nD      2      A\nE      2      B et C\nF      3      D",
+      "choices": {
+        "A": "0",
+        "B": "1",
+        "C": "5",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "Au plus tôt : 3. F peut commencer à 10 − 3 = 7, donc D au plus tard à 7 − 2 = 5. Marge 5 − 3.",
+      "why": {
+        "A": "D n'est pas sur le chemin critique A, C, E.",
+        "B": "C'est la marge de B.",
+        "C": "C'est le début au plus tard de D, pas sa marge."
+      },
+      "ref": "§5.4",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "PERT : une tâche suit deux tâches qui finissent au plus tôt à 7 et à 9. Quel est son début au plus tôt ?",
+      "choices": {
+        "A": "8",
+        "B": "9",
+        "C": "16",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "On prend le max des fins au plus tôt : il faut attendre les deux.",
+      "why": {
+        "A": "On ne fait pas de moyenne.",
+        "C": "Les deux tâches se font en parallèle, on n'additionne pas.",
+        "D": "La seconde tâche ne serait pas finie."
+      },
+      "ref": "§5.4",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-012",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Un arc du réseau est noté 3/8. Combien peut-on encore y faire passer dans le bon sens ?",
+      "choices": {
+        "A": "11",
+        "B": "3",
+        "C": "5",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "Dans le bon sens : capacité − flot = 8 − 3.",
+      "why": {
+        "A": "On soustrait le flot, on ne l'ajoute pas.",
+        "B": "C'est ce qu'il permet à l'envers.",
+        "D": "C'est la capacité totale, dont 3 est déjà utilisé."
+      },
+      "ref": "Ford-Fulkerson",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Ford-Fulkerson : un chemin prend l'arc a → d à l'envers. L'arc est noté 3/3. Combien permet-il ?",
+      "choices": {
+        "A": "3",
+        "B": "0",
+        "C": "6",
+        "D": "Autant qu'on veut"
+      },
+      "answer": "A",
+      "explanation": "À l'envers, un arc permet son flot actuel.",
+      "why": {
+        "B": "Ce serait vrai dans le bon sens : il est saturé.",
+        "C": "On n'additionne pas flot et capacité.",
+        "D": "On ne peut pas annuler plus que le flot présent."
+      },
+      "ref": "Ford-Fulkerson",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "On utilise le chemin s → e → d ← a → b → t (l'arc a → d est pris à l'envers). De combien augmente le flot ?",
+      "code": "Arcs (flot/capacité) :\ns->a 3/4   s->e 1/9\na->b 0/2   a->d 3/3\ne->d 1/8   d->c 1/1\nd->t 3/3   c->t 1/1\nb->t 0/10  b->c 0/4",
+      "choices": {
+        "A": "3",
+        "B": "7",
+        "C": "0",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "min(9 − 1 ; 8 − 1 ; 3 ; 2 − 0 ; 10 − 0) = 2.",
+      "why": {
+        "A": "a → b ne laisse passer que 2.",
+        "B": "C'est ce que permet e → d, pas le minimum.",
+        "C": "a → d est saturé, mais à l'envers il permet 3."
+      },
+      "ref": "Ford-Fulkerson",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-015",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "On augmente le flot de k = 2 par un chemin qui prend a → d à l'envers. Que devient le flot de a → d ?",
+      "choices": {
+        "A": "Il devient nul",
+        "B": "Il augmente de 2",
+        "C": "Il ne change pas",
+        "D": "Il diminue de 2"
+      },
+      "answer": "D",
+      "explanation": "+k sur les arcs à l'endroit, −k sur les arcs à l'envers.",
+      "why": {
+        "A": "On enlève seulement k.",
+        "B": "C'est pour les arcs dans le bon sens.",
+        "C": "L'arc fait partie du chemin, il est modifié."
+      },
+      "ref": "Ford-Fulkerson",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-016",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Le flot maximum vaut 6. Que dit le théorème sur les coupes ?",
+      "choices": {
+        "A": "La coupe minimale a une capacité de 6",
+        "B": "Toutes les coupes ont une capacité de 6",
+        "C": "La plus grande coupe a une capacité de 6",
+        "D": "La coupe minimale contient 6 arcs"
+      },
+      "answer": "A",
+      "explanation": "Flot maximum = capacité de la coupe minimale.",
+      "why": {
+        "B": "Les autres coupes peuvent être plus grandes.",
+        "C": "C'est la plus petite qui limite le flot.",
+        "D": "On parle de capacité, pas de nombre d'arcs."
+      },
+      "ref": "Ford-Fulkerson",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-017",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Que dit la règle de conservation du flot ?",
+      "choices": {
+        "A": "Ce qui entre est égal à ce qui sort, même en s et t",
+        "B": "Ce qui entre est égal à ce qui sort, sauf en s et t",
+        "C": "Le flot total ne change pas d'une itération à l'autre",
+        "D": "Le flot est égal à la capacité sur chaque arc"
+      },
+      "answer": "B",
+      "explanation": "Un sommet intermédiaire ne crée ni ne garde de flot.",
+      "why": {
+        "A": "La source émet et le puits reçoit.",
+        "C": "Il augmente de k à chaque itération.",
+        "D": "Cela définirait des arcs tous saturés."
+      },
+      "ref": "Ford-Fulkerson",
+      "source": "fiches-nadou"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-graphes-f001",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Kruskal ou Prim ?",
+      "back": "Kruskal : arêtes triées, on refuse les cycles. Prim : un arbre qui grandit depuis un sommet. Même poids total, n − 1 arêtes.",
+      "ref": "§5.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-f002",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Les étapes de Welsh-Powell ?",
+      "back": "Trier par degré décroissant. Donner la couleur 1 au premier et à tous les non-voisins possibles. Recommencer avec la couleur suivante.",
+      "ref": "§5.3",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-f003",
+      "kind": "formula",
+      "tier": "core",
+      "front": "PERT : au plus tôt, au plus tard, marge ?",
+      "back": "Tôt : max des fins au plus tôt d'avant. Tard : min des débuts au plus tard d'après, moins la durée. Marge = tard − tôt.",
+      "ref": "§5.4",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-f004",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Ford-Fulkerson : que permet un arc ?",
+      "back": "À l'endroit : capacité − flot. À l'envers : son flot actuel.",
+      "ref": "Ford-Fulkerson",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-graphes-f005",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Théorème du flot maximum ?",
+      "back": "Flot maximum = capacité de la coupe minimale.",
+      "ref": "Ford-Fulkerson",
+      "source": "fiches-nadou"
+    }
+  ]
+}

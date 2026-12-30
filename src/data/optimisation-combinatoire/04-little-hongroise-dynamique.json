@@ -1,0 +1,323 @@
+{
+  "id": "classiques",
+  "title": "Little, méthode hongroise, programmation dynamique",
+  "order": 4,
+  "description": "Voyageur de commerce exact, affectation optimale et calcul étape par étape.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-classiques-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "L'algorithme de Little est un cas particulier de quelle méthode ?",
+      "choices": {
+        "A": "La programmation dynamique",
+        "B": "L'algorithme glouton",
+        "C": "Le Branch & Price",
+        "D": "Le Branch & Bound"
+      },
+      "answer": "D",
+      "explanation": "Il décide trajet par trajet : je prends i → j, ou je l'interdis.",
+      "why": {
+        "A": "Il explore un arbre avec des bornes, pas des étapes réutilisées.",
+        "B": "Il garantit l'optimum en gardant les deux branches.",
+        "C": "Il ne génère pas de variables."
+      },
+      "ref": "§4.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Voyageur de commerce : quelle borne de départ donne la réduction de cette matrice ?",
+      "code": "     A    B    C    D\nA    -    2    9   10\nB    1    -    6    4\nC   15    7    -    8\nD    6    3   12    -",
+      "choices": {
+        "A": "19",
+        "B": "6",
+        "C": "21",
+        "D": "13"
+      },
+      "answer": "A",
+      "explanation": "Minimums des lignes : 2 + 1 + 7 + 3 = 13. Puis colonnes : 5 + 1 = 6. Total 19.",
+      "why": {
+        "B": "C'est la réduction des colonnes seule.",
+        "C": "C'est la borne après avoir choisi B → A.",
+        "D": "Il manque la réduction des colonnes C et D."
+      },
+      "ref": "§4.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Voici la matrice réduite de Little. Quel est le regret du zéro B → A ?",
+      "code": "     A    B    C    D\nA    -    0    2    7\nB    0    -    0    2\nC    8    0    -    0\nD    3    0    4    -",
+      "choices": {
+        "A": "11",
+        "B": "3",
+        "C": "0",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "Plus petit autre nombre de la ligne B : 0. De la colonne A : 3. Regret = 0 + 3.",
+      "why": {
+        "A": "Il faut le plus petit de la colonne A, pas la somme 8 + 3.",
+        "C": "On a oublié le minimum de la colonne A.",
+        "D": "Le plus petit autre nombre de la ligne B est 0 (en C), pas 2."
+      },
+      "ref": "§4.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "La borne vaut 19 et le trajet choisi a un regret de 3. Quelle est la borne de la branche « sans » ce trajet ?",
+      "choices": {
+        "A": "19",
+        "B": "16",
+        "C": "22",
+        "D": "21"
+      },
+      "answer": "C",
+      "explanation": "Sans i → j : borne + regret = 19 + 3.",
+      "why": {
+        "A": "Interdire le trajet coûte au moins le regret.",
+        "B": "Une borne ne diminue jamais dans une branche.",
+        "D": "C'est la borne « avec » dans l'exemple du cours, après réduction."
+      },
+      "ref": "§4.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans Little, on choisit de prendre B → A. Que fait-on dans la matrice ?",
+      "choices": {
+        "A": "Mettre ∞ sur B → A et garder toutes les lignes",
+        "B": "Supprimer ligne B et colonne A, sans autre changement",
+        "C": "Supprimer ligne B et colonne A, mettre ∞ sur A → B",
+        "D": "Supprimer ligne A et colonne B, mettre ∞ sur B → A"
+      },
+      "answer": "C",
+      "explanation": "On ne repart plus de B, on n'arrive plus en A, et on interdit le retour immédiat.",
+      "why": {
+        "A": "C'est la branche « sans » B → A.",
+        "B": "Sans ∞ sur A → B, on pourrait fermer un petit circuit.",
+        "D": "Les rôles du départ et de l'arrivée sont inversés."
+      },
+      "ref": "§4.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-006",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Voici les coûts d'un voyageur de commerce. Quelle tournée coûte 21 ?",
+      "code": "     A    B    C    D\nA    -    2    9   10\nB    1    -    6    4\nC   15    7    -    8\nD    6    3   12    -",
+      "choices": {
+        "A": "A → C → D → B → A",
+        "B": "A → B → D → C → A",
+        "C": "A → B → C → D → A",
+        "D": "A → D → C → B → A"
+      },
+      "answer": "A",
+      "explanation": "9 + 8 + 3 + 1 = 21.",
+      "why": {
+        "B": "2 + 4 + 12 + 15 = 33.",
+        "C": "2 + 6 + 8 + 6 = 22.",
+        "D": "10 + 12 + 7 + 1 = 30."
+      },
+      "ref": "§4.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-007",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Méthode hongroise avec n ouvriers : quand a-t-on fini ?",
+      "choices": {
+        "A": "Quand la matrice contient au moins n zéros",
+        "B": "Quand chaque ligne contient un zéro",
+        "C": "Quand tous les nombres sont des zéros",
+        "D": "Quand on a encadré n zéros, un par ligne et par colonne"
+      },
+      "answer": "D",
+      "explanation": "Chaque zéro encadré est une affectation.",
+      "why": {
+        "A": "Ils peuvent être dans la même ligne ou colonne.",
+        "B": "C'est déjà vrai après la réduction, sans suffire.",
+        "C": "Il suffit d'un zéro choisi par ligne et colonne."
+      },
+      "ref": "§4.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Méthode hongroise : par quelle ligne commence-t-on pour encadrer les zéros ?",
+      "choices": {
+        "A": "Celle qui a le plus petit coût",
+        "B": "Celle qui a le moins de zéros",
+        "C": "Toujours la première",
+        "D": "Celle qui a le plus de zéros"
+      },
+      "answer": "B",
+      "explanation": "Elle a le moins de choix : on la traite avant qu'elle soit bloquée.",
+      "why": {
+        "A": "Les coûts réduits ne servent pas à cet ordre.",
+        "C": "L'ordre des lignes n'est pas le critère.",
+        "D": "On risquerait de barrer le seul zéro d'une autre ligne."
+      },
+      "ref": "§4.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-009",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Déblocage hongrois : m est le plus petit nombre sans trait. Que devient un nombre traversé par deux traits ?",
+      "choices": {
+        "A": "Il devient 0",
+        "B": "On lui ajoute m",
+        "C": "On lui retire m",
+        "D": "Il ne change pas"
+      },
+      "answer": "B",
+      "explanation": "Sans trait : −m. Un trait : rien. Deux traits : +m.",
+      "why": {
+        "A": "Seul le plus petit nombre sans trait devient 0.",
+        "C": "C'est pour les nombres sans trait.",
+        "D": "C'est pour les nombres avec un seul trait."
+      },
+      "ref": "§4.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-010",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Déblocage hongrois : après le marquage, où trace-t-on les traits ?",
+      "choices": {
+        "A": "Sur les lignes marquées et les colonnes marquées",
+        "B": "Sur les lignes marquées et les colonnes non marquées",
+        "C": "Sur les lignes non marquées et les colonnes non marquées",
+        "D": "Sur les lignes non marquées et les colonnes marquées"
+      },
+      "answer": "D",
+      "explanation": "C'est l'erreur classique : on barre l'inverse pour les lignes.",
+      "why": {
+        "A": "Les lignes marquées restent sans trait.",
+        "B": "C'est exactement l'inverse.",
+        "C": "Ce sont les colonnes marquées qu'on barre."
+      },
+      "ref": "§4.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Trois ouvriers (lignes), trois tâches (colonnes). Quel est le coût minimal d'affectation ?",
+      "code": "4  8  9\n2  5  7\n6  7  6",
+      "choices": {
+        "A": "15",
+        "B": "16",
+        "C": "18",
+        "D": "12"
+      },
+      "answer": "A",
+      "explanation": "Ligne 1 → colonne 1 (4), ligne 2 → colonne 2 (5), ligne 3 → colonne 3 (6).",
+      "why": {
+        "B": "C'est 2 + 8 + 6, faisable mais plus cher.",
+        "C": "C'est 4 + 7 + 7, faisable mais plus cher.",
+        "D": "C'est 4 + 2 + 6, la somme des minimums des lignes, mais 4 et 2 sont dans la même colonne."
+      },
+      "ref": "§4.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle différence entre la programmation dynamique et un algorithme glouton ?",
+      "choices": {
+        "A": "Elle ne garantit pas la solution optimale",
+        "B": "Elle prend toujours le choix le moins cher tout de suite",
+        "C": "Elle compare toutes les façons d'arriver à chaque étape",
+        "D": "Elle recalcule chaque étape à chaque passage"
+      },
+      "answer": "C",
+      "explanation": "Le glouton prend le meilleur choix immédiat, sans revenir dessus.",
+      "why": {
+        "A": "C'est une méthode exacte.",
+        "B": "C'est le comportement du glouton.",
+        "D": "Chaque étape est calculée une seule fois, puis réutilisée."
+      },
+      "ref": "§4.3",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "En programmation dynamique, quelle question pose l'approche vers l'avant ?",
+      "choices": {
+        "A": "Combien ai-je déjà payé depuis S ?",
+        "B": "Quel est le voisin le moins cher ?",
+        "C": "Combien d'arcs me séparent de S ?",
+        "D": "Combien me reste-t-il à payer jusqu'à T ?"
+      },
+      "answer": "D",
+      "explanation": "On part des sommets proches de T.",
+      "why": {
+        "A": "C'est l'approche en arrière, celle de Bellman.",
+        "B": "C'est la question d'un glouton.",
+        "C": "On compte des coûts, pas des arcs."
+      },
+      "ref": "§4.3",
+      "source": "resume"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-classiques-f001",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Little : borne de départ ?",
+      "back": "Somme de tout ce qu'on soustrait : minimums des lignes, puis des colonnes.",
+      "ref": "§4.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-f002",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Little : regret d'un zéro ?",
+      "back": "Plus petit autre nombre de sa ligne + plus petit autre nombre de sa colonne. On choisit le plus grand regret.",
+      "ref": "§4.1",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-f003",
+      "kind": "formula",
+      "tier": "core",
+      "front": "Hongroise : que faire avec m ?",
+      "back": "Sans trait : −m. Un trait : rien. Deux traits : +m.",
+      "ref": "§4.2",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-classiques-f004",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Programmation dynamique : vers l'avant ou en arrière ?",
+      "back": "Avant : ce qu'il reste à payer jusqu'à T. En arrière : ce qu'on a payé depuis S (Bellman).",
+      "ref": "§4.3",
+      "source": "resume"
+    }
+  ]
+}

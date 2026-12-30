@@ -1,0 +1,489 @@
+{
+  "id": "genetique",
+  "title": "Algorithme génétique",
+  "order": 10,
+  "description": "Sélection, croisement, mutation, remplacement, et le cas du TSP avec PMX et OX.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-genetique-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans un algorithme génétique, que représente un individu ?",
+      "choices": {
+        "A": "Une variable de la solution",
+        "B": "Une itération de l'algorithme",
+        "C": "L'ensemble des solutions",
+        "D": "Une solution complète"
+      },
+      "answer": "D",
+      "explanation": "Individu (chromosome) = une solution. Gène = une variable.",
+      "why": {
+        "A": "C'est un gène.",
+        "B": "C'est une génération.",
+        "C": "C'est la population."
+      },
+      "ref": "La boucle",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quel est l'ordre des étapes d'une génération ?",
+      "choices": {
+        "A": "Sélection, mutation, croisement, remplacement",
+        "B": "Sélection, croisement, mutation, remplacement",
+        "C": "Sélection, croisement, remplacement, mutation",
+        "D": "Croisement, sélection, mutation, remplacement"
+      },
+      "answer": "B",
+      "explanation": "On choisit les parents, on les mélange, on change un peu, puis on revient à N.",
+      "why": {
+        "A": "La mutation touche l'enfant, juste après le croisement.",
+        "C": "On mute les enfants avant de choisir qui reste.",
+        "D": "Il faut des parents choisis avant de croiser."
+      },
+      "ref": "La boucle",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Deux individus coûtent 100 et 200, on minimise. Quelles sont leurs chances à la roulette ?",
+      "choices": {
+        "A": "100 % et 0 %",
+        "B": "67 % et 33 %",
+        "C": "33 % et 67 %",
+        "D": "50 % et 50 %"
+      },
+      "answer": "B",
+      "explanation": "Notes 1/100 et 1/200 : le moins cher a deux fois plus de chances.",
+      "why": {
+        "A": "La roulette laisse une chance à chacun.",
+        "C": "On favoriserait le plus cher : il faut f = 1/coût.",
+        "D": "C'est la sélection aléatoire."
+      },
+      "ref": "Exercice 1",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Cinq individus ont des coûts très proches. Pourquoi préférer le rang à la roulette ?",
+      "choices": {
+        "A": "À la roulette, le meilleur gagnerait toujours",
+        "B": "Au rang, tous ont exactement la même chance",
+        "C": "Au rang, on n'a pas besoin de trier",
+        "D": "À la roulette, tous auraient presque la même chance"
+      },
+      "answer": "D",
+      "explanation": "Le rang ne dépend que du classement : le meilleur garde 5 fois la chance du pire.",
+      "why": {
+        "A": "C'est l'inverse quand les coûts sont proches.",
+        "B": "Le rang favorise les mieux classés.",
+        "C": "Le rang exige justement un tri."
+      },
+      "ref": "La sélection",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Sélection par rang, on minimise les coûts 124, 111, 109, 128, 117. Quelle est la chance de l'individu à 111 ?",
+      "choices": {
+        "A": "4/15",
+        "B": "2/15",
+        "C": "1/5",
+        "D": "5/15"
+      },
+      "answer": "A",
+      "explanation": "Du pire au meilleur : 128 (1), 124 (2), 117 (3), 111 (4), 109 (5). Total 15.",
+      "why": {
+        "B": "111 est deuxième, il a 4 points et non 2.",
+        "C": "C'est la sélection aléatoire.",
+        "D": "C'est le meilleur, 109, qui a 5 points."
+      },
+      "ref": "La sélection",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-006",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Sélection par tournoi. On augmente la taille k. Quel est l'effet ?",
+      "choices": {
+        "A": "Une chance égale pour tous les individus",
+        "B": "Plus d'exploration, avec une recherche plus lente",
+        "C": "Plus d'exploitation, avec un risque de convergence prématurée",
+        "D": "Plus de mutations dans la population"
+      },
+      "answer": "C",
+      "explanation": "Avec k grand, les meilleurs gagnent presque toujours.",
+      "why": {
+        "A": "C'est le cas pour k = 1.",
+        "B": "C'est l'effet d'un k petit.",
+        "D": "Le tournoi ne change pas la mutation."
+      },
+      "ref": "La pression de sélection",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-007",
+      "difficulty": "hard",
+      "tier": "bonus",
+      "question": "Tournoi avec N = 5 et k = 2 (tirages avec remise). Quelle est la probabilité de choisir le meilleur (rang 1) ?",
+      "choices": {
+        "A": "0,40",
+        "B": "0,64",
+        "C": "0,20",
+        "D": "0,36"
+      },
+      "answer": "D",
+      "explanation": "P(1) = (5/5)² − (4/5)² = 1 − 0,64.",
+      "why": {
+        "A": "2/5 suppose deux individus toujours différents.",
+        "B": "C'est la probabilité de ne jamais tirer le meilleur.",
+        "C": "C'est la chance avec un seul tirage."
+      },
+      "ref": "§9",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Croisement à 1 point, coupe après la case 4. Quel est l'enfant qui commence comme P1 ?",
+      "code": "P1 = 1 2 3 4 5 6 7 8\nP2 = 8 7 6 5 4 3 2 1",
+      "choices": {
+        "A": "1 2 6 5 4 6 7 8",
+        "B": "1 2 3 4 4 3 2 1",
+        "C": "1 2 3 4 5 6 7 8",
+        "D": "8 7 6 5 5 6 7 8"
+      },
+      "answer": "B",
+      "explanation": "Le début de P1, puis la fin de P2.",
+      "why": {
+        "A": "C'est un croisement à 2 points, après les cases 2 et 5.",
+        "C": "C'est P1, sans croisement.",
+        "D": "C'est l'autre enfant, qui commence comme P2."
+      },
+      "ref": "Le croisement",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi le croisement à 1 point est-il interdit pour le TSP ?",
+      "choices": {
+        "A": "Il ne produit qu'un seul enfant",
+        "B": "Il donne des tournées toujours plus longues",
+        "C": "Il crée des villes en double et en oublie d'autres",
+        "D": "Il ne fonctionne qu'avec des nombres réels"
+      },
+      "answer": "C",
+      "explanation": "Une tournée est une permutation. On utilise PMX, OX ou CX.",
+      "why": {
+        "A": "Il en produit deux.",
+        "B": "Le problème est la validité, pas la longueur.",
+        "D": "C'est le croisement arithmétique qui vise les réels."
+      },
+      "ref": "AG pour le TSP",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Croisement arithmétique à poids égaux de (2 ; 10) et (6 ; 20). Quel enfant obtient-on ?",
+      "choices": {
+        "A": "(4 ; 15)",
+        "B": "(8 ; 30)",
+        "C": "(2 ; 20)",
+        "D": "(6 ; 10)"
+      },
+      "answer": "A",
+      "explanation": "½ × 2 + ½ × 6 = 4 et ½ × 10 + ½ × 20 = 15.",
+      "why": {
+        "B": "C'est la somme : on a oublié les poids ½.",
+        "C": "C'est un croisement à 1 point.",
+        "D": "C'est un échange de gènes, pas une moyenne."
+      },
+      "ref": "Le croisement",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-011",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Aucun parent de la population n'a de 1 en case 3. Comment un enfant peut-il en avoir un ?",
+      "choices": {
+        "A": "Par la mutation",
+        "B": "Par une sélection plus forte",
+        "C": "Par l'élitisme",
+        "D": "Par un croisement à 2 points"
+      },
+      "answer": "A",
+      "explanation": "Le croisement mélange seulement ce que les parents ont déjà.",
+      "why": {
+        "B": "La sélection ne crée aucune valeur nouvelle.",
+        "C": "Il recopie les meilleurs parents tels quels.",
+        "D": "Il ne copie que des valeurs présentes en case 3."
+      },
+      "ref": "La mutation",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle mutation convient à une tournée de villes ?",
+      "choices": {
+        "A": "L'ajout d'une ville au hasard à la fin",
+        "B": "Le remplacement d'une ville par une autre au hasard",
+        "C": "L'inversion d'un morceau",
+        "D": "La moyenne de deux villes voisines"
+      },
+      "answer": "C",
+      "explanation": "Aucune ville ne se perd. L'échange convient aussi.",
+      "why": {
+        "A": "La tournée aurait une ville en double.",
+        "B": "Une ville serait en double et une autre perdue.",
+        "D": "Une ville n'est pas un nombre à moyenner."
+      },
+      "ref": "La mutation",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "On utilise l'élitisme avec e = 1 et on complète avec les meilleurs enfants (N = 5). Quelle est la nouvelle population ?",
+      "code": "Parents : 124, 111, 109, 128, 117\nEnfants : 115, 130, 120, 112, 126",
+      "choices": {
+        "A": "112, 115, 120, 126, 130",
+        "B": "109, 112, 115, 120, 126",
+        "C": "109, 111, 112, 115, 117",
+        "D": "109, 111, 112, 115, 120"
+      },
+      "answer": "B",
+      "explanation": "Le meilleur parent (109), puis les 4 meilleurs enfants.",
+      "why": {
+        "A": "C'est le remplacement total : on perd 109.",
+        "C": "C'est le tri de tous les parents et enfants ensemble.",
+        "D": "On a gardé 2 parents (109 et 111), alors que e = 1."
+      },
+      "ref": "Le remplacement",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-014",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "On met parents et enfants ensemble et on garde les 5 meilleurs. Quel est le risque ?",
+      "code": "Parents : 124, 111, 109, 128, 117\nEnfants : 115, 130, 120, 112, 126",
+      "choices": {
+        "A": "Une population qui grandit sans fin",
+        "B": "Trop d'exploration",
+        "C": "La perte de la meilleure solution",
+        "D": "La convergence prématurée"
+      },
+      "answer": "D",
+      "explanation": "C'est de l'exploitation : on avance vite, mais la diversité baisse.",
+      "why": {
+        "A": "On revient à 5 individus.",
+        "B": "C'est au contraire de l'exploitation.",
+        "C": "Le meilleur est toujours gardé."
+      },
+      "ref": "Le remplacement",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-015",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Croisement PMX : l'enfant garde 3 4 5 6 de P1. Quelle ville met-on en case 1 ?",
+      "code": "P1 = (1 2 | 3 4 5 6 | 7 8)\nP2 = (3 7 | 5 1 6 8 | 2 4)",
+      "choices": {
+        "A": "1",
+        "B": "8",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "P2 propose 3, déjà prise. 3 → 5 → 6 → 8 : 8 est libre.",
+      "why": {
+        "A": "1 arrive en case 8, par 4 → 1.",
+        "C": "5 est dans le morceau copié : il faut continuer la correspondance.",
+        "D": "3 est déjà dans le morceau copié."
+      },
+      "ref": "PMX",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-016",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Croisement OX : l'enfant garde 3 4 5 6 de P1 et on part de la case 7. Quel est l'enfant ?",
+      "code": "P1 = (1 2 | 3 4 5 6 | 7 8)\nP2 = (3 7 | 5 1 6 8 | 2 4)",
+      "choices": {
+        "A": "2 7 3 4 5 6 1 8",
+        "B": "8 7 3 4 5 6 2 1",
+        "C": "1 8 3 4 5 6 2 7",
+        "D": "7 1 3 4 5 6 8 2"
+      },
+      "answer": "C",
+      "explanation": "P2 lu depuis la case 7, sans 3 4 5 6 : 2 7 1 8. On remplit les cases 7, 8, 1, 2.",
+      "why": {
+        "A": "On a rempli depuis la case 1 au lieu de la case 7.",
+        "B": "C'est l'enfant PMX.",
+        "D": "On a lu P2 et rempli l'enfant depuis la case 1 au lieu de la case 7."
+      },
+      "ref": "OX",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-017",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "P1 = (1 2 | 3 4 | 5 6) et P2 = (4 6 | 1 5 | 3 2). Quel est l'enfant PMX qui garde 3 4 ?",
+      "choices": {
+        "A": "5 6 3 4 1 2",
+        "B": "1 6 3 4 5 2",
+        "C": "4 6 3 4 3 2",
+        "D": "1 5 3 4 2 6"
+      },
+      "answer": "A",
+      "explanation": "Correspondances 3 → 1 et 4 → 5 : la case 1 donne 5, la case 5 donne 1.",
+      "why": {
+        "B": "Les correspondances de 3 et 4 sont inversées.",
+        "C": "3 et 4 sont en double : il faut suivre les correspondances.",
+        "D": "C'est l'enfant OX."
+      },
+      "ref": "Exercice 2",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-018",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que garde-t-on du second parent P2 dans OX ?",
+      "choices": {
+        "A": "La longueur de la tournée",
+        "B": "La place exacte de chaque ville",
+        "C": "Le morceau du milieu",
+        "D": "L'ordre des villes"
+      },
+      "answer": "D",
+      "explanation": "PMX garde plutôt la place des villes.",
+      "why": {
+        "A": "Elle dépend de l'enfant obtenu.",
+        "B": "C'est l'idée de PMX.",
+        "C": "Le morceau vient de P1."
+      },
+      "ref": "PMX ou OX ?",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-019",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Codage binaire : x est dans [5 ; 10] avec 2 décimales. Combien de bits faut-il ?",
+      "choices": {
+        "A": "8",
+        "B": "10",
+        "C": "500",
+        "D": "9"
+      },
+      "answer": "D",
+      "explanation": "(10 − 5) × 10² = 500 ≤ 2⁹ = 512.",
+      "why": {
+        "A": "2⁸ = 256 est trop petit.",
+        "B": "1024 marche, mais 9 bits suffisent.",
+        "C": "C'est le nombre de valeurs, pas de bits."
+      },
+      "ref": "§9",
+      "source": "resume"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-020",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Qu'est-ce qu'un algorithme mémétique ?",
+      "choices": {
+        "A": "Un AG avec une recherche locale sur les enfants",
+        "B": "Un AG qui garde une liste taboue",
+        "C": "Un AG avec plusieurs populations séparées",
+        "D": "Un AG sans mutation"
+      },
+      "answer": "A",
+      "explanation": "Par exemple, un 2-opt appliqué à chaque enfant.",
+      "why": {
+        "B": "Ce n'est pas la définition du cours.",
+        "C": "Ce n'est pas la définition du cours.",
+        "D": "Retirer la mutation réduirait la diversité."
+      },
+      "ref": "2-opt",
+      "source": "metaheuristiques"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-genetique-f001",
+      "kind": "definition",
+      "tier": "core",
+      "front": "La boucle de l'AG ?",
+      "back": "Créer N individus, puis : sélection, croisement (pc ≈ 0,9), mutation (pm ≈ 0,1), évaluation, remplacement.",
+      "ref": "La boucle",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-f002",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Roulette, rang ou tournoi ?",
+      "back": "Roulette : chance selon la note. Rang : chance selon le classement. Tournoi : le meilleur parmi k tirés.",
+      "ref": "La sélection",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-f003",
+      "kind": "why",
+      "tier": "core",
+      "front": "À quoi sert la mutation ?",
+      "back": "Apporter des valeurs qu'aucun parent n'a : elle garde la diversité et aide à sortir d'un optimum local.",
+      "ref": "La mutation",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-f004",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Élitisme ?",
+      "back": "Garder les e meilleurs parents intacts. On ne perd jamais la meilleure solution.",
+      "ref": "Le remplacement",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-f005",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "PMX ou OX ?",
+      "back": "Le morceau vient de P1. PMX garde la place des villes de P2 et suit les correspondances. OX garde l'ordre de P2 et saute les villes prises.",
+      "ref": "PMX ou OX ?",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-genetique-f006",
+      "kind": "formula",
+      "tier": "bonus",
+      "front": "Codage binaire : nombre de bits ?",
+      "back": "Le plus petit n tel que (xmax − xmin) × 10^d ≤ 2ⁿ, avec d décimales.",
+      "ref": "§9",
+      "source": "resume"
+    }
+  ]
+}

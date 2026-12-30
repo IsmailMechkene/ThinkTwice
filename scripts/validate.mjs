@@ -24,6 +24,8 @@ const err = (file, msg) => errors.push(`${file}: ${msg}`)
 const warn = (file, msg) => warnings.push(`${file}: ${msg}`)
 const nonEmpty = (s) => typeof s === 'string' && s.trim().length > 0
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+// Choices can differ only by a symbol (x ≤ 2 / x ≥ 2, n² / n³), so keep symbols and ignore case and spacing.
+const sameText = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim()
 
 function readJson(path) {
   try {
@@ -115,7 +117,7 @@ for (const subject of readdirSync(DATA).sort()) {
         return
       }
       if (!LETTERS.every((l) => nonEmpty(choices[l]))) err(rel, `${where}: every choice must be a non-empty string`)
-      if (new Set(LETTERS.map((l) => norm(choices[l] || ''))).size !== 4) err(rel, `${where}: two choices are identical`)
+      if (new Set(LETTERS.map((l) => sameText(choices[l] || ''))).size !== 4) err(rel, `${where}: two choices are identical`)
       for (const l of LETTERS) if (BANNED_CHOICES.some((re) => re.test(choices[l] || ''))) err(rel, `${where}: choice ${l} is an "all/none of the above" option`)
 
       if (!LETTERS.includes(q.answer)) {

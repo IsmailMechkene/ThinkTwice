@@ -1,0 +1,370 @@
+{
+  "id": "hbo-neuro",
+  "title": "HBO et NeurOptimiser",
+  "order": 12,
+  "description": "Les deux algorithmes récents du TD : armées et phases, neurones à spikes, et leurs différences.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-001",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "HBO avec N = 20 agents. Combien y a-t-il de Romains et de Carthaginois ?",
+      "choices": {
+        "A": "13 Romains et 7 Carthaginois",
+        "B": "12 Romains et 8 Carthaginois",
+        "C": "7 Romains et 13 Carthaginois",
+        "D": "10 Romains et 10 Carthaginois"
+      },
+      "answer": "A",
+      "explanation": "arrondi(0,63 × 20) = arrondi(12,6) = 13, le reste est carthaginois.",
+      "why": {
+        "B": "On arrondit 12,6 à 13, on ne tronque pas.",
+        "C": "Les 63 % sont les Romains.",
+        "D": "Les armées ne sont pas égales."
+      },
+      "ref": "HBO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "HBO : quand forme-t-on les ailes et les centres ?",
+      "choices": {
+        "A": "Au début de chaque phase",
+        "B": "Quand H s'améliore",
+        "C": "Une seule fois, avant la boucle",
+        "D": "À chaque itération"
+      },
+      "answer": "C",
+      "explanation": "Les groupes restent ensuite les mêmes.",
+      "why": {
+        "A": "La phase change les combats, pas les groupes.",
+        "B": "H est une mémoire, sans effet sur les groupes.",
+        "D": "Les groupes ne sont pas reformés."
+      },
+      "ref": "HBO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "HBO avec T = 200. En quelle phase est l'itération 100 ?",
+      "choices": {
+        "A": "À cheval sur les phases 2 et 3",
+        "B": "Phase 2",
+        "C": "Phase 1",
+        "D": "Phase 3"
+      },
+      "answer": "B",
+      "explanation": "Les limites sont 0,33T = 66 et 0,66T = 132 : 66 < 100 ≤ 132.",
+      "why": {
+        "A": "100 est bien en dessous de 132.",
+        "C": "Elle s'arrête à l'itération 66.",
+        "D": "Elle commence après l'itération 132."
+      },
+      "ref": "HBO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "HBO, phase 3 : qui se bat contre qui ?",
+      "choices": {
+        "A": "Chaque groupe contre celui d'en face",
+        "B": "Les deux ailes carthaginoises contre l'aile romaine gauche",
+        "C": "Tous les Romains contre le centre carthaginois",
+        "D": "Tous les Carthaginois contre le centre romain"
+      },
+      "answer": "D",
+      "explanation": "Les deux ailes romaines reculent.",
+      "why": {
+        "A": "C'est la phase 1.",
+        "B": "C'est la phase 2, avec centre contre centre.",
+        "C": "Ce sont les Carthaginois qui encerclent."
+      },
+      "ref": "HBO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "HBO : l'agent qui a donné H bouge et devient moins bon. Que devient H ?",
+      "choices": {
+        "A": "H prend la valeur de G",
+        "B": "H garde l'ancienne valeur",
+        "C": "Le mouvement de l'agent est annulé",
+        "D": "H prend la nouvelle position de l'agent"
+      },
+      "answer": "B",
+      "explanation": "H est une mémoire de la meilleure solution, pas un agent.",
+      "why": {
+        "A": "G reste la deuxième référence.",
+        "C": "Dans HBO, la nouvelle position est toujours adoptée.",
+        "D": "H ne change que pour une solution meilleure."
+      },
+      "ref": "HBO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-006",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "HBO, attaque de droite : agent en x = 6, adversaire en 2, r = 0,5. Quelle est la nouvelle position x′ ?",
+      "choices": {
+        "A": "3,76",
+        "B": "3",
+        "C": "2,82",
+        "D": "4,7"
+      },
+      "answer": "C",
+      "explanation": "P = 4, x* = 4 + 0,5 × (4 − 6) = 3, puis x′ = 0,94 × 3.",
+      "why": {
+        "A": "C'est 0,94 × P, sans le terme r(P − x).",
+        "B": "On a oublié le facteur 0,94.",
+        "D": "C'est la position de l'adversaire : 0,94 × (4 + 0,5 × 2)."
+      },
+      "ref": "HBO, attaque de droite",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-007",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "HBO, attaque de gauche : x = −9, adversaire en −1, r = 0,5, bornes [−10 ; 10]. Que vaut x′ ?",
+      "choices": {
+        "A": "2,35",
+        "B": "2,5",
+        "C": "−6,11",
+        "D": "−10"
+      },
+      "answer": "A",
+      "explanation": "x* = 2 × (−1) − 0,5 × (−9) = 2,5, puis 0,94 × 2,5.",
+      "why": {
+        "B": "On a oublié le facteur 0,94.",
+        "C": "Le signe est faux : −2 − 4,5 au lieu de −2 + 4,5.",
+        "D": "C'est l'adversaire qui est ramené à −10."
+      },
+      "ref": "Exercice 4",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel mouvement de HBO exploite le plus ?",
+      "choices": {
+        "A": "L'attaque de gauche",
+        "B": "L'attaque de droite",
+        "C": "La retraite",
+        "D": "L'attaque du centre"
+      },
+      "answer": "D",
+      "explanation": "Elle rapproche l'agent d'un repère, G ou H.",
+      "why": {
+        "A": "Elle sert à l'exploration.",
+        "B": "Son rôle est intermédiaire.",
+        "C": "C'est un grand saut au hasard : forte exploration."
+      },
+      "ref": "HBO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-009",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Pourquoi tester HBO sur f(x) = x² donne-t-il des résultats trompeurs ?",
+      "choices": {
+        "A": "L'optimum de x² est en dehors des bornes",
+        "B": "La fonction x² a trop d'optimums locaux",
+        "C": "HBO ne sait pas traiter les valeurs négatives",
+        "D": "Le facteur 0,94 rapproche tout de 0, qui est l'optimum"
+      },
+      "answer": "D",
+      "explanation": "Il faut une fonction décalée, comme (x − 3,7)².",
+      "why": {
+        "A": "0 est au milieu de l'intervalle [−10 ; 10].",
+        "B": "x² est unimodale.",
+        "C": "Les agents peuvent être négatifs."
+      },
+      "ref": "HBO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-010",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans NeurOptimiser, à quoi sert le neurone de chaque unité ?",
+      "choices": {
+        "A": "D'horloge : il dit quand essayer une solution",
+        "B": "De modèle entraîné pour prédire f",
+        "C": "De mémoire partagée par toutes les unités",
+        "D": "De chef qui choisit la meilleure unité"
+      },
+      "answer": "A",
+      "explanation": "Il se charge, et quand il atteint le seuil, l'unité agit.",
+      "why": {
+        "B": "Aucun réseau n'est entraîné.",
+        "C": "Chaque unité garde son propre g.",
+        "D": "Le fonctionnement est local, sans chef."
+      },
+      "ref": "NeurOptimiser",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-011",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "NeurOptimiser : θ = 1, I = 0,3 et v = 0. À quel pas arrive le premier spike ?",
+      "choices": {
+        "A": "1",
+        "B": "4",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "0,3 ; 0,6 ; 0,9 ; 1,2 ≥ 1. C'est ⌈1/0,3⌉ = 4.",
+      "why": {
+        "A": "On ajoute I = 0,3 à chaque pas, pas 1.",
+        "C": "Le seuil est déjà dépassé au pas 4.",
+        "D": "v vaut 0,9 < 1 au pas 3."
+      },
+      "ref": "NeurOptimiser",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "NeurOptimiser, on minimise x². L'unité est en x = −4 et essaie x′ = 5. Que se passe-t-il ?",
+      "choices": {
+        "A": "x passe à 5 avec la probabilité e^(−Δ/T)",
+        "B": "x passe à 5, car le spike a eu lieu",
+        "C": "x reste à −4, car 25 > 16",
+        "D": "x passe à 5, car 5 > −4"
+      },
+      "answer": "C",
+      "explanation": "On garde x′ seulement si f(x′) < f(x).",
+      "why": {
+        "A": "C'est la règle du recuit simulé.",
+        "B": "Le spike donne le droit d'essayer, pas d'adopter.",
+        "D": "On compare f(x′) et f(x), pas les positions."
+      },
+      "ref": "NeurOptimiser",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-013",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans x′ = x + F(g − x) + σz, quel terme explore ?",
+      "choices": {
+        "A": "F(g − x)",
+        "B": "x",
+        "C": "σz",
+        "D": "F"
+      },
+      "answer": "C",
+      "explanation": "C'est un bruit au hasard. F(g − x) attire vers le meilleur.",
+      "why": {
+        "A": "Il attire vers la meilleure solution connue : exploitation.",
+        "B": "C'est la position de départ.",
+        "D": "C'est le coefficient de l'attraction vers g."
+      },
+      "ref": "NeurOptimiser",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-014",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quelle différence d'acceptation y a-t-il entre HBO et NeurOptimiser ?",
+      "choices": {
+        "A": "HBO adopte toujours, NeurOptimiser seulement si c'est meilleur",
+        "B": "HBO et NeurOptimiser seulement si c'est meilleur",
+        "C": "HBO avec une probabilité, NeurOptimiser toujours",
+        "D": "HBO seulement si c'est meilleur, NeurOptimiser toujours"
+      },
+      "answer": "A",
+      "explanation": "Dans HBO, c'est H qui garde le record.",
+      "why": {
+        "B": "HBO adopte même une position pire.",
+        "C": "Une probabilité d'accepter, c'est le recuit.",
+        "D": "C'est l'inverse."
+      },
+      "ref": "HBO ou NeurOptimiser ?",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-015",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel algorithme fonctionne de façon asynchrone et locale, sans chef ?",
+      "choices": {
+        "A": "Loups gris",
+        "B": "HBO",
+        "C": "L'algorithme génétique",
+        "D": "NeurOptimiser"
+      },
+      "answer": "D",
+      "explanation": "Chaque unité agit à son propre rythme et ne parle qu'à ses voisines.",
+      "why": {
+        "A": "La meute suit trois chefs.",
+        "B": "Il est synchrone, avec un H central.",
+        "C": "Il est synchrone : toute la génération avance ensemble."
+      },
+      "ref": "§11.2",
+      "source": "resume"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-f001",
+      "kind": "formula",
+      "tier": "core",
+      "front": "HBO : armées et phases ?",
+      "back": "Romains = arrondi(0,63N), le reste carthaginois. Phase 1 jusqu'à 0,33T, phase 2 jusqu'à 0,66T, puis phase 3.",
+      "ref": "HBO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-f002",
+      "kind": "formula",
+      "tier": "core",
+      "front": "HBO : attaque de droite et de gauche ?",
+      "back": "Droite : x′ = 0,94[P + r(P − x)], P milieu des deux. Gauche : x′ = 0,94[2·x_adversaire − r·x].",
+      "ref": "HBO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-f003",
+      "kind": "definition",
+      "tier": "core",
+      "front": "HBO : qu'est-ce que H ?",
+      "back": "La meilleure solution depuis le début. C'est une mémoire, pas un agent.",
+      "ref": "HBO",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-f004",
+      "kind": "formula",
+      "tier": "core",
+      "front": "NeurOptimiser : quand une unité agit-elle ?",
+      "back": "v ← v + I. Si v ≥ θ : spike et v ← 0. Donc tous les ⌈θ/I⌉ pas.",
+      "ref": "NeurOptimiser",
+      "source": "metaheuristiques"
+    },
+    {
+      "id": "optimisation-combinatoire-hbo-neuro-f005",
+      "kind": "formula",
+      "tier": "core",
+      "front": "NeurOptimiser : règle de perturbation ?",
+      "back": "x′ = x + F(g − x) + σz. F(g − x) exploite, σz explore. On garde x′ seulement si c'est meilleur.",
+      "ref": "NeurOptimiser",
+      "source": "metaheuristiques"
+    }
+  ]
+}

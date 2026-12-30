@@ -1,0 +1,206 @@
+{
+  "id": "contraintes",
+  "title": "Programmation par contraintes",
+  "order": 7,
+  "description": "CSP et COP, propagation, recherche et retour en arrière.",
+  "questions": [
+    {
+      "id": "optimisation-combinatoire-contraintes-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quels sont les trois éléments d'un CSP ?",
+      "choices": {
+        "A": "Variables, domaines, contraintes",
+        "B": "Variables, objectif, contraintes",
+        "C": "Variables, domaines, objectif",
+        "D": "Sommets, arcs, capacités"
+      },
+      "answer": "A",
+      "explanation": "Ce que je cherche, les valeurs possibles, les règles à respecter.",
+      "why": {
+        "B": "Un objectif en ferait un COP.",
+        "C": "Il manque les contraintes, et un CSP n'a pas d'objectif.",
+        "D": "C'est un réseau de flot."
+      },
+      "ref": "Programmation par contraintes",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-contraintes-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Que faut-il ajouter à un CSP pour obtenir un COP ?",
+      "choices": {
+        "A": "Un objectif à minimiser ou maximiser",
+        "B": "Un domaine par contrainte",
+        "C": "Un retour en arrière",
+        "D": "Une contrainte d'intégralité"
+      },
+      "answer": "A",
+      "explanation": "COP = CSP + objectif.",
+      "why": {
+        "B": "Les domaines appartiennent aux variables.",
+        "C": "C'est une technique de recherche, pas un élément du modèle.",
+        "D": "Une contrainte de plus donne toujours un CSP."
+      },
+      "ref": "Programmation par contraintes",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-contraintes-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "X et Y sont dans {1, 2, 3} et X < Y. Que reste-t-il après propagation ?",
+      "choices": {
+        "A": "X dans {1, 2, 3} et Y dans {2, 3}",
+        "B": "X dans {1} et Y dans {3}",
+        "C": "X dans {1, 2} et Y dans {2, 3}",
+        "D": "X dans {1, 2} et Y dans {1, 2, 3}"
+      },
+      "answer": "C",
+      "explanation": "X = 3 n'a aucun Y plus grand, et Y = 1 n'a aucun X plus petit.",
+      "why": {
+        "A": "X = 3 est impossible.",
+        "B": "X = 2 marche avec Y = 3, et Y = 2 avec X = 1.",
+        "D": "Y = 1 est impossible."
+      },
+      "ref": "Programmation par contraintes",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-contraintes-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "La propagation ne change plus rien, et plusieurs domaines ont encore 2 valeurs. Que fait-on ?",
+      "choices": {
+        "A": "On s'arrête, le problème est résolu",
+        "B": "On essaie une valeur, puis on propage encore",
+        "C": "On conclut qu'il n'y a pas de solution",
+        "D": "On relance la propagation jusqu'à une solution"
+      },
+      "answer": "B",
+      "explanation": "C'est la recherche. La propagation seule ne suffit pas toujours.",
+      "why": {
+        "A": "Il faut une seule valeur par variable.",
+        "C": "Il n'y a échec que si un domaine est vide.",
+        "D": "Elle ne change plus rien."
+      },
+      "ref": "Programmation par contraintes",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-contraintes-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Après un essai X = 2, le domaine de Y devient vide. Que fait-on ?",
+      "choices": {
+        "A": "On remet toutes les valeurs dans Y et on continue",
+        "B": "On enlève la contrainte qui a vidé Y",
+        "C": "On conclut que le problème n'a pas de solution",
+        "D": "On revient en arrière et on essaie une autre valeur"
+      },
+      "answer": "D",
+      "explanation": "C'est le backtracking : l'essai était mauvais.",
+      "why": {
+        "A": "X = 2 resterait impossible.",
+        "B": "On ne change jamais les règles du problème.",
+        "C": "Seul cet essai échoue, d'autres valeurs de X restent."
+      },
+      "ref": "Programmation par contraintes",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-contraintes-006",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Quelles sont les solutions (X, Y, Z) de ce problème ?",
+      "code": "X, Y, Z dans {1, 2, 3, 4}\nX < Y\nY < Z\nX + Z = 5",
+      "choices": {
+        "A": "(1, 2, 4) et (1, 2, 3)",
+        "B": "(1, 2, 4) et (1, 3, 4)",
+        "C": "(1, 2, 4) seulement",
+        "D": "(1, 3, 4) et (2, 3, 3)"
+      },
+      "answer": "B",
+      "explanation": "X = 1 donne Z = 4, donc Y vaut 2 ou 3. X = 2 donne Z = 3 : aucun Y entre les deux.",
+      "why": {
+        "A": "1 + 3 = 4, pas 5.",
+        "C": "Y = 3 marche aussi : 1 < 3 < 4.",
+        "D": "Y < Z interdit (2, 3, 3)."
+      },
+      "ref": "Exemple complet",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-contraintes-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle variable choisir en premier pendant la recherche ?",
+      "choices": {
+        "A": "Celle qui a le plus grand domaine",
+        "B": "Celle qui a le moins de contraintes",
+        "C": "Celle qui a le plus petit domaine",
+        "D": "Celle dont la valeur gêne le plus les autres"
+      },
+      "answer": "C",
+      "explanation": "Si elle échoue, on le sait tout de suite.",
+      "why": {
+        "A": "On découvrirait les échecs plus tard.",
+        "B": "La règle de la fiche porte sur la taille du domaine.",
+        "D": "Pour la valeur, on prend celle qui gêne le moins."
+      },
+      "ref": "Programmation par contraintes",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-contraintes-008",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "On maximise Y et on vient de trouver une solution avec Y = 2. Que fait-on ensuite ?",
+      "choices": {
+        "A": "On ajoute la contrainte Y > 2 et on continue",
+        "B": "On ajoute la contrainte Y < 2 et on continue",
+        "C": "On s'arrête, car la première solution est optimale",
+        "D": "On ajoute la contrainte Y ≥ 2 et on continue"
+      },
+      "answer": "A",
+      "explanation": "Quand il n'y a plus de solution, la dernière trouvée est optimale.",
+      "why": {
+        "B": "On chercherait des solutions moins bonnes.",
+        "C": "Rien ne le garantit encore.",
+        "D": "On pourrait retrouver la même solution sans progresser."
+      },
+      "ref": "Exemple complet",
+      "source": "fiches-nadou"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "optimisation-combinatoire-contraintes-f001",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "CSP ou COP ?",
+      "back": "CSP : variables, domaines, contraintes. COP : un CSP avec en plus un objectif.",
+      "ref": "Programmation par contraintes",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-contraintes-f002",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Propagation ou recherche ?",
+      "back": "Propagation : enlever les valeurs impossibles jusqu'à ce que rien ne change. Recherche : essayer une valeur, puis propager.",
+      "ref": "Programmation par contraintes",
+      "source": "fiches-nadou"
+    },
+    {
+      "id": "optimisation-combinatoire-contraintes-f003",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Backtracking ?",
+      "back": "Un domaine devient vide : l'essai est mauvais, on revient en arrière et on essaie une autre valeur.",
+      "ref": "Programmation par contraintes",
+      "source": "fiches-nadou"
+    }
+  ]
+}
