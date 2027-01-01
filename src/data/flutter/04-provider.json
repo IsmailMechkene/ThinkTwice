@@ -1,0 +1,660 @@
+{
+  "id": "provider",
+  "title": "État partagé avec Provider",
+  "order": 4,
+  "description": "ChangeNotifier, ChangeNotifierProvider, Consumer, read et watch, setState ou Provider, exemple de la couleur dynamique.",
+  "questions": [
+    {
+      "id": "flutter-provider-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "L'AppBar, un texte et un bouton doivent tous suivre la même couleur de thème. Quelle solution le cours propose-t-il ?",
+      "choices": {
+        "A": "Copier la couleur dans le State de chaque widget",
+        "B": "Stocker la couleur dans une seule classe commune, accessible aux widgets",
+        "C": "Passer la couleur à chaque page avec Navigator.push",
+        "D": "Déclarer la couleur sous dependencies dans pubspec.yaml"
+      },
+      "answer": "B",
+      "explanation": "Un même état est utilisé par plusieurs parties de l'application : on le stocke une seule fois et on le rend accessible à ceux qui en ont besoin.",
+      "why": {
+        "A": "Les copies peuvent diverger : le cours veut une seule classe commune.",
+        "C": "Navigator.push ouvre une page ; il ne garde pas à jour plusieurs widgets déjà affichés.",
+        "D": "dependencies liste les packages du projet, pas l'état de l'application."
+      },
+      "ref": "Chapitre 4 — Pourquoi utiliser Provider ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-002",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelle association entre concept et responsabilité est correcte ?",
+      "choices": {
+        "A": "ChangeNotifier partage, ChangeNotifierProvider écoute, Consumer gère",
+        "B": "ChangeNotifier écoute, ChangeNotifierProvider gère, Consumer partage",
+        "C": "ChangeNotifier gère, ChangeNotifierProvider écoute, Consumer partage",
+        "D": "ChangeNotifier gère, ChangeNotifierProvider partage, Consumer écoute"
+      },
+      "answer": "D",
+      "explanation": "Le modèle gère l'état, le Provider le partage, le Consumer actualise l'affichage.",
+      "why": {
+        "A": "Les trois rôles sont décalés : c'est le modèle ChangeNotifier qui gère les données.",
+        "B": "Le ChangeNotifier est écouté ; c'est le Consumer qui écoute.",
+        "C": "Les deux derniers sont inversés : le Provider partage et le Consumer écoute."
+      },
+      "ref": "Chapitre 4 — Les trois concepts essentiels",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un étudiant ajoute à la main la ligne `provider: ^6.1.6` dans pubspec.yaml. Que doit-il faire ensuite ?",
+      "choices": {
+        "A": "Lancer `flutter pub get`",
+        "B": "Lancer `flutter doctor`",
+        "C": "Lancer `flutter create`",
+        "D": "Rien : l'import suffit à télécharger le package"
+      },
+      "answer": "A",
+      "explanation": "Après un ajout manuel au fichier, il faut lancer flutter pub get. La commande flutter pub add, elle, ajoute la dépendance et récupère les packages.",
+      "why": {
+        "B": "flutter doctor analyse l'environnement ; il ne récupère pas les packages.",
+        "C": "flutter create crée un nouveau projet.",
+        "D": "L'import utilise un package déjà récupéré ; il ne le télécharge pas."
+      },
+      "ref": "Chapitre 4 — Installation du package Provider",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-004",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Quelle commande ajoute la dépendance Provider au projet, et où l'exécuter ?",
+      "choices": {
+        "A": "`flutter pub add provider`, dans le dossier lib/",
+        "B": "`flutter create provider`, dans le dossier de pubspec.yaml",
+        "C": "`flutter pub add provider`, dans le dossier de pubspec.yaml",
+        "D": "`flutter run provider`, dans le dossier lib/"
+      },
+      "answer": "C",
+      "explanation": "On se place à la racine du projet, puis on exécute flutter pub add provider.",
+      "why": {
+        "A": "Le cours demande de se placer à la racine du projet, là où se trouve pubspec.yaml.",
+        "B": "Cette commande crée un projet nommé provider au lieu d'ajouter un package.",
+        "D": "flutter run lance l'application ; il n'ajoute pas de dépendance."
+      },
+      "ref": "Chapitre 4 — Installation du package Provider",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-005",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Ce modèle compile, mais un clic qui appelle `changeThemeColor(Colors.red)` ne change rien à l'écran. Pourquoi ?",
+      "code": "class ThemeProvider extends ChangeNotifier {\n  Color mainColor = Colors.blue;\n\n  void changeThemeColor(Color color) {\n    mainColor = color;\n  }\n}",
+      "choices": {
+        "A": "Il manque `setState()` autour de l'affectation",
+        "B": "mainColor garde la valeur Colors.blue",
+        "C": "Il manque `notifyListeners()` après l'affectation",
+        "D": "La classe devrait hériter de StatelessWidget"
+      },
+      "answer": "C",
+      "explanation": "Sans notifyListeners(), mainColor change mais les widgets abonnés ne sont pas avertis, donc pas reconstruits.",
+      "why": {
+        "A": "setState appartient à la classe State ; un ChangeNotifier utilise notifyListeners().",
+        "B": "L'affectation a bien lieu : la valeur change, mais personne n'est averti.",
+        "D": "Le modèle n'est pas un widget ; il hérite bien de ChangeNotifier."
+      },
+      "ref": "Chapitre 4 — Quand utiliser ChangeNotifier ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-006",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans la méthode ci-dessous, les deux lignes ont été inversées. Quel ordre le cours impose-t-il, et pourquoi ?",
+      "code": "void changeThemeColor(Color color) {\n  notifyListeners();\n  mainColor = color;\n}",
+      "choices": {
+        "A": "Modifier puis notifier : on avertit d'un changement déjà fait",
+        "B": "Notifier puis modifier : les widgets se préparent au changement",
+        "C": "Peu importe : notifyListeners() affecte aussi la valeur",
+        "D": "Notifier avant et après : un seul appel ne suffit pas"
+      },
+      "answer": "A",
+      "explanation": "Le cours donne l'ordre : 1. modifier mainColor, 2. appeler notifyListeners().",
+      "why": {
+        "B": "La notification suit la modification ; il n'y a pas de phase de préparation.",
+        "C": "notifyListeners() avertit seulement ; c'est mainColor = color qui affecte.",
+        "D": "Un seul appel, après la modification, suffit dans le cours."
+      },
+      "ref": "Chapitre 4 — Quand utiliser ChangeNotifier ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-007",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Parmi ces classes, laquelle a le plus intérêt à hériter de ChangeNotifier ?",
+      "choices": {
+        "A": "Une page d'aide dont le texte ne change jamais",
+        "B": "Un panier d'achat modifié et affiché sur plusieurs pages",
+        "C": "Un bouton qui ferme simplement une boîte de dialogue",
+        "D": "Un champ qui affiche ou masque son propre mot de passe"
+      },
+      "answer": "B",
+      "explanation": "ChangeNotifier convient dès qu'un modèle contient des données susceptibles de changer et d'être observées ; le panier est un exemple du cours.",
+      "why": {
+        "A": "Sans donnée qui change, il n'y a rien à notifier.",
+        "C": "Il déclenche une action ; il ne contient pas de données à observer.",
+        "D": "C'est l'exemple d'état local du cours : setState suffit."
+      },
+      "ref": "Chapitre 4 — Quand utiliser ChangeNotifier ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-008",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans ce code, quel est le rôle du paramètre `create` ?",
+      "code": "ChangeNotifierProvider(\n  create: (context) => ThemeProvider(),\n  child: const MyApp(),\n)",
+      "choices": {
+        "A": "Désigner le widget placé sous le Provider",
+        "B": "Reconstruire l'interface à chaque notification",
+        "C": "Créer le widget MyApp au démarrage",
+        "D": "Créer l'instance du modèle à partager"
+      },
+      "answer": "D",
+      "explanation": "create crée une instance de ThemeProvider ; le Provider gère aussi sa durée de vie.",
+      "why": {
+        "A": "C'est le rôle de child.",
+        "B": "C'est le rôle du builder d'un Consumer.",
+        "C": "MyApp est fourni par child ; create renvoie un ThemeProvider."
+      },
+      "ref": "Chapitre 4 — ChangeNotifierProvider : partager le modèle",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Avec `ChangeNotifierProvider(create: ..., child: const MyApp())`, qui peut accéder au modèle ?",
+      "choices": {
+        "A": "MyApp uniquement, car il est l'enfant direct",
+        "B": "MyApp et ses descendants, avec une instance chacun",
+        "C": "Tous les widgets, même ceux placés au-dessus",
+        "D": "MyApp et tous ses descendants, avec la même instance"
+      },
+      "answer": "D",
+      "explanation": "MyApp et tous ses descendants peuvent retrouver la même instance du modèle.",
+      "why": {
+        "A": "Les descendants de child ont aussi accès au modèle.",
+        "B": "Le modèle est partagé : tous retrouvent la même instance.",
+        "C": "Le Provider rend le modèle accessible à ses descendants seulement."
+      },
+      "ref": "Chapitre 4 — ChangeNotifierProvider : partager le modèle",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-010",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un état n'est utilisé que par HomePage et ses widgets. Où le cours conseille-t-il de placer le ChangeNotifierProvider ?",
+      "choices": {
+        "A": "Au-dessus de MyApp",
+        "B": "Au-dessus de HomePage",
+        "C": "Sous le bouton qui modifie l'état",
+        "D": "Dans la classe du modèle"
+      },
+      "answer": "B",
+      "explanation": "Si les données ne concernent qu'une page, on place le Provider juste au-dessus de cette page.",
+      "why": {
+        "A": "C'est l'emplacement d'un état qui concerne toute l'application.",
+        "C": "Le Provider doit être un ancêtre des widgets qui utilisent l'état.",
+        "D": "Le modèle est une classe de données ; le Provider se place dans l'arbre de widgets."
+      },
+      "ref": "Chapitre 4 — Où placer ChangeNotifierProvider ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-011",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans cet arbre, l'AppBar et le bouton doivent partager ThemeProvider. Quel est le problème ?",
+      "code": "HomePage\n ├─ AppBar            (lit mainColor)\n └─ ChangeNotifierProvider : ThemeProvider()\n     └─ Bouton        (modifie mainColor)",
+      "choices": {
+        "A": "Le bouton n'a pas accès au modèle",
+        "B": "Un Provider doit toujours être au-dessus de MyApp",
+        "C": "Le Provider n'est pas un ancêtre de l'AppBar",
+        "D": "L'AppBar ne peut pas lire un modèle partagé"
+      },
+      "answer": "C",
+      "explanation": "Le Provider doit être un ancêtre de tous les widgets qui ont besoin de l'état ; ici, il faudrait le remonter au-dessus de HomePage.",
+      "why": {
+        "A": "Le bouton est un descendant du Provider : il y a accès.",
+        "B": "Non : il peut être au-dessus d'une page ou d'un sous-arbre.",
+        "D": "Elle le peut, dans un Consumer, si le Provider est au-dessus d'elle."
+      },
+      "ref": "Chapitre 4 — Où placer ChangeNotifierProvider ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-012",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans `builder: (context, provider, child)` d'un `Consumer<ThemeProvider>`, que contient `provider` ?",
+      "choices": {
+        "A": "L'instance de ThemeProvider, avec ses données et méthodes",
+        "B": "Le widget ChangeNotifierProvider placé plus haut",
+        "C": "Uniquement la valeur de mainColor",
+        "D": "Un widget réutilisé sans être reconstruit"
+      },
+      "answer": "A",
+      "explanation": "provider est l'instance du modèle : on y lit mainColor et on peut appeler ses méthodes.",
+      "why": {
+        "B": "C'est le modèle partagé qui est reçu, pas le widget qui le partage.",
+        "C": "On reçoit tout le modèle ; on lit ensuite provider.mainColor.",
+        "D": "C'est la description du paramètre child."
+      },
+      "ref": "Chapitre 4 — Consumer : écouter les changements",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-013",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans un Consumer, une partie du sous-arbre ne dépend pas du modèle et ne devrait pas être reconstruite à chaque notification. Quel paramètre du builder sert à cela ?",
+      "choices": {
+        "A": "`child`",
+        "B": "`context`",
+        "C": "`provider`",
+        "D": "`create`"
+      },
+      "answer": "A",
+      "explanation": "child est un widget facultatif, réutilisable sans être reconstruit par le builder.",
+      "why": {
+        "B": "C'est le contexte du widget ; il n'évite aucune reconstruction.",
+        "C": "C'est l'instance du modèle, avec ses données et ses méthodes.",
+        "D": "create est un paramètre de ChangeNotifierProvider, pas du builder."
+      },
+      "ref": "Chapitre 4 — Consumer : écouter les changements",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-014",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi l'exemple du cours enveloppe-t-il MaterialApp dans un `Consumer<ThemeProvider>` ?",
+      "choices": {
+        "A": "Pour créer l'instance de ThemeProvider",
+        "B": "Pour que les pages aient accès au modèle",
+        "C": "Pour recalculer le thème de l'application quand mainColor change",
+        "D": "Pour éviter d'appeler notifyListeners() dans le modèle"
+      },
+      "answer": "C",
+      "explanation": "À chaque notification, le builder fournit un nouveau ThemeData à MaterialApp, et les widgets qui utilisent ce thème s'actualisent.",
+      "why": {
+        "A": "C'est ChangeNotifierProvider qui crée l'instance, avec create.",
+        "B": "Cet accès vient du ChangeNotifierProvider placé au-dessus.",
+        "D": "Sans notification, le Consumer ne réexécuterait pas son builder."
+      },
+      "ref": "Chapitre 4 — Appliquer la couleur au thème de l'application",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-015",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que fait `ColorScheme.fromSeed(seedColor: provider.mainColor)` ?",
+      "choices": {
+        "A": "Il remplace la valeur de mainColor dans le modèle",
+        "B": "Il ouvre un sélecteur pour choisir mainColor",
+        "C": "Il colore uniquement l'arrière-plan de l'AppBar",
+        "D": "Il génère les couleurs du thème à partir de mainColor"
+      },
+      "answer": "D",
+      "explanation": "fromSeed calcule les couleurs du thème à partir de la couleur de base fournie.",
+      "why": {
+        "A": "Il lit mainColor ; seule changeThemeColor la modifie.",
+        "B": "C'est le widget ColorPicker qui permet de choisir.",
+        "C": "Il produit le jeu de couleurs de tout le thème."
+      },
+      "ref": "Chapitre 4 — Appliquer la couleur au thème de l'application",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-016",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Un bouton doit seulement appeler `changeThemeColor(Colors.red)` au clic. Que faut-il écrire dans onPressed ?",
+      "choices": {
+        "A": "`context.watch<ThemeProvider>().changeThemeColor(Colors.red);`",
+        "B": "`context.read<ThemeProvider>().changeThemeColor(Colors.red);`",
+        "C": "`ThemeProvider().changeThemeColor(Colors.red);`",
+        "D": "`setState(() => changeThemeColor(Colors.red));`"
+      },
+      "answer": "B",
+      "explanation": "Dans un événement comme onPressed, on utilise read pour accéder au modèle sans s'y abonner.",
+      "why": {
+        "A": "watch crée un abonnement et s'utilise dans build ; le bouton n'a pas besoin d'écouter.",
+        "C": "Cela crée une nouvelle instance que personne n'écoute, au lieu du modèle partagé.",
+        "D": "setState gère l'état local ; changeThemeColor est une méthode du modèle partagé."
+      },
+      "ref": "Chapitre 4 — Modifier l'état à partir d'un bouton",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-017",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Le texte ci-dessous reste bleu après `changeThemeColor(Colors.red)`, alors que le modèle appelle bien notifyListeners() et qu'aucun widget parent n'est reconstruit. Quelle est la cause ?",
+      "code": "Widget build(BuildContext context) {\n  final color = context.read<ThemeProvider>().mainColor;\n  return Text('Bonjour', style: TextStyle(color: color));\n}",
+      "choices": {
+        "A": "read renvoie une copie ; il faut recréer le ThemeProvider",
+        "B": "read ne crée pas d'abonnement ; il faut watch ou un Consumer",
+        "C": "Un StatelessWidget ne peut pas réagir à un modèle",
+        "D": "mainColor est lue avant TextStyle ; il faut inverser"
+      },
+      "answer": "B",
+      "explanation": "Le widget lit la valeur une fois sans écouter le modèle : la notification ne le reconstruit pas.",
+      "why": {
+        "A": "read donne accès à l'instance partagée, pas à une copie.",
+        "C": "Provider fonctionne avec StatelessWidget et StatefulWidget.",
+        "D": "L'ordre de lecture n'est pas en cause : le widget n'est jamais averti."
+      },
+      "ref": "Chapitre 4 — read, watch et Consumer",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-018",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quelle ligne convient dans build pour que le widget soit reconstruit à chaque changement de couleur ?",
+      "choices": {
+        "A": "`final c = context.watch<ThemeProvider>().mainColor;`",
+        "B": "`final c = context.read<ThemeProvider>().mainColor;`",
+        "C": "`final c = ThemeProvider().mainColor;`",
+        "D": "`final c = notifyListeners().mainColor;`"
+      },
+      "answer": "A",
+      "explanation": "watch donne accès au modèle et abonne le widget : il s'utilise dans build.",
+      "why": {
+        "B": "read donne la valeur mais n'écoute pas les changements.",
+        "C": "On lit une nouvelle instance, toujours bleue, et non le modèle partagé.",
+        "D": "notifyListeners() avertit les écouteurs ; il ne donne pas accès au modèle."
+      },
+      "ref": "Chapitre 4 — read, watch et Consumer",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-019",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans une grande page, seul un petit Text dépend du modèle. Quel choix limite la reconstruction à ce Text ?",
+      "choices": {
+        "A": "context.watch au début du build de la page",
+        "B": "context.read au début du build de la page",
+        "C": "Un setState appelé dans la classe du modèle",
+        "D": "Un Consumer placé autour du Text"
+      },
+      "answer": "D",
+      "explanation": "Consumer reconstruit uniquement la partie définie par son builder.",
+      "why": {
+        "A": "C'est le widget qui appelle watch, donc toute la page, qui est reconstruit.",
+        "B": "read n'écoute pas : le Text ne serait pas actualisé.",
+        "C": "setState appartient à State, et non à un ChangeNotifier."
+      },
+      "ref": "Chapitre 4 — read, watch et Consumer",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-020",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Quel est l'ordre des événements après un clic sur « Changer la couleur » ?",
+      "choices": {
+        "A": "notifyListeners → changeThemeColor → builder → mainColor modifiée",
+        "B": "changeThemeColor → builder → mainColor modifiée → notifyListeners",
+        "C": "changeThemeColor → mainColor modifiée → notifyListeners → builder",
+        "D": "builder → changeThemeColor → notifyListeners → mainColor modifiée"
+      },
+      "answer": "C",
+      "explanation": "Le bouton appelle la méthode, le modèle change la valeur et notifie, puis le Consumer réexécute son builder.",
+      "why": {
+        "A": "La notification ne peut venir qu'après l'appel de la méthode et la modification.",
+        "B": "Le builder est réexécuté en réponse à la notification, donc en dernier.",
+        "D": "Le clic appelle d'abord la méthode ; la valeur change avant la notification."
+      },
+      "ref": "Chapitre 4 — Que se passe-t-il après un clic ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-021",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Pour quel besoin le cours juge-t-il que `setState` suffit ?",
+      "choices": {
+        "A": "Partager un panier d'achat entre plusieurs pages",
+        "B": "Afficher ou masquer un mot de passe dans un champ",
+        "C": "Changer le thème de toute l'application",
+        "D": "Garder une sélection visible sur deux pages"
+      },
+      "answer": "B",
+      "explanation": "Un état local simple, propre à un widget, convient à setState.",
+      "why": {
+        "A": "C'est l'exemple du cours pour Provider : l'état est partagé.",
+        "C": "Cet état concerne toute l'application : le cours le gère avec Provider.",
+        "D": "L'état est partagé entre deux pages, ce qui justifie Provider."
+      },
+      "ref": "Chapitre 4 — setState ou Provider ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-022",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans la comparaison du cours, quelle affirmation est vraie ?",
+      "choices": {
+        "A": "Avec setState, l'état est dans une classe métier indépendante",
+        "B": "Avec Provider, seuls les StatefulWidget peuvent lire l'état",
+        "C": "Avec setState, la notification passe par notifyListeners()",
+        "D": "Avec Provider, l'état est dans une classe métier indépendante"
+      },
+      "answer": "D",
+      "explanation": "setState : état dans la classe State, local au widget. Provider : état dans une classe métier, partagé entre descendants.",
+      "why": {
+        "A": "Avec setState, les données sont dans la classe State.",
+        "B": "Provider fonctionne avec StatelessWidget et StatefulWidget.",
+        "C": "notifyListeners() est le mécanisme de ChangeNotifier."
+      },
+      "ref": "Chapitre 4 — setState ou Provider ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-023",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans l'exemple complet, l'utilisateur choisit le rouge dans le ColorPicker sans toucher au bouton « Fermer ». Quelle est la couleur de l'application ?",
+      "choices": {
+        "A": "Rouge : onColorChanged a déjà mis à jour le modèle",
+        "B": "Bleue : le bouton « Fermer » valide le choix",
+        "C": "Bleue : read n'autorise pas à modifier le modèle",
+        "D": "Rouge dans le dialogue seulement, bleue ailleurs"
+      },
+      "answer": "A",
+      "explanation": "Chaque choix appelle changeThemeColor immédiatement ; « Fermer » ne fait que fermer le dialogue.",
+      "why": {
+        "B": "« Fermer » appelle seulement Navigator.pop ; il ne valide rien.",
+        "C": "read sert justement à appeler une méthode du modèle sans l'écouter.",
+        "D": "Les Consumers de MyApp, de l'AppBar et du Text lisent tous la nouvelle couleur."
+      },
+      "ref": "Chapitre 4 — Exemple complet : choisir une couleur",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-024",
+      "difficulty": "hard",
+      "tier": "bonus",
+      "question": "Pourquoi l'exemple place-t-il le Consumer de l'AppBar dans un `PreferredSize` ?",
+      "choices": {
+        "A": "Pour que l'AppBar puisse accéder au ThemeProvider",
+        "B": "Pour choisir un texte blanc ou noir selon le fond",
+        "C": "Pour donner la hauteur attendue, que le Consumer ne fournit pas",
+        "D": "Pour éviter que l'AppBar soit reconstruite"
+      },
+      "answer": "C",
+      "explanation": "PreferredSize donne la hauteur (kToolbarHeight) attendue pour l'AppBar lorsqu'elle est enveloppée dans un Consumer.",
+      "why": {
+        "A": "Cet accès vient du ChangeNotifierProvider placé plus haut.",
+        "B": "C'est le rôle de estimateBrightnessForColor.",
+        "D": "On veut au contraire qu'elle soit actualisée à chaque changement."
+      },
+      "ref": "Chapitre 4 — Exemple complet : actualiser l'AppBar",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-025",
+      "difficulty": "medium",
+      "tier": "bonus",
+      "question": "Dans l'exemple, à quoi sert `ThemeData.estimateBrightnessForColor(provider.mainColor)` ?",
+      "choices": {
+        "A": "À rendre mainColor plus claire ou plus sombre",
+        "B": "À désactiver la transparence du sélecteur",
+        "C": "À choisir un texte blanc ou noir selon le fond",
+        "D": "À générer toutes les couleurs du thème"
+      },
+      "answer": "C",
+      "explanation": "On affiche du blanc sur un fond sombre et du noir sur un fond clair, pour le contraste.",
+      "why": {
+        "A": "La méthode estime la luminosité ; elle ne modifie pas la couleur.",
+        "B": "C'est enableAlpha: false qui le fait.",
+        "D": "C'est le rôle de ColorScheme.fromSeed."
+      },
+      "ref": "Chapitre 4 — Exemple complet : actualiser l'AppBar",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-026",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans l'exemple en trois fichiers, où se trouve la création du provider global ?",
+      "choices": {
+        "A": "main.dart",
+        "B": "theme_provider.dart",
+        "C": "home_page.dart",
+        "D": "pubspec.yaml"
+      },
+      "answer": "A",
+      "explanation": "main.dart crée le provider global, puis configure MaterialApp à partir de la couleur.",
+      "why": {
+        "B": "Ce fichier définit le modèle ; il ne le place pas dans l'arbre de widgets.",
+        "C": "Ce fichier affiche l'interface et transmet la couleur au modèle.",
+        "D": "Ce fichier déclare les packages, pas les widgets."
+      },
+      "ref": "Chapitre 4 — Exemple complet : couleur dynamique",
+      "source": "cours-provider"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "flutter-provider-f001",
+      "kind": "definition",
+      "tier": "core",
+      "front": "ChangeNotifier ?",
+      "back": "Classe qui contient un état et avertit ses écouteurs avec notifyListeners() après chaque modification.",
+      "ref": "Chapitre 4 — ChangeNotifier",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-f002",
+      "kind": "definition",
+      "tier": "core",
+      "front": "ChangeNotifierProvider ?",
+      "back": "Widget qui crée le modèle (create), gère sa durée de vie et le rend accessible à ses descendants (child).",
+      "ref": "Chapitre 4 — ChangeNotifierProvider",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-f003",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Consumer<T> ?",
+      "back": "Widget qui écoute le modèle et réexécute son builder à chaque notification.",
+      "ref": "Chapitre 4 — Consumer",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-f004",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "read vs watch ?",
+      "back": "read : accès sans écoute, dans un événement (onPressed). watch : accès avec écoute, dans build.",
+      "ref": "Chapitre 4 — read, watch et Consumer",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-f005",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "watch vs Consumer ?",
+      "back": "Les deux écoutent. watch reconstruit le widget qui l'appelle ; Consumer seulement la partie définie par son builder.",
+      "ref": "Chapitre 4 — read, watch et Consumer",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-f006",
+      "kind": "why",
+      "tier": "core",
+      "front": "Que se passe-t-il sans notifyListeners() ?",
+      "back": "La valeur change dans le modèle, mais les widgets abonnés ne sont pas avertis : l'affichage ne bouge pas.",
+      "ref": "Chapitre 4 — Quand utiliser ChangeNotifier ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-f007",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "Où placer le ChangeNotifierProvider ?",
+      "back": "Toute l'application : au-dessus de MyApp. Une page : au-dessus d'elle. Un groupe : au-dessus du plus petit sous-arbre concerné.",
+      "ref": "Chapitre 4 — Où placer ChangeNotifierProvider ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-f008",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "setState vs Provider ?",
+      "back": "setState : état local, dans la classe State. Provider : état partagé, dans une classe métier indépendante.",
+      "ref": "Chapitre 4 — setState ou Provider ?",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-f009",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Paramètres du builder d'un Consumer ?",
+      "back": "context : contexte du widget. provider : instance du modèle. child : widget facultatif non reconstruit.",
+      "ref": "Chapitre 4 — Consumer",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-f010",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Installer Provider ?",
+      "back": "`flutter pub add provider` à la racine du projet, puis importer package:provider/provider.dart.",
+      "ref": "Chapitre 4 — Installation du package Provider",
+      "source": "cours-provider"
+    },
+    {
+      "id": "flutter-provider-f011",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Chaîne de mise à jour après un clic ?",
+      "back": "Bouton → méthode du modèle → donnée modifiée → notifyListeners() → builder du Consumer → nouvel affichage.",
+      "ref": "Chapitre 4 — Que se passe-t-il après un clic ?",
+      "source": "cours-provider"
+    }
+  ]
+}

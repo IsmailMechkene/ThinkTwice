@@ -1,14 +1,24 @@
 {
   "name": "Développement mobile : Flutter",
-  "description": "Introduction à Flutter et Dart, structure d'un projet, widgets de base, listes, formulaires et navigation.",
+  "description": "Introduction à Flutter et Dart, structure d'un projet, widgets de base, listes, formulaires, navigation et état partagé avec Provider.",
   "icon": "📱",
   "color": "#0284c7",
   "language": "fr",
   "contributors": [],
   "sources": {
     "resume-flutter": {
-      "label": "Résumé — Développement mobile : Flutter (chapitres 1 à 3)",
+      "label": "Résumé — Développement mobile : Flutter (chapitres 1 à 4 et TP)",
       "file": "courses/flutter/Resume_Flutter.pdf",
+      "author": ""
+    },
+    "cours-provider": {
+      "label": "Cours — Gestion de l'état partagé : Provider",
+      "file": "courses/flutter/5.Provider.pdf",
+      "author": "Dr. Ing. Elhem Elkout"
+    },
+    "tp-provider": {
+      "label": "TP — Liste de sélection avec Provider",
+      "file": "courses/flutter/TP Provider.pdf",
       "author": ""
     }
   }

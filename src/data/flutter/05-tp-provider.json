@@ -1,0 +1,266 @@
+{
+  "id": "tp-provider",
+  "title": "TP : liste de sélection avec Provider",
+  "order": 5,
+  "description": "SelectionProvider, toggleSelection, cases à cocher, navigation vers la page des éléments cochés.",
+  "questions": [
+    {
+      "id": "flutter-tp-provider-001",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans le TP, la liste des fruits et la page des éléments cochés utilisent la même sélection. Où placer le ChangeNotifierProvider ?",
+      "choices": {
+        "A": "Dans SelectionPage, autour du ListView",
+        "B": "Dans SelectedPage, autour du body",
+        "C": "Dans main(), au-dessus de MyApp",
+        "D": "Dans chaque page, avec un Provider chacune"
+      },
+      "answer": "C",
+      "explanation": "Le TP demande de fournir une instance de SelectionProvider à toute l'application, depuis main().",
+      "why": {
+        "A": "SelectedPage est une autre page : elle ne serait pas sous ce Provider.",
+        "B": "SelectionPage, qui coche les éléments, n'aurait pas accès au modèle.",
+        "D": "Il y aurait deux instances, donc deux sélections différentes."
+      },
+      "ref": "TP — Liste de sélection avec Provider : main.dart",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-002",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que doit faire `toggleSelection(String item)` dans SelectionProvider ?",
+      "choices": {
+        "A": "Ajouter ou retirer l'élément, puis appeler notifyListeners()",
+        "B": "Ajouter l'élément, puis appeler notifyListeners()",
+        "C": "Ajouter ou retirer l'élément, puis appeler setState()",
+        "D": "Renvoyer true si l'élément est déjà sélectionné"
+      },
+      "answer": "A",
+      "explanation": "La méthode bascule l'élément dans la sélection, puis avertit l'interface.",
+      "why": {
+        "B": "Il faut aussi pouvoir décocher : la méthode retire l'élément déjà présent.",
+        "C": "Le modèle est un ChangeNotifier : il notifie avec notifyListeners().",
+        "D": "La méthode modifie la sélection ; elle ne se contente pas de la tester."
+      },
+      "ref": "TP — Liste de sélection avec Provider : selection_modele.dart",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-003",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "La sélection est vide. On appelle toggleSelection avec 'Pomme', puis 'Fraise', puis 'Pomme'. Que contient `selection` ?",
+      "code": "void toggleSelection(String item) {\n  if (_selection.contains(item)) {\n    _selection.remove(item);\n  } else {\n    _selection.add(item);\n  }\n  notifyListeners();\n}",
+      "choices": {
+        "A": "Pomme et Fraise",
+        "B": "Pomme, Fraise et Pomme",
+        "C": "Aucun élément",
+        "D": "Fraise"
+      },
+      "answer": "D",
+      "explanation": "Pomme est ajoutée, Fraise est ajoutée, puis Pomme est retirée : il reste Fraise.",
+      "why": {
+        "A": "Le deuxième appel avec 'Pomme' la retire de la sélection.",
+        "B": "Un Set ne garde pas de doublon, et ici 'Pomme' est retirée.",
+        "C": "'Fraise' n'a été basculée qu'une fois : elle reste sélectionnée."
+      },
+      "ref": "TP — Liste de sélection avec Provider : selection_modele.dart",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-004",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Dans SelectionProvider, comment les pages lisent-elles `_elements` et `_selection`, qui sont privés ?",
+      "choices": {
+        "A": "Par les paramètres du constructeur de chaque page",
+        "B": "Par les getters publics elements et selection",
+        "C": "Par la valeur de retour de toggleSelection",
+        "D": "Par un TextEditingController partagé"
+      },
+      "answer": "B",
+      "explanation": "Le TP demande deux attributs privés et deux getters publics pour y accéder.",
+      "why": {
+        "A": "Le TP partage les données avec Provider, sans les passer de page en page.",
+        "C": "toggleSelection modifie la sélection ; elle ne sert pas à la lire.",
+        "D": "Un contrôleur lit la saisie d'un TextField ; il n'y en a pas ici."
+      },
+      "ref": "TP — Liste de sélection avec Provider : selection_modele.dart",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-005",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Pour chaque fruit, comment relier le CheckboxListTile au SelectionProvider ?",
+      "choices": {
+        "A": "value : toggleSelection(item) ; onChanged : selection.contains(item)",
+        "B": "value : selection.contains(item) ; onChanged : toggleSelection(item)",
+        "C": "value : elements.contains(item) ; onChanged : toggleSelection(item)",
+        "D": "value : selection.contains(item) ; onChanged : notifyListeners()"
+      },
+      "answer": "B",
+      "explanation": "La case est cochée si l'élément est dans la sélection, et le changement appelle la méthode du modèle.",
+      "why": {
+        "A": "Les rôles sont inversés : value lit l'état, onChanged le modifie.",
+        "C": "Tous les fruits sont dans elements : toutes les cases seraient cochées.",
+        "D": "La notification seule ne modifie pas la sélection ; c'est toggleSelection qui le fait."
+      },
+      "ref": "TP — Liste de sélection avec Provider : selection_page.dart",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-006",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Dans son TP, un étudiant récupère le modèle au début du build de SelectionPage avec `context.read<SelectionProvider>()`. Il clique sur une case : elle ne semble pas se cocher. Quelle correction apporter ?",
+      "choices": {
+        "A": "Remplacer le Set par une List",
+        "B": "Placer le Provider dans SelectionPage",
+        "C": "Remplacer ListView par ListView.builder",
+        "D": "Utiliser context.watch dans build"
+      },
+      "answer": "D",
+      "explanation": "read n'abonne pas la page : la sélection change, mais l'affichage n'est pas reconstruit. watch ou un Consumer écoute le modèle.",
+      "why": {
+        "A": "Le type de collection n'est pas en cause : la page n'écoute pas le modèle.",
+        "B": "Le Provider au-dessus de MyApp est correct ; il manque l'abonnement.",
+        "C": "Cela change la construction de la liste, pas l'écoute du modèle."
+      },
+      "ref": "TP — Liste de sélection avec Provider : notions mobilisées",
+      "source": "resume-flutter"
+    },
+    {
+      "id": "flutter-tp-provider-007",
+      "difficulty": "easy",
+      "tier": "core",
+      "question": "Dans le TP, que fait le FloatingActionButton de SelectionPage ?",
+      "choices": {
+        "A": "Il ouvre SelectedPage avec Navigator.push()",
+        "B": "Il ferme SelectionPage avec Navigator.pop()",
+        "C": "Il coche tous les fruits avec toggleSelection()",
+        "D": "Il remplace home par SelectedPage dans MaterialApp"
+      },
+      "answer": "A",
+      "explanation": "Le bouton flottant permet d'accéder à la page des éléments cochés.",
+      "why": {
+        "B": "pop revient en arrière ; ici on ouvre une nouvelle page.",
+        "C": "toggleSelection est appelée par les cases, pour un élément à la fois.",
+        "D": "home reste SelectionPage ; la navigation empile la nouvelle page."
+      },
+      "ref": "TP — Liste de sélection avec Provider : selection_page.dart",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-008",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Que doit afficher le body de SelectedPage ?",
+      "choices": {
+        "A": "Un message si la sélection est vide, sinon tous les fruits avec des cases",
+        "B": "Toujours la liste des éléments cochés, même si elle est vide",
+        "C": "Un message si la sélection est vide, sinon la liste des éléments cochés",
+        "D": "Un message si tous les fruits sont cochés, sinon la sélection"
+      },
+      "answer": "C",
+      "explanation": "Le body traite les deux cas : message si rien n'est sélectionné, sinon ListView.builder().",
+      "why": {
+        "A": "La liste avec cases est celle de SelectionPage ; ici on n'affiche que les cochés.",
+        "B": "Le TP demande un message lorsqu'aucun élément n'est sélectionné.",
+        "D": "La condition du message est une sélection vide, pas complète."
+      },
+      "ref": "TP — Liste de sélection avec Provider : selected_page.dart",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-009",
+      "difficulty": "medium",
+      "tier": "core",
+      "question": "Pourquoi SelectionPage et SelectedPage peuvent-elles être des StatelessWidget alors que la sélection change ?",
+      "choices": {
+        "A": "Parce qu'un StatelessWidget peut appeler setState",
+        "B": "Parce que la sélection est copiée à chaque Navigator.push",
+        "C": "Parce que CheckboxListTile enregistre la sélection",
+        "D": "Parce que l'état est dans SelectionProvider, pas dans les pages"
+      },
+      "answer": "D",
+      "explanation": "Les données appartiennent au modèle partagé, et les pages l'écoutent : aucun état local n'est nécessaire.",
+      "why": {
+        "A": "setState appartient à la classe State d'un StatefulWidget.",
+        "B": "Rien n'est copié : les deux pages lisent le même modèle.",
+        "C": "La case affiche la valeur reçue ; la sélection est dans le modèle."
+      },
+      "ref": "TP — Liste de sélection avec Provider : notions mobilisées",
+      "source": "resume-flutter"
+    },
+    {
+      "id": "flutter-tp-provider-010",
+      "difficulty": "hard",
+      "tier": "core",
+      "question": "Faut-il passer la sélection au constructeur de SelectedPage lors du Navigator.push du TP ?",
+      "choices": {
+        "A": "Non : elle récupère le provider dans son propre build",
+        "B": "Oui : une nouvelle page n'a pas accès au Provider",
+        "C": "Oui : sinon la sélection est vidée par la navigation",
+        "D": "Non : Navigator.push transmet l'état automatiquement"
+      },
+      "answer": "A",
+      "explanation": "Le TP demande de récupérer le provider et les éléments sélectionnés dans build() de SelectedPage.",
+      "why": {
+        "B": "Le Provider est au-dessus de MyApp : toutes les pages y ont accès.",
+        "C": "Le modèle est au-dessus des pages ; naviguer ne le réinitialise pas.",
+        "D": "push ouvre seulement la page ; c'est Provider qui partage l'état."
+      },
+      "ref": "TP — Liste de sélection avec Provider : selected_page.dart",
+      "source": "tp-provider"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "flutter-tp-provider-f001",
+      "kind": "definition",
+      "tier": "core",
+      "front": "Contenu de SelectionProvider (TP) ?",
+      "back": "_elements (liste privée), _selection (Set<String> privé), getters elements et selection, méthode toggleSelection(item).",
+      "ref": "TP — Liste de sélection avec Provider : selection_modele.dart",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-f002",
+      "kind": "definition",
+      "tier": "core",
+      "front": "toggleSelection(item) ?",
+      "back": "Retire l'élément s'il est sélectionné, sinon l'ajoute ; puis appelle notifyListeners().",
+      "ref": "TP — Liste de sélection avec Provider : selection_modele.dart",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-f003",
+      "kind": "distinction",
+      "tier": "core",
+      "front": "SelectionPage vs SelectedPage ?",
+      "back": "SelectionPage : tous les fruits avec cases et un FAB. SelectedPage : seulement les éléments cochés, ou un message.",
+      "ref": "TP — Liste de sélection avec Provider",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-f004",
+      "kind": "why",
+      "tier": "core",
+      "front": "Pourquoi le Provider au-dessus de MyApp dans le TP ?",
+      "back": "Les deux pages partagent la même sélection : le Provider doit être leur ancêtre commun.",
+      "ref": "TP — Liste de sélection avec Provider : main.dart",
+      "source": "tp-provider"
+    },
+    {
+      "id": "flutter-tp-provider-f005",
+      "kind": "definition",
+      "tier": "bonus",
+      "front": "Les 4 fichiers du TP ?",
+      "back": "selection_modele.dart, main.dart, selection_page.dart, selected_page.dart.",
+      "ref": "TP — Liste de sélection avec Provider",
+      "source": "tp-provider"
+    }
+  ]
+}
